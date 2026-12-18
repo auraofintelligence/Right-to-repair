@@ -2,8 +2,9 @@
   "id": "RTR-A",
   "status": "proposed",
   "units": "cm",
-  "origin": "top left at glazed end, x right along length, y down across width, z above floor",
   "height": null,
+  "siteTransform": null,
+  "origin": "top left at glazed end, x right along length, y down across width, z above floor",
   "footprint": [
     1180,
     622
@@ -12,32 +13,32 @@
     1180,
     220
   ],
-  "siteTransform": null,
+  "rect": "x,y,length,width",
+  "segments": "x1,y1,x2,y2",
   "rooms": {
-    "common": {
-      "bounds": [
-        0,
-        0,
-        800,
-        622
-      ],
-      "subtract": [
-        "meeting",
-        "washroom",
-        "store"
-      ]
-    },
-    "meeting": [
+    "common": [
       0,
-      0,
-      400,
-      290
+      270,
+      800,
+      140
     ],
     "workshop": [
       800,
       0,
       380,
-      622
+      410
+    ],
+    "meeting": [
+      0,
+      0,
+      400,
+      270
+    ],
+    "studio": [
+      400,
+      0,
+      400,
+      270
     ],
     "washroom": [
       0,
@@ -49,6 +50,24 @@
       240,
       410,
       220,
+      212
+    ],
+    "kitchen": [
+      460,
+      410,
+      340,
+      212
+    ],
+    "rework": [
+      960,
+      410,
+      220,
+      212
+    ],
+    "preparation": [
+      800,
+      410,
+      160,
       212
     ]
   },
@@ -75,11 +94,11 @@
       0,
       0,
       0,
-      297
+      280
     ],
     [
       0,
-      403,
+      400,
       0,
       622
     ],
@@ -87,40 +106,58 @@
       400,
       0,
       400,
-      290
+      270
     ],
     [
       0,
-      290,
+      270,
       250,
-      290
+      270
     ],
     [
-      350,
-      290,
+      360,
+      270,
       400,
-      290
+      270
     ],
     [
       800,
       0,
       800,
-      295
+      280
     ],
     [
       800,
-      405,
+      400,
       800,
+      622
+    ],
+    [
+      240,
+      410,
+      240,
+      622
+    ],
+    [
+      460,
+      410,
+      460,
+      622
+    ],
+    [
+      960,
+      410,
+      960,
       622
     ],
     [
       0,
       410,
-      55,
+      25,
       410
     ],
     [
-      155,
+      135,
       410,
       240,
       410
@@ -128,57 +165,63 @@
     [
       240,
       410,
-      240,
-      622
-    ],
-    [
-      240,
-      410,
-      295,
+      265,
       410
     ],
     [
-      395,
+      375,
       410,
       460,
       410
     ],
     [
-      460,
+      960,
       410,
-      460,
-      622
+      985,
+      410
+    ],
+    [
+      1095,
+      410,
+      1180,
+      410
     ]
   ],
   "openings": [
     [
       0,
-      297,
+      280,
       0,
-      403
+      400
     ],
     [
       250,
-      290,
-      350,
-      290
+      270,
+      360,
+      270
     ],
     [
       800,
-      295,
+      280,
       800,
-      405
+      400
     ],
     [
-      55,
+      25,
       410,
-      155,
+      135,
       410
     ],
     [
-      295,
+      265,
       410,
-      395,
+      375,
+      410
+    ],
+    [
+      985,
+      410,
+      1095,
       410
     ]
   ],
@@ -186,7 +229,7 @@
     "video screen": {
       "bounds": [
         10,
-        74,
+        65,
         12,
         125
       ],
@@ -194,12 +237,13 @@
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
     "camera": {
       "bounds": [
         23,
-        130,
+        120,
         10,
         12
       ],
@@ -207,168 +251,209 @@
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
     "conference table": {
       "bounds": [
-        110,
-        93,
+        100,
+        85,
         180,
-        85
+        80
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
     "seat0": {
       "bounds": [
-        128,
-        48,
-        45,
-        39
+        120,
+        38,
+        43,
+        38
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
     "seat1": {
       "bounds": [
-        214,
-        48,
-        45,
-        39
+        205,
+        38,
+        43,
+        38
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
     "seat2": {
       "bounds": [
-        128,
-        184,
-        45,
-        39
+        120,
+        173,
+        43,
+        38
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
     "seat3": {
       "bounds": [
-        214,
-        184,
-        45,
-        39
+        205,
+        173,
+        43,
+        38
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
+    },
+    "intake counter": {
+      "bounds": [
+        408,
+        92,
+        68,
+        160
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": [],
+      "mode": "fixed"
+    },
+    "folding capture table": {
+      "bounds": [
+        545,
+        198,
+        180,
+        50
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": [],
+      "mode": "parked upright during XR"
     },
     "test bench": {
       "bounds": [
-        850,
+        820,
         12,
         280,
-        79
+        80
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
-    "stool900": {
+    "stool860": {
       "bounds": [
-        900,
-        104,
-        40,
-        40
+        860,
+        102,
+        42,
+        42
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
-    "stool1040": {
+    "stool1000": {
       "bounds": [
-        1040,
-        104,
-        40,
-        40
+        1000,
+        102,
+        42,
+        42
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
-    "mobile table": {
+    "parts drawers": {
       "bounds": [
-        921,
-        240,
-        169,
-        82
+        1120,
+        10,
+        48,
+        124
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
-    "AC workshop": {
+    "cleaning bench": {
       "bounds": [
-        1150,
-        125,
-        22,
-        90
+        810,
+        540,
+        140,
+        68
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
-    "AC common": {
+    "rework station": {
       "bounds": [
-        668,
-        9,
-        90,
-        20
+        971,
+        534,
+        143,
+        75
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
-    "AC meeting": {
+    "local extraction": {
       "bounds": [
-        280,
-        9,
-        90,
-        20
+        1122,
+        526,
+        46,
+        83
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
     "basin": {
       "bounds": [
-        15,
-        544,
+        12,
+        550,
         70,
         55
       ],
@@ -376,55 +461,119 @@
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
     "WC": {
       "bounds": [
-        153,
-        536,
-        52,
-        72
+        156,
+        530,
+        55,
+        75
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
     },
-    "shelves": {
+    "locked shelves": {
       "bounds": [
-        253,
-        554,
-        194,
-        53
+        250,
+        551,
+        200,
+        56
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
+    },
+    "kitchenette": {
+      "bounds": [
+        470,
+        550,
+        150,
+        60
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": [],
+      "mode": "fixed"
     },
     "folding lunch table": {
       "bounds": [
-        500,
-        535,
-        177,
-        70
+        642,
+        515,
+        144,
+        73
       ],
       "status": "proposed",
       "capture": null,
       "custodian": null,
       "sharing": "unassigned",
-      "service": []
+      "service": [],
+      "mode": "fixed"
+    },
+    "lunch chair 0": {
+      "bounds": [
+        653,
+        463,
+        43,
+        43
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": [],
+      "mode": "fixed"
+    },
+    "lunch chair 1": {
+      "bounds": [
+        725,
+        463,
+        43,
+        43
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": [],
+      "mode": "fixed"
     }
   },
-  "rect": "x,y,length,width",
-  "segments": "x1,y1,x2,y2",
-  "source": "https://wanzhistruc.com/product/40ft-expandable-container-house/",
   "clearXR": [
-    447,
-    40,
+    490,
+    10,
     300,
     250
-  ]
+  ],
+  "circulation": [
+    0,
+    270,
+    1180,
+    140
+  ],
+  "staffing": {
+    "repairer": 1,
+    "learner": 1,
+    "host": 1
+  },
+  "source": "https://wanzhistruc.com/product/40ft-expandable-container-house/",
+  "services": {
+    "general ventilation": "engineer supply and return for occupied rooms",
+    "cooling": [
+      "studio",
+      "meeting",
+      "workshop"
+    ],
+    "rework": "dedicated source extraction to exterior, verify make-up air"
+  }
 }
