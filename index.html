@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore a proposed shared electronics workshop on Minjerribah. Compare layouts, plan equipment purchases and follow an open repair case.">
+<meta name="description" content="Plan a repair with parts you can salvage, borrow or buy. Explore two 3D electronics workshops proposed for Minjerribah.">
 <title>Right to Repair | Minjerribah</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="catalogue.js"></script>
 <link rel="stylesheet" href="studio.css">
-<script defer src="island-data.js"></script>
+<script defer src="workshop-geometry.js"></script>
+<script defer src="parts.js"></script>
 <script defer src='model.js'></script>
 <script defer src="studio.js"></script>
 <script defer src='ledger.js'></script>
@@ -22,7 +23,7 @@
 <header>
 <nav aria-label="Chapters">
 <a class="brand" href="#home"><img src="mark.svg" alt="" width="37" height="37">Right to Repair</a>
-<div class="quick"><a href="#expansion">Build</a><a href="#island">Island map</a><a href="#plans">Floor plans</a><a href="#training">Training</a><a href="#participate">Take part</a></div>
+<div class="quick"><a href="#workshop">Parts &amp; budget</a><a href="#plans/3d">3D workshop</a><a href="#tools">Tools</a><a href="#library">Repairs</a><a href="#training">Training</a></div>
 <div class="row"><small id="progress"></small><select aria-label="Go to page" id="menu"></select></div>
 </nav>
 <div class="rail"><div id="line"></div></div>
@@ -32,21 +33,29 @@
 <section id="home" data-title="Home">
 
 <div class="panorama" id="panorama">
-<div class="hero-copy"><small>Minjerribah &nbsp; / &nbsp; Quandamooka Country</small>
+<div class="hero-copy"><small>Minjerribah &nbsp; / &nbsp; Electronics workshop</small>
 <h1>Right to<br><em>Repair</em></h1>
-<p id="intro">Follow a broken screen from the kitchen table to a shared island workshop, then see how a whole network could keep it working.</p>
-<div class="row"><a class="cta" id="explore" href="#expansion/0">Build the workshop <span>→</span></a><a id="secondary" href="#library/0">Follow case EL-001</a></div></div>
-<div id="hotspots"></div>
-<div class="scene-switch"><button aria-label="Previous scene" id="sceneBack">←</button><small id="sceneTitle"></small><button aria-label="Next scene" id="sceneNext">→</button></div>
+<p id="intro">A broken monitor. A spare board. A bench to test them on. Work out what you can reuse, what you can borrow and what you still need to buy.</p>
+<div class="row"><a class="cta" id="explore" href="#workshop">Plan a build <span>→</span></a><a href="#library/0">Follow repair EL-001</a></div></div>
+<div class="showroom">
+<div class="bar"><small>Proposed workshop · 3D</small><a id="enterModel" href="#plans/3d">Explore model ↗</a></div>
+<canvas id="preview3d" aria-label="Electronics workshop. Drag or use arrow keys to rotate. Select a fitting for dimensions." tabindex="0"></canvas>
+<div id="modelHint" aria-live="polite">Drag to rotate · Select a fitting to measure it</div>
+<div class="switches"><button data-show="A" aria-pressed="true">Layout A</button><button data-show="B" aria-pressed="false">Layout B</button><button data-show="bench" aria-pressed="false">Test bench</button></div>
 </div>
-<div class="roadhead"><h2>From one bench to 3,000 sites</h2><a href="#expansion">Explore all stages ↗</a></div>
-<div id="trail"></div>
-<div class="bar"><h2>Inside the repair network</h2><small>Proposed connections</small></div>
+</div>
+<div class="roadhead"><h2>What’s on the bench?</h2><a href="#workshop">Make a parts list ↗</a></div>
 <div class="gateways">
-<a href="#island"><img src="art/network.connections-hero@1.webp" alt="Illustrated relief map linking island sites" loading="lazy"><small>01 &nbsp; / &nbsp; Places</small><strong>Explore Minjerribah ↗</strong></a>
-<a href="#workshop"><img src="art/culture.dunwich@1.webp" alt="A proposed co-operative venue near the ferry" loading="lazy"><small>02 &nbsp; / &nbsp; Workshop</small><strong>Inside the workshop ↗</strong></a>
-<a href="#expansion/7"><img src="art/resilience.network-1536@1.webp" alt="Proposed solar-powered island kiosk" loading="lazy"><small>03 &nbsp; / &nbsp; Resilience</small><strong>Test a power cut ↗</strong></a>
+<a href="#library/0"><img src="photos/Electronics_workbench.jpg" alt="Electronics test equipment on a workbench" loading="lazy"><small>01 &nbsp; / &nbsp; Diagnose</small><strong>A monitor with pink bands ↗</strong></a>
+<a href="#workshop/noticeboard"><img src="photos/Fab_Lab_in_Exeter_Library_(19744255694).jpg" alt="Fabrication equipment at Exeter Library" loading="lazy"><small>02 &nbsp; / &nbsp; Reuse</small><strong>Build a noticeboard display ↗</strong></a>
+<a href="#workshop/backup"><img src="photos/Repair_Cafe_by_Ilvy_Njiokiktjien.jpg" alt="A community repair café" loading="lazy"><small>03 &nbsp; / &nbsp; Share</small><strong>Assemble a spare display kit ↗</strong></a>
 </div>
+<div class="homeContext"><a href="#island" aria-label="Explore the island map"><img src="minjerribah.webp" loading="lazy" alt="Satellite composite of northern Minjerribah"></a>
+<div><small>Minjerribah · Quandamooka Country</small><h2>Where the electronics could go</h2>
+<p>A working screen could serve a community noticeboard. A spare could keep a local information point running during repairs.</p>
+<a href="#island">Island map and proposed uses ↗</a><p class="mapCredit">Satellite composite · Geoscience Australia, DEA 2024 · <a href="#about">Credits</a></p></div></div>
+<div class="roadhead"><h2>Plan a shared workshop</h2><a href="#expansion">Explore all stages ↗</a></div>
+<div id="trail"></div>
 </section>
 <section id="why" data-title="Why repair?" hidden>
 <small>Minjerribah &nbsp; / &nbsp; 02</small><h1>Why repair?</h1>
@@ -56,10 +65,12 @@
 <dt>Longer service</dt><dd>Ask after 90 days whether the display is still in use. Weigh parts reused and material sent to a processor separately.</dd>
 <dt>Resilience</dt><dd>Time a swap to a tested spare display during an offline exercise. Check that people can tell how old the information is.</dd></dl>
 </section>
-<section id="workshop" data-title="The workshop" hidden>
-<small>Minjerribah &nbsp; / &nbsp; 03</small><h1>The workshop</h1>
+<section id="workshop" data-title="Parts &amp; budget" hidden>
+<small>Electronics workshop &nbsp; / &nbsp; 03</small><h1>Parts &amp; budget</h1>
+<div id="partsDesk"></div>
+<h2>Set up the workshop</h2>
 <div class="gateways pair">
-<a href="#plans"><img src="workshop.webp" loading="lazy" alt="Original proposed island workshop"><strong>Review both layouts ↗</strong></a>
+<a href="#plans/3d"><img src="A.svg" loading="lazy" alt="Workshop floor plan A"><strong>Compare the 3D layouts ↗</strong></a>
 <a href="#expansion/3"><img src="art/reuse.microfactory-tools@1.webp" loading="lazy" alt="Illustrated partner microfactory with sorting equipment"><strong>Test the workload ↗</strong></a></div>
 
 <p class="lead">One repairer, one learner and a host. Start with a single appointment and a visible route from arrival to collection.</p>
@@ -151,8 +162,9 @@
 <dt>Share</dt><dd>Publish only approved availability with a freshness date. During an outage use a dated local copy and confirm with the custodian before dispatch.</dd></dl>
 <a href="twin-example.json" download>Example exchange record</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/Right-to-repair/blob/main/CROSS_NETWORK_PLAN.md">Architecture and recovery plan</a>
 </section>
-<section id="island" data-title="The network" hidden>
-<small>Minjerribah &nbsp; / &nbsp; 10</small><h1>The network</h1>
+<section id="island" data-title="Island map" hidden>
+<small>Minjerribah &nbsp; / &nbsp; 10</small><h1>Where repairs could help</h1>
+<p>Choose a place to explore a possible use for repaired electronics. The six examples are proposals. No workshop site has been selected.</p>
 <div id="atlas"></div><div id="connections"></div>
 
 <p>Imagine a ferry terminal display fails. A club has a spare screen, a local business can transport it and the workshop can test it. Each is one participant in the island network. A shared digital twin would show what’s available, where it belongs and who can approve its use.</p>
@@ -182,9 +194,10 @@
 </section>
 <section id="about" data-title="About" hidden>
 <small>Minjerribah &nbsp; / &nbsp; 14</small><h1>About</h1>
+<p>Satellite map © Commonwealth of Australia (Geoscience Australia). <a href="https://doi.org/10.26186/150381" target="_blank" rel="noopener noreferrer">DEA Tidal Composites</a>, 2024 high-tide composite. Contains modified Copernicus Sentinel data (2023–2025). Tiles joined, compressed and labelled under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Northern study points are illustrative.</p>
 <p><a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/Right-to-repair/blob/main/CREDITS.md">Image credits, sources and Creative Commons licences ↗</a></p>
 
-<p class="lead">Right to Repair is a proposal by Luke Nathan Hayes for Minjerribah / North Stradbroke Island, on Quandamooka Country.</p><p>It explores how Ready SET Co-op could connect paid work, training and shared equipment with the island’s existing clubs and businesses. The workshop image is a concept. Site, partners, funding and operating arrangements are still open.</p>
+<p class="lead">Right to Repair is a proposal by Luke Nathan Hayes for Minjerribah / North Stradbroke Island, on Quandamooka Country.</p><p>It explores how Ready SET Co-op could connect paid work, training and shared equipment with the island’s existing clubs and businesses. The 3D workshops show proposed layouts with illustrative equipment and heights. Site, partners, funding and operating arrangements are still open.</p>
 <h2>Credit and permissions</h2><blockquote>Based on Right to Repair by Luke Nathan Hayes / Strange But True / Aura of Intelligence.<br>Original project: https://github.com/auraofintelligence/Right-to-repair<br>Used under the Strange But True Public Source Licence.</blockquote><a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/Right-to-repair/blob/main/LICENCE.md">Read the full licence</a> · <a target="_blank" rel="noopener noreferrer" href="https://strangebuttrue.xyz/contact.html?topic=Licence%20or%20reuse%20permission#contact-form-title">Request written permission or paid commercial or institutional rights</a>
 <p><a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/Right-to-repair">Project repository</a> · <a target="_blank" rel="noopener noreferrer" href="https://auraofintelligence.github.io/sprite-and-image-library/">Shared artwork library</a></p>
 </section>

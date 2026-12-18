@@ -82,7 +82,7 @@ function renderStage(i){
   stageIndex=i
   const s=stages[i]
   Array.from(el('stageNav').children).forEach((a,n)=>a.setAttribute('aria-current',n===i?'step':'false'))
-  const note=({cafe:'Photo · Ilvy Njiokiktjien · CC BY-SA 3.0',lab:'Photo · Libraries Taskforce · CC BY 2.0'})[s.image]||'Concept illustration'
+  const note=({bench:'Photo · James Bastow · CC BY-SA 2.0',cafe:'Photo · Ilvy Njiokiktjien · CC BY-SA 3.0',lab:'Photo · Libraries Taskforce · CC BY 2.0'})[s.image]||'Concept illustration'
   el('stageBody').innerHTML=`<div class="chapter">
     <figure><img src="${media(s.image)}" alt="${s.label} · ${note}"><figcaption>${note}</figcaption></figure>
     <div><small>Stage 0${i} &nbsp; / &nbsp; ${s.timing}</small>

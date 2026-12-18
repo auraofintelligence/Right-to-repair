@@ -1,4 +1,4 @@
-/* Island tour */
+/* Electronics workshop and planning tools */
 :root{--bg:#06141b;--rule:#29424a;--gold:#ffd164;--mint:#77ecd5;--text:#c7d8dc}
 body{font-family:"Segoe UI",Arial,sans-serif}
 header{background:#081920}
@@ -14,29 +14,13 @@ button:hover,select:hover{background:#1a3b47}
 button[aria-pressed=true],.cta{background:var(--gold);color:#071a22;border-color:var(--gold)}
 button:disabled{opacity:.55;cursor:default}
 #home{padding-top:0}
-.panorama{
- position:relative;isolation:isolate;left:50%;transform:translateX(-50%);
- width:100vw;max-width:100vw;min-height:clamp(500px,43vw,730px);
- display:flex;align-items:center;background:center 49%/cover;
-}
-html{overflow-x:clip}
-.panorama:before,.banner:before{content:'';position:absolute;inset:0;z-index:-1;
- background:linear-gradient(90deg,#03131bfd 0%,#06141be8 18%,#06141b90 36%,transparent 61%),
- linear-gradient(0deg,var(--bg),transparent 23%)}
-.hero-copy{width:min(1360px,91%);margin:0 auto;padding:46px 0 76px;pointer-events:none}
-.hero-copy a{pointer-events:auto}
+.banner:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#03131bfd,transparent)}
 .hero-copy h1{font-size:clamp(85px,8.8vw,160px);line-height:.87;font-weight:750;letter-spacing:-.069em;margin:25px 0 24px}
 .hero-copy em{color:var(--gold)}
-.hero-copy p{max-width:min(40%,430px);font-size:clamp(17px,1.42vw,22px);line-height:1.48;margin-bottom:26px;color:#e4f0ee}
+.hero-copy p{max-width:440px;font-size:clamp(17px,1.42vw,22px);line-height:1.48;margin-bottom:26px;color:#e4f0ee}
 .hero-copy small:before{content:'';display:inline-block;vertical-align:middle;margin-right:10px;border-radius:50%;width:8px;height:8px;background:var(--mint)}
 .hero-copy a{font-size:16px}
 .hero-copy .cta{padding:13px 20px}
-#hotspots a{display:flex;align-items:center;position:absolute;gap:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;background:#051721db;box-shadow:0 6px 24px #00171d66;padding:7px 14px;border:1px solid #bcfff975;border-radius:24px}
-#hotspots i{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px #79f2d628,0 0 18px #46ffca}
-#hotspots a:hover{border-color:var(--gold);background:#102c35}
-.scene-switch{display:flex;align-items:center;gap:13px;position:absolute;bottom:32px;right:max(4.5%,(100% - 1360px)/2);text-shadow:0 2px 4px black}
-.scene-switch button{background:#04151cb0;border:1px solid #c3e1e391;border-radius:50%;padding:0;width:42px;height:42px;font-size:20px}
-.scene-switch small{color:#fff}
 .roadhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 20px}
 .roadhead h2{margin:0;font-size:clamp(24px,2.3vw,40px)}
 .roadhead a{font-size:15px}
@@ -101,8 +85,6 @@ output{background:#11303a}
 #modelView[hidden]{display:none}
 #modelView input{width:100%;accent-color:var(--gold)}
 #modelView p{grid-column:1/-1;font-size:15px}
-.turntable svg{display:block;width:100%;height:min(52vw,520px)}
-.turntable g[data-fit]:hover{cursor:pointer;filter:brightness(1.2)}
 #atlas{display:grid;grid-template-columns:1fr 1.05fr;gap:16px}
 .land svg{width:100%;display:block}
 .land a:hover rect{stroke:white;stroke-width:3px}
@@ -122,18 +104,11 @@ output{background:#11303a}
  #trail,#stageNav{grid-template-columns:repeat(5,1fr);row-gap:12px}
  #trail:before{display:none}
  #trail img{max-width:110px}
- .hero-copy p{max-width:45%}
- .hero-copy .row{max-width:47%}
- #hotspots a{font-size:12px;padding:5px 10px}
- #hotspots a:last-child{left:75%!important}
  .land{display:flex;align-items:center}
  .chapter{grid-template-columns:1fr 1fr}
  .pilotGrid{grid-template-columns:1.3fr 1fr;gap:22px}
 }
 @media(max-width:760px){
- .panorama{min-height:0;display:block;background-size:auto 340px;background-repeat:no-repeat;background-position:66% 0}
- .panorama:before{background:linear-gradient(0deg,var(--bg) calc(100% - 338px),transparent calc(100% - 210px))}
- .hero-copy{padding:270px 0 36px}
  .hero-copy h1{font-size:clamp(51px,13.7vw,88px);margin:12px 0;line-height:1.03}
  .hero-copy br{display:none}
  .hero-copy em:before{content:' '}
@@ -142,11 +117,6 @@ output{background:#11303a}
  .hero-copy p{margin:12px 0 16px}
  .hero-copy a{font-size:14px}
  .hero-copy .cta{padding:10px 12px}
- .scene-switch{right:5%;top:12px;bottom:auto}
- .scene-switch button{width:35px;height:35px}
- #hotspots a:first-child{left:8%!important;top:155px!important}
- #hotspots a:nth-child(2){left:56%!important;top:83px!important}
- #hotspots a:nth-child(3){left:53%!important;top:195px!important}
  .roadhead{align-items:flex-start;flex-direction:column;gap:6px;margin:0}
  .roadhead a{font-size:14px}
  #trail{margin:8px 0 30px}
@@ -169,7 +139,6 @@ output{background:#11303a}
  #roles{grid-template-columns:1fr 1fr}
  #atlas .fine{margin-top:18px}
  #menu{width:39vw}
- .turntable svg{height:65vw}
 }
 @media(max-width:410px){
  #trail a,#stageNav a{font-size:10px}
@@ -180,3 +149,71 @@ output{background:#11303a}
 .resultBar{display:grid;grid-template-columns:100px 1fr 44px;align-items:center;gap:14px}
 #exchangeInput{width:100%}
 @media(max-width:360px){.hero-copy h1{font-size:43px}.hero-copy small{font-size:9px}}
+/* Electronics workshop */
+.panorama{display:grid;grid-template-columns:38fr 62fr;align-items:center;gap:2%;padding:clamp(36px,4vw,60px) 0;margin-bottom:34px;border-bottom:1px solid var(--rule)}
+.showroom,.turntable{position:relative;min-width:0;isolation:isolate}
+.showroom:before,.turntable:before{position:absolute;content:'';inset:0;z-index:-1;background:linear-gradient(90deg,#70dedb13 1px,transparent 1px) center/32px 32px,linear-gradient(#70dedb13 1px,transparent 1px) center/32px 32px,radial-gradient(ellipse,#19464d,#0b252c 63%,transparent 77%);mask-image:radial-gradient(ellipse,#000 58%,transparent 75%)}
+.showroom .bar{font-size:15px;margin:0 3%;border:0;padding:0}
+.showroom .bar small{color:var(--mint);display:block}
+.showroom canvas,.turntable canvas{display:block;width:100%;cursor:grab;touch-action:pan-y;filter:drop-shadow(0 17px 14px #00111799)}
+.showroom canvas{height:clamp(320px,31vw,475px)}
+.turntable canvas{height:clamp(350px,41vw,540px)}
+canvas:active{cursor:grabbing}
+#modelHint{text-align:center;margin:10px auto;color:#b6c9ce;font-size:14px}
+.switches,.tour{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.switches button,.tour button,.adjust button,.buildTabs button{font-size:14px;padding:9px 13px}
+#modelView{gap:24px;padding:22px}
+#identify{grid-column:1/-1;padding-top:16px;border-top:1px solid #355760;min-height:78px}
+#identify strong{color:var(--gold);margin-right:16px}
+#identify a{white-space:nowrap}
+.adjust label{font-size:15px}
+.adjust .row{gap:8px}
+.homeContext{display:grid;grid-template-columns:36% 1fr;gap:5%;align-items:center;margin:42px 0;padding:32px 0;border-block:1px solid var(--rule)}
+.homeContext img{display:block;width:100%;aspect-ratio:1.54;object-fit:cover;object-position:center top;border-radius:10px}
+.homeContext h2{margin:8px 0}
+.homeContext p{max-width:65ch}
+.mapCredit{font-size:13px;color:var(--text);margin:8px 0 0}
+#workshop{max-width:1100px}
+#partsDesk{margin:22px 0 50px}
+#partsDesk label{font-size:14px;min-width:0}
+#partsDesk :is(input,select){display:block;width:100%;padding:9px;font-size:16px;margin:3px 0 0}
+.buildMoney,.partRow{display:grid;align-items:end;gap:12px}
+.buildMoney{padding:14px 20px;grid-template-columns:1fr 1fr 2fr;background:#10313a;border-radius:10px;align-items:center}
+#buildTotal{font-size:18px;line-height:1.3;color:var(--gold)}
+.partRow{grid-template-columns:3fr .65fr 1.6fr 1fr 44px;border-bottom:1px solid var(--rule);padding:5px 0}
+.partRow button{margin-bottom:8px;padding:9px}
+#partLines{margin-bottom:18px}
+#partReview{white-space:pre-line;color:var(--mint)}
+@media(max-width:1050px){
+ .hero-copy h1{font-size:8.6vw}
+ .hero-copy small{font-size:11px}
+ .panorama{grid-template-columns:40fr 60fr}
+ .partRow{grid-template-columns:2fr 65px 1.6fr 105px 44px}
+}
+@media(max-width:760px){
+ .panorama,.homeContext,#modelView{display:block}
+ .panorama{padding:25px 0}
+ .hero-copy h1{font-size:13vw}
+ .hero-copy p{max-width:100%}
+ .showroom{margin-top:30px}
+ .showroom .bar{margin:0;gap:5px;font-size:13px}
+ .showroom .bar small{font-size:11px}
+ .showroom canvas,.turntable canvas{height:65vw}
+ #modelHint{font-size:12px}
+ .switches button,.tour button{font-size:13px;padding:8px}
+ .homeContext img{margin-bottom:20px}
+ #modelView{padding:12px}
+ #identify{margin-top:16px}
+ #identify a{white-space:normal}
+ .adjust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ .adjust .row{grid-column:1/-1}
+ .buildMoney{grid-template-columns:1fr 1fr;padding:10px}
+ #buildTotal{grid-column:1/-1}
+ .partRow{grid-template-columns:minmax(0,1.65fr) 48px minmax(65px,1fr);gap:0 8px}
+ .partRow label:first-child{grid-column:1/3}
+ .partRow label:nth-child(2){grid-column:2;grid-row:2}
+ .partRow label:nth-child(4){grid-column:3;grid-row:2}
+ .partRow button{grid-column:3;grid-row:1}
+ #partsDesk :is(input,select){padding:8px 4px}
+ .buildTabs{gap:6px}
+}

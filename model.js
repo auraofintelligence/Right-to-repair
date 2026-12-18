@@ -1,73 +1,180 @@
-// Orthographic cutaway in centimetres. No animation loop or external renderer.
-let turn=28,tilt=40,showWalls=true,studioMode=false
-function drawModel(){
-  const plan=catalogue.layouts[currentPlan]
-  el('modelView').innerHTML=`<div class="turntable"></div>
-    <div class="row">
-      <label>Rotate <input type="range" min="-180" max="180" id="rotate" value="${turn}"></label>
-      <label>Tilt <input type="range" min="15" max="85" id="tilt" value="${tilt}"></label>
-      <button id="walls" aria-pressed="${showWalls}">Partitions</button>
-      <button id="clearXR" aria-pressed="${studioMode}">Clear studio</button>
-    </div><p id="identify">Select a fitting to see its footprint. Heights are illustrative. Wall sections are cut low for visibility.</p>`
-  const surface=el('modelView').firstChild
+'use strict'
+// Centimetre-space orthographic camera. Rasterise on change only, including in
+// browsers without GPU access. The depth and picking buffers share each pixel.
+function benchView(canvas,identify){
+  const ctx=canvas.getContext('2d')
+  const view={layout:'A',angle:-22,tilt:36,zoom:1,partitions:true,clear:false,focus:'',select:''}
+  let faces,key,idBuffer,frame
   function paint(){
-    const a=turn*Math.PI/180, b=tilt*Math.PI/180
-    const C=Math.cos(a), S=Math.sin(a)
-    const [w,h]=plan.footprint
-    const depth=(x,y)=>(x-w/2)*S+(y-h/2)*C
-    const p=(x,y,z)=>[(x-w/2)*C-(y-h/2)*S,depth(x,y)*Math.sin(b)-z*Math.cos(b)]
-    const base=[],solids=[]
-    function block(x,y,z,l,d,height,col,group=base,name=''){
-      const corners=[[x,y],[x+l,y],[x+l,y+d],[x,y+d]]
-      const flat=v=>corners.map(([u,t])=>p(u,t,v).map(Math.round).join(','))
-      const bottom=flat(z),top=flat(z+height)
-      const poly=(pts,shade='')=>`<polygon points="${pts.join(' ')}" fill="${col}" stroke="#123141" stroke-width="1"/>`+
-        (shade?`<polygon points="${pts.join(' ')}" fill="${shade}"/>`:'')
-      const edge=(i,j,shade)=>poly([bottom[i],bottom[j],top[j],top[i]],shade)
-      const sides=(C>0?edge(2,3,'#08263550'):edge(0,1,'#08263550'))+
-          (S>0?edge(1,2,'#08263588'):edge(3,0,'#08263588'))
-      group.push({depth:depth(x+l/2,y+d/2)+(z+height/2)*Math.tan(b),html:`<g ${name?'data-fit="'+name+'"':''}>${sides+poly(top)}</g>`})
+    const plan=catalogue.layouts[view.layout]
+    const stamp=[view.layout,view.partitions,view.clear].join('/')
+    if(stamp!==key){faces=workshopGeometry(plan,view.partitions,view.clear);key=stamp}
+    if(!canvas.clientWidth||!canvas.clientHeight)return
+    const ratio=Math.min(1800/canvas.clientWidth,Math.max(1.5,window.devicePixelRatio))
+    const w=canvas.width=Math.round(canvas.clientWidth*ratio),h=canvas.height=Math.round(canvas.clientHeight*ratio)
+    const image=ctx.createImageData(w,h),rgba=image.data
+    const depth=new Float32Array(w*h).fill(-1e5)
+    idBuffer=new Int32Array(w*h).fill(-1)
+    const a=view.angle*Math.PI/180,b=view.tilt*Math.PI/180
+    const c=Math.cos(a),s=Math.sin(a),t=Math.sin(b),u=Math.cos(b)
+    const [W,H]=plan.footprint
+    const region=view.focus&&plan.assets[view.focus]?.bounds
+    const bench=view.focus==='test bench'
+    const [x,y,l,d]=bench?[820,12,280,132]:region||[0,0,W,H]
+    const sx=bench?305:region?Math.max(360,l+130):W,sy=bench?150:region?Math.max(260,d+120):H
+    const scale=view.zoom*.94*Math.min(w/(sx*Math.abs(c)+sy*Math.abs(s)),h/((sx*Math.abs(s)+sy*Math.abs(c))*t+185*u))
+    const project=([X,Y,Z])=>{
+      X-=x+l/2;Y-=y+d/2;Z-=region?85:45
+      const v=X*s+Y*c
+      return [w/2+scale*(X*c-Y*s),h/2+scale*(v*t-Z*u),v*u+Z*t]
     }
-    block(0,0,-28,w,h,26,'#72929e')
-    const finishes={meeting:'#a4a1ee',studio:'#64d1bc',workshop:'#f5c574',common:'#99e7da',rework:'#fa9079',store:'#e5ac91',kitchen:'#d6df92',washroom:'#8fcedc',preparation:'#f4ddaf'}
-    for(const [room,[x,y,l,d]] of Object.entries(plan.rooms)) block(x,y,-2,l,d,2,finishes[room])
-    if(showWalls) for(const [x,y,u,v] of plan.walls){
-      // Break long walls into segments for depth sorting.
-      const len=Math.abs(u-x)+Math.abs(v-y), n=Math.ceil(len/32)
-      for(let k=0;k<n;k++){
-        block(Math.min(x,u)+(x===u?-3:k*len/n),Math.min(y,v)+(y===v?-3:k*len/n),0,
-          x===u?6:len/n,y===v?6:len/n,45,'#e1eced',solids)
+    function triangle(A,B,C,i,R,G,L){
+      const ax=B[0]-A[0],ay=B[1]-A[1],bx=C[0]-A[0],by=C[1]-A[1],det=ax*by-ay*bx
+      if(det<=0)return
+      const x0=Math.max(0,Math.ceil(Math.min(A[0],B[0],C[0]))),x1=Math.min(w-1,Math.max(A[0],B[0],C[0]))
+      const y0=Math.max(0,Math.ceil(Math.min(A[1],B[1],C[1]))),y1=Math.min(h-1,Math.max(A[1],B[1],C[1]))
+      const dz1=B[2]-A[2],dz2=C[2]-A[2]
+      for(let row=y0;row<=y1;row++){
+        let p=(x0-A[0])*by-(row-A[1])*bx,q=(row-A[1])*ax-(x0-A[0])*ay
+        for(let col=x0;col<=x1;col++,p+=by,q-=ay){
+          if(p<-.00001||q<-.00001||p+q>det+.00001)continue
+          const n=row*w+col,z=A[2]+(p*dz1+q*dz2)/det
+          if(z<depth[n]-.0001)continue
+          depth[n]=z;idBuffer[n]=i
+          rgba[n*4]=R;rgba[n*4+1]=G;rgba[n*4+2]=L;rgba[n*4+3]=255
+        }
       }
     }
-    for(const [name,{bounds:[x,y,l,d]}] of Object.entries(plan.assets)){
-      if(studioMode&&name==='folding capture table')continue
-      const piece=(dx,dy,z,w,h,t,c)=>block(x+dx,y+dy,z,w,h,t,c,solids,name)
-      const chair=/seat|stool|chair/.test(name)
-      if(chair||/table|bench|counter|rework station/.test(name)){
-        const tall=chair?42:78
-        for(const i of [4,l-10])for(const j of [4,d-10])piece(i,j,0,6,6,tall,'#3b515e')
-        piece(0,0,tall,l,d,7,chair?'#3972ae':'#fff3dc')
-        if(name==='test bench'){
-          for(const q of [30,160]){
-            piece(q,15,86,63,13,42,'#143445')
-            piece(q+6,43,86,53,17,3,'#749199')
-          }
-        }
-      } else piece(0,0,0,l,d,/screen|drawers|shelves|extraction/.test(name)?125:68,'#e1eef4')
+    faces.forEach(({points,colour,part},i)=>{
+      if(bench&&part!=='test bench'&&!part.startsWith('stool'))return
+      const verts=points.map(project)
+      const [A,B,C]=verts
+      if((B[0]-A[0])*(C[1]-A[1])<=(B[1]-A[1])*(C[0]-A[0]))return
+      const top=points[0][2]===points[2][2]
+      const dx=B[0]-A[0],dy=(B[1]-A[1])/t
+      const light=top?1.07:.74-.21*dy/(Math.hypot(dx,dy)||1)
+      const picked=part&&part===view.select
+      const R=(colour>>16)*light+(picked?60:0),G=(colour>>8&255)*light+(picked?26:0),L=(colour&255)*light
+      for(let n=2;n<verts.length;n++)triangle(A,verts[n-1],verts[n],i,R,G,L)
+    })
+    // Small contact shadows from nearby surfaces in front of this pixel.
+    const gap=Math.max(2,Math.round(5*scale))
+    const offsets=[1,-1,w,-w,gap,-gap,gap*w,-gap*w,-gap*w*3-gap,gap*w*3+gap]
+    for(let n=0;n<depth.length;n++){
+      if(idBuffer[n]<0)continue
+      let shade=1
+      for(const offset of offsets){
+        const delta=depth[n+offset]-depth[n]
+        if(delta>Math.max(3,Math.abs(offset/w)/scale*2)&&delta<150)shade-=.048
+      }
+      for(let k=n*4;k<n*4+3;k++)rgba[k]*=shade
     }
-    const wide=Math.abs(w*C)+Math.abs(h*S)+80
-    const high=(Math.abs(w*S)+Math.abs(h*C))*Math.sin(b)+195
-    surface.innerHTML=`<svg viewBox="${-wide/2} ${-high/2-53} ${wide} ${high}" aria-label="Rotating cutaway plan ${currentPlan}">${base.concat(solids.sort((a,b)=>a.depth-b.depth)).map(o=>o.html).join('')}</svg>`
+    ctx.putImageData(image,0,0)
+    canvas.dataset.layout=view.layout
   }
-  surface.onclick=e=>{
-    const name=e.target.closest('[data-fit]')?.dataset.fit
-    if(!name)return
-    const [x,y,w,h]=plan.assets[name].bounds
-    el('identify').textContent=`${name} · ${w} × ${h} cm · origin (${x}, ${y}) cm in plan ${currentPlan}`
+  function update(change={}){
+    Object.assign(view,change)
+    cancelAnimationFrame(frame)
+    frame=requestAnimationFrame(paint)
   }
-  el('rotate').oninput=e=>{turn=+e.target.value;paint()}
-  el('tilt').oninput=e=>{tilt=+e.target.value;paint()}
-  el('walls').onclick=()=>{showWalls=!showWalls;drawModel()}
-  el('clearXR').onclick=()=>{studioMode=!studioMode;drawModel()}
-  paint()
+  function rotate(angle){
+    update({angle:((angle+540)%360)-180})
+    if(canvas.id==='plan3d')el('rotate').value=view.angle
+  }
+  let drag
+  canvas.onpointerdown=e=>{
+    drag={x:e.clientX,a:view.angle,moved:false}
+    canvas.setPointerCapture(e.pointerId)
+  }
+  canvas.onpointermove=e=>{
+    if(!drag)return
+    const delta=e.clientX-drag.x
+    if(Math.abs(delta)>4)drag.moved=true
+    if(drag.moved)rotate(drag.a+delta*.5)
+  }
+  canvas.onpointercancel=()=>{drag=null}
+  canvas.onpointerup=e=>{
+    if(drag&&!drag.moved&&idBuffer){
+      const rect=canvas.getBoundingClientRect()
+      const x=Math.floor((e.clientX-rect.left)*canvas.width/rect.width)
+      const y=Math.floor((e.clientY-rect.top)*canvas.height/rect.height)
+      const part=faces[idBuffer[y*canvas.width+x]]?.part||''
+      update({select:part});identify(part)
+    }
+    drag=null
+  }
+  canvas.onkeydown=e=>{
+    if(['ArrowLeft','ArrowRight'].includes(e.key)){
+      e.preventDefault();rotate(view.angle+(e.key==='ArrowRight'?10:-10))
+    }
+  }
+  const observer=new ResizeObserver(()=>update())
+  observer.observe(canvas)
+  update()
+  return {update,view}
+}
+
+const workStops=[
+  ['intake counter','Intake','Record the fault, the owner’s permission and the spend limit before ordering parts.','library/0','Open case EL-001'],
+  ['test bench','Test bench','Compare a known working display and lead. Record the result before deciding what to replace.','workshop','Price the missing parts'],
+  ['parts drawers','Parts','Sort tested donor parts by connector and revision. List what you still need from a neighbour.','library/2','Find a spare'],
+  ['rework station','Rework','Keep specialist work separate. If equipment or skills are missing, arrange a handover.','expansion/6','Plan a referral'],
+  ['video screen','Video link','Show the symptom to a remote repairer with the owner’s permission. Keep personal details out of shot.','training','Choose a lesson'],
+  ['locked shelves','Collection','Keep each device with its parts and record the return. A spare display can cover a noticeboard while its screen is away.','expansion/7','Try a backup exercise']
+]
+let planViewer
+function drawModel(){
+  if(!planViewer){
+    el('modelView').innerHTML=`<div class="turntable"><canvas tabindex="0" id="plan3d" aria-label="Workshop cutaway. Drag or use arrow keys to rotate. Select a fitting for its size."></canvas>
+      <div class="row tour"><button data-stop="">Whole workshop</button>${workStops.map(([key,name])=>`<button data-stop="${key}">${name}</button>`).join('')}</div></div>
+      <div class="adjust"><label>Rotate <input type="range" min="-180" max="180" id="rotate" value="-22"></label>
+      <label>Tilt <input type="range" min="15" max="85" id="tilt" value="36"></label>
+      <label>Zoom <input type="range" min="0.6" max="2.2" step=".05" id="modelZoom" value="1"></label>
+      <div class="row"><button id="walls" aria-pressed="true">Partitions</button>
+      <button id="clearXR" aria-pressed="false">Clear studio</button>
+      <button id="resetView">Reset view</button><button id="export3d">Download 3D · GLB</button></div></div>
+      <div id="identify" aria-live="polite"></div>`
+    planViewer=benchView(el('plan3d'),describe)
+    el('export3d').onclick=()=>{
+      const {partitions,clear}=planViewer.view
+      const model=workshopGLB(catalogue.layouts[currentPlan],partitions,clear)
+      const link=document.createElement('a')
+      link.href=URL.createObjectURL(model);link.download='workshop-'+currentPlan+'.glb'
+      link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+    }
+    for(const [id,key] of [['rotate','angle'],['tilt','tilt'],['modelZoom','zoom']])
+      el(id).oninput=e=>planViewer.update({[key]:+e.target.value})
+    for(const [id,key] of [['walls','partitions'],['clearXR','clear']])
+      el(id).onclick=()=>{
+        const enabled=!planViewer.view[key]
+        planViewer.update({[key]:enabled})
+        el(id).setAttribute('aria-pressed',enabled)
+        if(key==='clear'&&enabled&&planViewer.view.select==='folding capture table'){
+          planViewer.update({select:''});describe('')
+        }
+      }
+    for(const button of document.querySelectorAll('[data-stop]'))button.onclick=()=>focusStop(button.dataset.stop)
+    el('resetView').onclick=()=>{
+      planViewer.update({clear:false,partitions:true})
+      el('walls').setAttribute('aria-pressed','true');el('clearXR').setAttribute('aria-pressed','false')
+      focusStop('')
+    }
+  }
+  function describe(name){
+    const asset=catalogue.layouts[currentPlan].assets[name]
+    const step=workStops.find(s=>s[0]===name)
+    el('identify').innerHTML=asset?
+      `<strong>${step?.[1]||name} · ${asset.bounds[2]} × ${asset.bounds[3]} cm</strong> ${step?step[2]+' <a href="#'+step[3]+'">'+step[4]+' ↗</a>':''}`:
+      'Drag to rotate. Choose a station to move in or select a fitting to check its footprint. Heights and fittings are illustrative.'
+  }
+  function focusStop(name){
+    const angle=['locked shelves','rework station'].includes(name)?160:name==='parts drawers'?-55:name==='video screen'?60:name==='test bench'?16:-22
+    const tilt=name?30:36
+    planViewer.update({focus:name,select:name,angle,tilt,zoom:1})
+    el('rotate').value=angle;el('tilt').value=tilt;el('modelZoom').value=1
+    for(const b of document.querySelectorAll('[data-stop]'))b.setAttribute('aria-pressed',b.dataset.stop===name)
+    describe(name)
+  }
+  planViewer.update({layout:currentPlan})
+  describe(planViewer.view.select)
 }

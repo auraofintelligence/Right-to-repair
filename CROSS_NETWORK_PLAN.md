@@ -8,7 +8,7 @@
 
 The optional public download can reopen the workshop during an outage. The separate [Cloudflare rehearsal](CLOUDFLARE_MIGRATION.md) tests one workshop with a shared list and competing loan requests. A member needs both a valid co-op session and an active workshop role. Offline actions wait for the server. This trial does not provide an encrypted queue, cross-site authority or a production register.
 
-The [island map](https://auraofintelligence.github.io/Right-to-repair/#island) uses six rounded Sandworm trial points over Living Twin roads and coastline. The [participation page](https://auraofintelligence.github.io/Right-to-repair/#participate) links to the four corresponding Ready SET Co-op interest forms. No personal data is appended to the links.
+The [island map](https://auraofintelligence.github.io/Right-to-repair/#island) uses six rounded Sandworm trial points over [Digital Earth Australia satellite data](CREDITS.md). The [participation page](https://auraofintelligence.github.io/Right-to-repair/#participate) links to the four corresponding Ready SET Co-op interest forms. No personal data is appended to the links.
 
 Stages 5–8 exercise a local register, custody history, time-limited offers and withdrawals. Each pilot issues IDs under a random namespace. A second browser can review an exercise JSON, remember withdrawal revisions and reject an older offer. This exercise schema is separate from the longer-term example below. It accepts no external authority or production dispatch requests. A previous recipient must receive a newer withdrawal file to learn about a withdrawal.
 

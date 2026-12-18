@@ -2,7 +2,7 @@
 
 [Return to Right to Repair](https://auraofintelligence.github.io/Right-to-repair/)
 
-The photographs below show other repair and learning spaces. They do not document a workshop operating on Minjerribah. The remaining scenes are concept illustrations, including AI-generated artwork from the shared library. Floating links on the island illustration are shortcuts. See the separate island map for geographic references.
+The photographs below show other repair and learning spaces. They do not document a workshop operating on Minjerribah. The remaining scenes are concept illustrations, including AI-generated artwork from the shared library. The home page shows a 3D proposal built from the two floor plans. The location reference uses satellite data.
 
 ## Creative Commons photographs
 
@@ -16,7 +16,11 @@ These works retain their own licences. The local files are Wikimedia Commons ori
 
 ## Maps and models
 
-Roads and coastline © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The simplified coordinate extract in [island-data.js](island-data.js) is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). It uses the coastline and road paths in the [Living Twin geography data](https://github.com/auraofintelligence/minjerribah-living-twin/blob/75966f133b424907ec2e7a9a258a6c2b8e59b286/data/geography.json). The northern view is clipped and projected locally. The six trial points are rounded from [Sandworm's Straddie starting map](https://github.com/auraofintelligence/sandworm-island-infrastructure/blob/a53070e269762ccd88159c9b5d3a05b7c1540809/public/straddie-start.js). Roles are hypothetical. Do not use this view for navigation.
+[Northern Minjerribah](minjerribah.webp) uses the 2024 high-tide true-colour composite from [Digital Earth Australia](https://knowledge.dea.ga.gov.au/data/product/dea-tidal-composites/). Newey, V., Bishop-Taylor, R., Phillips, C. and Sagar, S. (2025). [Digital Earth Australia Tidal Composites](https://doi.org/10.26186/150381). Geoscience Australia, Canberra. © Commonwealth of Australia (Geoscience Australia). Contains modified Copernicus Sentinel data (2023–2025). Released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This is a composite from multiple dates. The workshop does not claim a live feed or an approved facility.
+
+[The packaging script](tools/map.mjs) joins 32 WMS tiles and compresses the result for offline use. The geographic extent is 153.355° to 153.575° E and 27.37° to 27.76° S. The site crops the north for display and overlays separate study points. Those points are examples of where electronics could be used.
+
+Earlier mapping data, retained for reference only. Roads and coastline © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The simplified coordinate extract in [island-data.js](island-data.js) is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). It uses the coastline and road paths in the [Living Twin geography data](https://github.com/auraofintelligence/minjerribah-living-twin/blob/75966f133b424907ec2e7a9a258a6c2b8e59b286/data/geography.json). The previous line map is no longer displayed. The six trial points are rounded from [Sandworm's Straddie starting map](https://github.com/auraofintelligence/sandworm-island-infrastructure/blob/a53070e269762ccd88159c9b5d3a05b7c1540809/public/straddie-start.js). Roles are hypothetical. Do not use this view for navigation.
 
 Based on minjerribah-living-twin by Luke Nathan Hayes / Strange But True / Aura of Intelligence.
 Original project: https://github.com/auraofintelligence/minjerribah-living-twin

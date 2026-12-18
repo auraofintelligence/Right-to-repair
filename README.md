@@ -10,6 +10,12 @@ A monitor on Minjerribah turns pink. Its owner has some skills but lacks the tes
 
 This is a proposal for an electronics workshop on Minjerribah / North Stradbroke Island, Queensland. There is no live intake, approved site or confirmed funding. Fourteen short chapters take the reader from [case EL-001](EL-001.md) to a possible network of locally owned facilities.
 
+## Start with the electronics
+
+[Plan a build](https://auraofintelligence.github.io/Right-to-repair/#workshop) from a reused noticeboard screen, a spare display kit or a blank list. Set your own AUD limit. Separate untested donors from available parts. Only rows marked Buy add their quantity times unit price to the cash total, plus freight and extras. Missing items stay visible. No prices, supplier stock or compatibility are assumed. The three lists save in this browser, separately from the pilot. Download each list as JSON for your records.
+
+[Visit the test bench](https://auraofintelligence.github.io/Right-to-repair/#plans/bench) or [compare workshop layouts](https://auraofintelligence.github.io/Right-to-repair/#plans/3d). Drag or use the arrow keys to rotate. Selecting a fitting shows its footprint. Choose a station to see the related task. Download 3D exports the whole current layout in metres as a GLB with named fittings. It respects the partition and clear-studio settings. Heights, finishes and the equipment on the bench are illustrative. No site has been chosen.
+
 ## Save the workshop for an outage
 
 Open the [workshop](https://auraofintelligence.github.io/Right-to-repair/) online and choose **Save for offline use** at the bottom of any chapter. Leave the tab open until the save completes. Then bookmark that address and try it in aeroplane mode. The public copy includes diagrams, photographs, calculators and the 25 lesson drafts. External links still need internet access. Use **Export pilot** separately for your own entries. Removing the offline copy leaves those entries alone.
@@ -55,7 +61,9 @@ GitHub Pages serves the root of main. Open index.html directly with JavaScript e
 | index.html, style.css, app.js, mark.svg | Chapter content, navigation, filtering, downloads and calculations |
 | workshop.webp, sprites.webp, art/, photos/ | Original concept and sprites, versioned network art and Creative Commons photographs |
 | stages.json, activities.js, ledger.js | Ten pilot activities, local persistence and review-only exchanges |
-| studio.js, studio.css, model.js, island-data.js | Scene controls, map, network destinations and on-demand orthographic model |
+| workshop-geometry.js, model.js | Shared centimetre geometry, selectable cutaways and GLB export |
+| studio.js, studio.css, parts.js | Workshop preview, station links and local parts budgets |
+| tools/map.mjs, minjerribah.webp | Satellite reference for proposed uses of repaired electronics |
 | plans.py, A.svg, B.svg, A.json, B.json | Centimetre floor plans generated from common geometry |
 | equipment.json, courses.json | Source catalogue and curriculum |
 | build.py, catalogue.js, lessons/ | Bundles both catalogues for offline use and creates v1 draft packets |

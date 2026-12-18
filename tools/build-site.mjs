@@ -3,7 +3,7 @@ import {mkdirSync,readFileSync,writeFileSync,readdirSync,existsSync,lstatSync} f
 import {dirname,join} from 'node:path'
 import {createHash} from 'node:crypto'
 const files=[
-  'index.html','mark.svg','style.css','studio.css','studio.js','app.js','model.js','island-data.js',
+  'index.html','mark.svg','style.css','studio.css','studio.js','app.js','model.js','workshop-geometry.js','parts.js','minjerribah.webp',
   'catalogue.js','activities.js','ledger.js','desk.js','desk.css','workshop.webp','sprites.webp',
   'A.svg','B.svg','A.json','B.json','equipment.json','register.csv','courses.json','twin-example.json',
   ...process.argv.includes('--pages')?[]:['CREDITS.md','LICENCE.md']

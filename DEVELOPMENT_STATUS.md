@@ -1,6 +1,12 @@
-# Development status · 18 December 2026
+# Development status · 19 December 2026
 
 [Public site](https://auraofintelligence.github.io/Right-to-repair/) · [Repository history](https://github.com/auraofintelligence/Right-to-repair/commits/main/)
+
+## Electronics workshop release
+
+The homepage opens on a draggable workshop built from the A and B plans. The six close-ups connect intake, testing, donor parts, specialist work, advice and collection to related tasks. Layout A and B export to GLB with named objects in metres. The Khronos validator and the footprint checks in tests/models.test.cjs cover both variants with and without the folding table. Heights and equipment details are illustrative. No cinematic render was generated.
+
+The parts planner keeps three independent local lists. Costs use entered AUD prices, quantities and extras. Untested donors stay flagged. Export lists separately from pilot files. The homepage and island chapter use a credited DEA satellite composite. The map shows use cases for electronics. No island simulation or site selection was made.
 
 ## Offline workshop and private loan rehearsal
 

@@ -9,29 +9,8 @@ const media = key => photo[key] || 'art/'+key+'@1.webp'
 const sprite = name => 'art/'+name+'@1.png'
 const external = (href,text) => `<a target="_blank" rel="noopener noreferrer" href="${href}">${text} ↗</a>`
 const icons = stages.map(s=>sprite('straddie.'+s.icon))
-let currentPlan='A', stageIndex=0, sceneIndex=0
+let currentPlan='A', stageIndex=0
 
-const scenes = [
-  ['culture.digital-twin','Island twin','Follow a broken screen from the kitchen table to a shared island workshop, then see how a whole network could keep it working.','Build the workshop','expansion/0','Follow case EL-001','library/0',
-    [['Workshop',55,55,'plans'],['Island map',76,35,'island'],['Local compute',82,68,'expansion/7']]],
-  ['culture.cooperative','Community bench','What if the skill you need lives across the road? Plan a repair day, share a kit and teach the next person.','Host a repair day','expansion/2','Choose a skill','training',
-    [['Training',60,40,'expansion/4'],['Take part',81,65,'participate']]],
-  ['middle.national-discovery','National network','One island can test an idea. Ten communities can test whether it travels. Explore the path to a proposed 3,000 local computing sites.','Model expansion','expansion/9','Test an exchange','expansion/8',
-    [['Local ownership',59,54,'cost'],['Regional exchange',77,33,'expansion/8']]]
-]
-function setScene(i){
-  sceneIndex=(i+scenes.length)%scenes.length
-  const [key,title,intro,action,target,extra,link,pins]=scenes[sceneIndex]
-  el('panorama').style.backgroundImage='url("'+media(key)+'")'
-  el('intro').textContent=intro
-  el('sceneTitle').textContent='0'+(sceneIndex+1)+' / 03 · '+title
-  el('explore').href='#'+target
-  el('explore').innerHTML=action+'<span>→</span>'
-  el('secondary').href='#'+link
-  el('secondary').textContent=extra
-  el('hotspots').innerHTML=pins.map(([name,x,y,href])=>
-    `<a href="#${href}" style="left:${x}%;top:${y}%"><i></i>${name}</a>`).join('')
-}
 const banners = {
   why:['reuse.material-streams',1], tools:['bench',1], library:['resilience.practice-1536',2],
   training:['culture.cooperative',4], twins:['culture.uses',5], cost:['middle.economics',3],
@@ -39,9 +18,22 @@ const banners = {
 }
 
 function startStudio(){
-  setScene(0)
-  el('sceneBack').onclick=()=>setScene(sceneIndex-1)
-  el('sceneNext').onclick=()=>setScene(sceneIndex+1)
+  const hint=el('modelHint')
+  const initial='Drag to rotate · Select a fitting to measure it'
+  const demo=benchView(el('preview3d'),name=>{
+    const item=catalogue.layouts[demo.view.layout].assets[name]
+    hint.textContent=item?name+' · '+item.bounds[2]+' × '+item.bounds[3]+' cm':initial
+  })
+  for(const btn of document.querySelectorAll('[data-show]'))btn.onclick=()=>{
+    const selected=btn.dataset.show,bench=selected==='bench'
+    demo.update({layout:bench?demo.view.layout:selected,focus:bench?'test bench':'',select:'',angle:bench?12:-22,tilt:bench?28:36})
+    for(const option of document.querySelectorAll('[data-show]'))option.setAttribute('aria-pressed',option===btn)
+    hint.textContent=bench?'Shared diagnostic bench · 280 × 80 cm':initial
+  }
+  el('enterModel').onclick=()=>{
+    choose(demo.view.layout)
+    el('enterModel').href=demo.view.focus?'#plans/bench':'#plans/3d'
+  }
   for(const [id,[key,i]] of Object.entries(banners)){
     const section=el(id)
     const head=document.createElement('div')
@@ -70,13 +62,17 @@ function startStudio(){
   setupTransfer()
 }
 function studioRoute(key,tab){
+  if(key==='workshop') partsDesk(tab)
   if(key==='expansion') renderStage(/^[0-9]$/.test(tab)?Number(tab):0)
   if(key==='island') atlas(/^[0-5]$/.test(tab)?Number(tab):0)
-  if(key==='plans' && tab==='3d' && el('modelView').hidden) el('dimension').click()
+  if(key==='plans' && ['3d','bench'].includes(tab)){
+    if(el('modelView').hidden)el('dimension').click()
+    document.querySelector(tab==='bench'?'[data-stop="test bench"]':'[data-stop=""]').click()
+  }
 }
 
 const stations=[
-  ['Mallon Street',153.407815,-27.499095,'workshop-maker-space','Workshop and stores','Could a secure bench at the north yard test a display before it goes back to the ferry landing? Price the works independently of tunnel construction.','workshop','plans/3d','Compare the fit-out','https://sandwormsystems.xyz/mallon-yard?site=north&view=entry','Mallon yard study'],
+  ['Mallon Street',153.407815,-27.499095,'workshop-maker-space','Workshop and stores','Could a shared bench test a noticeboard screen before it goes back into service? Compare the two layouts and check the cost of missing parts.','workshop','plans/3d','Compare the fit-out','https://sandwormsystems.xyz/mallon-yard?site=north&view=entry','Mallon yard study'],
   ['Junner Street',153.402147,-27.503026,'ferry-terminal','Ferry information','A failed display needs an authorised swap and a recent offline copy of the timetable. Rehearse the handover and record when the copy expires.','sandworm.ferry-hall','expansion/7','Run the outage drill','https://sandwormsystems.xyz/gumpi-terminal','Gumpi terminal study'],
   ['One Mile',153.403242,-27.493515,'trades-repairs','Parts and freight','Batch parts by revision. Compare another ferry trip with an approved local donor. Confirm the operator and destination before shipping.','reuse.home-reuse-depot','expansion/6','Log a handover','https://auraofintelligence.github.io/straddie-tip-loop-lab/','Tip Loop Lab'],
   ['Amity Point',153.440777,-27.395413,'community-club','Club repair day','A club could host a portable kit and pair a learner with a mentor. Ask about space, access, supervision and insurance before inviting owners.','culture.cooperative','expansion/2','Plan an event','https://readysetco-op.com/events.html','Co-op events'],
@@ -85,18 +81,12 @@ const stations=[
 ]
 function atlas(idx){
   const [place,,,icon,title,copy,pic,target,act,href,link]=stations[idx]
-  // Local equirectangular projection of the northern study area.
-  const xy=([lon,lat])=>[Math.round(58+(lon-153.38)*3400),Math.round(115+(-lat-27.395)*3830)]
-  const trace=coords=>coords.map(c=>xy(c).join(',')).join(' ')
-  const labels=[[310,469],[139,605],[108,394],[235,59],[572,202],[413,806]]
+  // WMS north-up satellite extent. Fit the full width and crop only the south.
+  const xy=([lon,lat])=>[(lon-153.355)*720/.22,(-27.37-lat)*1436/.39]
+  const labels=[[300,452],[117,589],[110,371],[236,54],[596,138],[507,799]]
   el('atlas').innerHTML=`<div class="land">
     <svg viewBox="0 0 720 900" role="group" aria-label="Northern Minjerribah proposal map">
-    <defs><pattern id="mesh" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#174456"/></pattern>
-    <linearGradient id="forest" x2="1" y2="1"><stop stop-color="#226356"/><stop offset="1" stop-color="#102e38"/></linearGradient></defs>
-    <rect width="720" height="900" fill="url(#mesh)"/>
-    <polygon fill="url(#forest)" points="${trace(islandData.coast)}" stroke="#ebdcb0" stroke-width="5"/>
-    ${islandData.roads.map(r=>`<polyline points="${trace(r)}" fill="none" stroke="#7fb9a5" stroke-width="2"/>`).join('')}
-    <text x="350" y="595" fill="#abd8c6" font-size="24" text-anchor="middle" letter-spacing="5">MINJERRIBAH</text>
+    <image href="minjerribah.webp" width="720" height="1436" preserveAspectRatio="none"/>
     <text x="660" y="60" fill="white" font-size="24">↑ N</text>
     ${stations.map(([name,x,y],i)=>{
       const [px,py]=xy([x,y]), [lx,ly]=labels[i]
@@ -108,7 +98,7 @@ function atlas(idx){
     <div class="place"><img class="wide" src="${media(pic)}" alt="Illustration for ${place} proposal">
     <div><small>Proposed · ${place}</small><img class="pin" src="${sprite('map.'+icon)}" alt=""><h2>${title}</h2>
     <p>${copy}</p><div class="row"><a class="cta" href="#${target}">${act}</a>${external(href,link)}</div></div></div>
-    <p class="fine">Northern study area · Sandworm trial points, illustrative roles only. Roads and coast via the Minjerribah Living Twin. ${external('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors · ODbL')}</p>`
+    <p class="fine">Northern Minjerribah · Sandworm study points. Satellite composite © Geoscience Australia, 2024. ${external('https://doi.org/10.26186/150381','DEA Tidal Composites · CC BY 4.0')}</p>`
   const connections=[
     ['ferry-terminal','Sandworm','Compare landing options and follow the yard proposal.','https://sandwormsystems.xyz/island-tour#ferry'],
     ['project-roundtable','Ready SET Co-op','Coordinate roles, volunteer hours and work records.','https://readysetco-op.com/work-records.html'],
