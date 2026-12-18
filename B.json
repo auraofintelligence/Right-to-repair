@@ -1,0 +1,434 @@
+{
+  "id": "RTR-B",
+  "status": "proposed",
+  "units": "cm",
+  "origin": "top left at glazed end, x right along length, y down across width, z above floor",
+  "height": null,
+  "footprint": [
+    1180,
+    622
+  ],
+  "transport": [
+    1180,
+    220
+  ],
+  "siteTransform": null,
+  "rooms": {
+    "common": {
+      "bounds": [
+        0,
+        0,
+        800,
+        622
+      ],
+      "subtract": [
+        "meeting",
+        "washroom"
+      ]
+    },
+    "meeting": [
+      400,
+      0,
+      400,
+      290
+    ],
+    "workshop": {
+      "bounds": [
+        800,
+        0,
+        380,
+        622
+      ],
+      "subtract": [
+        "store"
+      ]
+    },
+    "washroom": [
+      560,
+      410,
+      240,
+      212
+    ],
+    "store": [
+      960,
+      410,
+      220,
+      212
+    ]
+  },
+  "walls": [
+    [
+      0,
+      0,
+      1180,
+      0
+    ],
+    [
+      1180,
+      0,
+      1180,
+      622
+    ],
+    [
+      1180,
+      622,
+      0,
+      622
+    ],
+    [
+      0,
+      0,
+      0,
+      297
+    ],
+    [
+      0,
+      403,
+      0,
+      622
+    ],
+    [
+      400,
+      0,
+      400,
+      290
+    ],
+    [
+      400,
+      290,
+      650,
+      290
+    ],
+    [
+      750,
+      290,
+      800,
+      290
+    ],
+    [
+      800,
+      0,
+      800,
+      295
+    ],
+    [
+      800,
+      405,
+      800,
+      622
+    ],
+    [
+      560,
+      410,
+      615,
+      410
+    ],
+    [
+      715,
+      410,
+      800,
+      410
+    ],
+    [
+      560,
+      410,
+      560,
+      622
+    ],
+    [
+      960,
+      410,
+      1015,
+      410
+    ],
+    [
+      1115,
+      410,
+      1180,
+      410
+    ],
+    [
+      960,
+      410,
+      960,
+      622
+    ]
+  ],
+  "openings": [
+    [
+      0,
+      297,
+      0,
+      403
+    ],
+    [
+      650,
+      290,
+      750,
+      290
+    ],
+    [
+      800,
+      295,
+      800,
+      405
+    ],
+    [
+      615,
+      410,
+      715,
+      410
+    ],
+    [
+      1015,
+      410,
+      1115,
+      410
+    ]
+  ],
+  "assets": {
+    "video screen": {
+      "bounds": [
+        410,
+        74,
+        12,
+        125
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "camera": {
+      "bounds": [
+        423,
+        130,
+        10,
+        12
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "conference table": {
+      "bounds": [
+        510,
+        93,
+        180,
+        85
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "seat0": {
+      "bounds": [
+        528,
+        48,
+        45,
+        39
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "seat1": {
+      "bounds": [
+        614,
+        48,
+        45,
+        39
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "seat2": {
+      "bounds": [
+        528,
+        184,
+        45,
+        39
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "seat3": {
+      "bounds": [
+        614,
+        184,
+        45,
+        39
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "test bench": {
+      "bounds": [
+        850,
+        12,
+        280,
+        79
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "stool900": {
+      "bounds": [
+        900,
+        104,
+        40,
+        40
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "stool1040": {
+      "bounds": [
+        1040,
+        104,
+        40,
+        40
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "mobile table": {
+      "bounds": [
+        921,
+        240,
+        169,
+        82
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "AC workshop": {
+      "bounds": [
+        1150,
+        125,
+        22,
+        90
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "AC common": {
+      "bounds": [
+        268,
+        9,
+        90,
+        20
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "AC meeting": {
+      "bounds": [
+        680,
+        9,
+        90,
+        20
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "basin": {
+      "bounds": [
+        575,
+        544,
+        70,
+        55
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "WC": {
+      "bounds": [
+        713,
+        536,
+        52,
+        72
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "shelves": {
+      "bounds": [
+        973,
+        554,
+        194,
+        53
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    },
+    "folding lunch table": {
+      "bounds": [
+        100,
+        535,
+        177,
+        70
+      ],
+      "status": "proposed",
+      "capture": null,
+      "custodian": null,
+      "sharing": "unassigned",
+      "service": []
+    }
+  },
+  "rect": "x,y,length,width",
+  "segments": "x1,y1,x2,y2",
+  "source": "https://wanzhistruc.com/product/40ft-expandable-container-house/",
+  "clearXR": [
+    47,
+    40,
+    300,
+    250
+  ]
+}

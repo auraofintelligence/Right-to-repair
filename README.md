@@ -15,3 +15,9 @@ Use the same case ID in the register across all three projects. Match wanted and
 For batteries, record chemistry if known, condition, manufacturer support and specialist assessment for repair, second life or recycling. Exclude damaged packs from the parts exchange. Refer enquiries to [B-cycle](https://bcycle.com.au/).
 
 For urban mining, investigate rare earth magnets in retired hard drives separately from battery metals. Record weights, processor and verified yields. Leave unknowns blank. Keep working assemblies intact where useful. Compare whole component reuse with specialist recovery using documented outputs.
+
+## Website and licence
+
+Open [index.html](index.html) in a browser. The tools work locally. The parts register is a downloadable CSV and the case notes stay on the visitor’s device.
+
+© 2026 Luke Nathan Hayes / Strange But True / Aura of Intelligence. See the [Strange But True Public Source Licence](LICENCE.md) for reuse and attribution. [Request permission](https://strangebuttrue.xyz/contact.html?topic=Licence%20or%20reuse%20permission#contact-form-title).
