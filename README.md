@@ -10,6 +10,12 @@ A monitor on Minjerribah turns pink. Its owner has some skills but lacks the tes
 
 This is a proposal for an electronics workshop on Minjerribah / North Stradbroke Island, Queensland. There is no live intake, approved site or confirmed funding. Fourteen short chapters take the reader from [case EL-001](EL-001.md) to a possible network of locally owned facilities.
 
+## Save the workshop for an outage
+
+Open the [workshop](https://auraofintelligence.github.io/Right-to-repair/) online and choose **Save for offline use** at the bottom of any chapter. Leave the tab open until the save completes. Then bookmark that address and try it in aeroplane mode. The public copy includes diagrams, photographs, calculators and the 25 lesson drafts. External links still need internet access. Use **Export pilot** separately for your own entries. Removing the offline copy leaves those entries alone.
+
+Shared loans are a separate [Cloudflare trial](CLOUDFLARE_MIGRATION.md) tested locally. GitHub Pages has no account connection and sends no pilot records to the trial. A pending request never reserves equipment.
+
 ## Run a local pilot
 
 Use the illustrated stage bar on the home page. Stages can overlap. Each has a working exercise, an incremental allowance, a staffing note and three self-reported evidence checks.
@@ -55,6 +61,8 @@ GitHub Pages serves the root of main. Open index.html directly with JavaScript e
 | build.py, catalogue.js, lessons/ | Bundles both catalogues for offline use and creates v1 draft packets |
 | register.csv, EL-001.md, twin-example.json | Case, parts register and synthetic exchange example |
 | DEVELOPMENT_STATUS.md | Verification, integration limits and review queue |
+| tools/build-site.mjs, tools/offline.template | Public download list, file checksums and member build |
+| cloud/, tests/, CLOUDFLARE_MIGRATION.md | Separate D1 register, co-op gateway, local tests and cutover instructions |
 
 Use Python 3 in UTF-8 mode and Node. Run from the repository root.
 
@@ -63,11 +71,14 @@ python -X utf8 plans.py
 python -X utf8 build.py
 python -X utf8 check.py
 node --check app.js
+npm ci
+npm run pages
 node test.cjs
 node pilot.test.cjs
+node tests/pages.test.cjs
 ```
 
-The two browser checks need Playwright for Node and Edge on Windows or Playwright Chromium elsewhere. Pass the deployed URL to either script to repeat it against Pages. Review generated changes before committing.
+Use Node 24.6 or newer with Edge on Windows or Playwright Chromium elsewhere. Pass the deployed URL to each browser script to repeat it against Pages. Regenerate offline.js with npm run pages after editing any public file. Review generated changes before committing.
 
 ## Contributing and rights
 

@@ -1,0 +1,21 @@
+{
+  "name": "minjerribah-repair",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENCE.md",
+  "scripts": {
+    "pages": "node tools/build-site.mjs --pages",
+    "build": "node tools/build-site.mjs",
+    "test": "node --test tests/register.test.cjs",
+    "test:browser": "node tests/offline.test.cjs && node tests/pages.test.cjs",
+    "dry-run": "npm run build && cf deploy --dry-run && node tools/check-package.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.2.0",
+    "cf": "1.1.0",
+    "miniflare": "5.20261208.1",
+    "playwright": "1.62.1",
+    "vite": "8.4.4"
+  }
+}

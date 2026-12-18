@@ -1,0 +1,15 @@
+.desk{padding:clamp(16px,3vw,32px);background:#0c2730;border:1px solid #365963;border-radius:14px;margin:24px 0}
+.desk h2{margin:8px 0 12px}
+.desk h3{margin-bottom:8px}
+.desk p{margin:10px 0 16px}
+.desk button,.desk select{min-height:44px;font-size:16px}
+.desk .row{gap:10px}
+.desk output{font-weight:500}
+.desk .unit{padding:16px 0;border-top:1px solid #35525f;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.unit span{display:block;font-size:15px;color:var(--text)}
+.unit .pending{color:var(--gold)}
+#offlineTools{font-size:15px;padding:18px 0;border-top:1px solid var(--rule)}
+#offlineTools button{font-size:15px}
+#offlineTools p{margin:10px 0}
+#desk[hidden],#offlineTools button[hidden]{display:none}
+@media(max-width:600px){.desk button{font-size:15px}.desk .unit{display:block}.unit .row{margin-top:12px}}

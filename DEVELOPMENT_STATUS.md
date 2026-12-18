@@ -2,6 +2,14 @@
 
 [Public site](https://auraofintelligence.github.io/Right-to-repair/) · [Repository history](https://github.com/auraofintelligence/Right-to-repair/commits/main/)
 
+## Offline workshop and private loan rehearsal
+
+GitHub Pages stays on the local edition. The footer offers an opt-in, checksum-verified download scoped to this project. No sign-in or upload is needed. The member package adds a separate shared register at #twins. See [migration and rollback](CLOUDFLARE_MIGRATION.md).
+
+Cloudflare dry run checked the D1 and assets bindings and compared 136 packaged files byte for byte. A local Worker and D1 rehearsal covered permissions, duplicate submissions, stale revisions, simultaneous loans, return to service review, withdrawal and a disconnected device. The Ready SET Co-op session resolver and account migrations from the local checkout at 2af7ba6 were exercised against synthetic rows. Registration and login ceremonies were outside this test.
+
+No Cloudflare deployment, D1 provisioning, membership enrolment, DNS change or portal publication. The reviewed co-op account and register remain independent. Next technical step is an isolated staging trial with an approved workshop steward, reviewed gateway, reconciled item IDs and a tested restore. Avoid a second live register for the same physical items.
+
 ## Visual expansion release
 
 The first release at 4b77a71 was followed by the ten interactive stages. See [the current README](README.md) for how to run a two-device pilot. The visual layer uses 41 hash-verified shared assets, three separately licensed photographs and the Living Twin coastline. The cutaway is an orthographic diagram using the two existing layouts. No new cinematic workshop rendering was made.
