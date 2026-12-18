@@ -31,7 +31,7 @@ Used under the Strange But True Public Source Licence.
 [Sprite and Image Library](https://auraofintelligence.github.io/sprite-and-image-library/) supplies the scene illustrations and individual sprites. Each original file in [art/](art/) has a matching asset receipt with its versioned library ID, credit, source commit, licence, dimensions and SHA-256. The existing workshop.webp and sprites.webp remain in the original project. None of these works implies endorsement by a person, organisation or place pictured.
 
 Based on Minjerribah Site and Service Ideas by Luke Nathan Hayes / Strange But True / Aura of Intelligence.
-> Original project: https://github.com/auraofintelligence/multi-site-Minjerribah-network  
+> Original project: https://github.com/auraofintelligence/multi-site-Minjerribah-network
 > Used under the Strange But True Public Source Licence.
 
 [Source licence](https://github.com/auraofintelligence/multi-site-Minjerribah-network/blob/1cea256622f721a8f9c0c1f8719ce3054fdd2e2d/LICENCE.md) · [network.connections-hero@1](https://github.com/auraofintelligence/multi-site-Minjerribah-network/blob/1cea256622f721a8f9c0c1f8719ce3054fdd2e2d/assets/heroes/connections-hero.webp) · [network.sources-hero@1](https://github.com/auraofintelligence/multi-site-Minjerribah-network/blob/1cea256622f721a8f9c0c1f8719ce3054fdd2e2d/assets/heroes/sources-hero.webp) · [network.structure-hero@1](https://github.com/auraofintelligence/multi-site-Minjerribah-network/blob/1cea256622f721a8f9c0c1f8719ce3054fdd2e2d/assets/heroes/structure-hero.webp)

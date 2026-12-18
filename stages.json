@@ -1,0 +1,172 @@
+[
+  {
+    "label": "Design",
+    "title": "Walk the floor",
+    "timing": "Months 0–2",
+    "cost": 500,
+    "image": "network.sources-hero",
+    "icon": "open-sketchbook",
+    "brief": "Mark out the footprint with tape. Walk from the entrance to the shared bench while someone else carries a screen to secure storage.",
+    "team": "One lead for 4 hours a week, a repairer and an access reviewer. Confirm site brief and owner permission.",
+    "checks": [
+      "Review both plans with three people",
+      "Walk the full route at scale",
+      "Record EL-001 without identifying the owner"
+    ],
+    "target": "plans",
+    "action": "Compare the drawings"
+  },
+  {
+    "label": "Portable kit",
+    "title": "Pack the first kit",
+    "timing": "Months 1–3",
+    "cost": 1980,
+    "image": "resilience.continuity-test-1536",
+    "icon": "field-trip-backpack",
+    "brief": "Start at a host venue with one repairer and one learner. Check the kit before anyone brings in a device.",
+    "team": "Four hours each per week. Agree insurance, session scope and a referral contact first. Add freight to the kit price.",
+    "checks": [
+      "Check each portable item",
+      "Complete five supervised assessments",
+      "Record all referrals and returns"
+    ],
+    "target": "tools",
+    "action": "Edit quantities"
+  },
+  {
+    "label": "Repair events",
+    "title": "Host a repair day",
+    "timing": "Months 3–6",
+    "cost": 3280,
+    "image": "cafe",
+    "icon": "shared-picnic-table",
+    "brief": "Invite owners to learn alongside a fixer. Keep the welcome desk separate from the bench. Log barriers as carefully as fixes.",
+    "team": "Host, repairer and recorder for six hours each. Allow $500 per event, plus stage two tools. Confirm venue controls and collection arrangements.",
+    "checks": [
+      "Hold three events",
+      "Record 15 outcomes",
+      "Account for every device"
+    ],
+    "target": "library",
+    "action": "Open the case library"
+  },
+  {
+    "label": "Workshop",
+    "title": "Open the shared room",
+    "timing": "Months 6–18",
+    "cost": 73310,
+    "image": "workshop",
+    "icon": "workshop-cabin",
+    "brief": "Price a shell and fit-out. Test whether one shared bench can handle demand before adding another station.",
+    "team": "Coordinator and technician share 38 paid hours a week. Confirm tenure, access, services and extraction with qualified reviewers.",
+    "checks": [
+      "Rehearse visitor flow and evacuation",
+      "Test a video referral",
+      "Review 12 weeks of use and servicing"
+    ],
+    "target": "cost",
+    "action": "Model annual overheads"
+  },
+  {
+    "label": "Training",
+    "title": "Teach a repair skill",
+    "timing": "Months 12–24",
+    "cost": 7750,
+    "image": "lab",
+    "icon": "outdoor-presentation",
+    "brief": "Build a five-session trial from the Ready SET Co-op lesson drafts. Check what learners already need and complete a practice question.",
+    "team": "Trainer for eight hours a week, industry mentor and staff reviewer. Include $3,000 of mentor preparation. Fund supervision and check scope.",
+    "checks": [
+      "Review all 25 modules",
+      "Trial five with ten learners",
+      "Agree two paid placements"
+    ],
+    "target": "training",
+    "action": "Explore all modules"
+  },
+  {
+    "label": "Asset twins",
+    "title": "Catalogue island equipment",
+    "timing": "Months 18–30",
+    "cost": 6650,
+    "image": "culture.digital-twin",
+    "icon": "pocket-ai-projector",
+    "brief": "Give each item a stable local ID. Record service, model revision and lending permission separately. Practise withdrawing an offer.",
+    "team": "Custodian for six hours and capture lead for four each week. Add $2,000 for local storage. Agree reuse terms and a restore procedure.",
+    "checks": [
+      "Enrol three willing organisations",
+      "Register 30 permitted assets",
+      "Withdraw a listing and restore a backup"
+    ],
+    "target": "twins",
+    "action": "Read the data agreement"
+  },
+  {
+    "label": "Specialists",
+    "title": "Send a job across the bay",
+    "timing": "Years 2–4",
+    "cost": 89000,
+    "image": "middle.federation",
+    "icon": "island-ferry",
+    "brief": "Record both sides of a specialist handover. A second shell and further works need separate specialist plant quotes.",
+    "team": "Two leads and a shared trainer, 95 paid hours per week in total. Confirm demand, transport, authority and secure storage.",
+    "checks": [
+      "Complete ten referrals",
+      "Confirm custody both ways",
+      "Compare travel with measured savings"
+    ],
+    "target": "island",
+    "action": "Explore the island map"
+  },
+  {
+    "label": "Local compute",
+    "title": "Run an outage drill",
+    "timing": "Years 2–5",
+    "cost": 25000,
+    "image": "middle.installation",
+    "icon": "island-radio-dish",
+    "brief": "Take the exercise offline. Test how long the kiosk can run, inspect the age of its notices and check what can leave the local node.",
+    "team": "A 0.4 full-time operator role plus paid governance sessions. Size power, storage and cooling. Agree data exclusions with knowledge holders.",
+    "checks": [
+      "Lose the network in a drill",
+      "Restore within four hours",
+      "Prove a restricted item stays local"
+    ],
+    "target": "library/3",
+    "action": "Open the power calculator"
+  },
+  {
+    "label": "Federation",
+    "title": "Exchange approved offers",
+    "timing": "Years 4–6",
+    "cost": 60000,
+    "image": "network.structure-hero",
+    "icon": "connected-campus",
+    "brief": "Send a limited availability list to three simulated partners. Check how expiry, a loan and a withdrawal change the result.",
+    "team": "Regional coordinator and three custodians. Allow $20,000 per node. Agree issuer IDs, support, revocation and exit rights.",
+    "checks": [
+      "Exchange a permitted listing",
+      "Reject an expired offer",
+      "Resolve a competing loan"
+    ],
+    "target": "twins",
+    "action": "Inspect the sample record"
+  },
+  {
+    "label": "Replication",
+    "title": "Launch another community",
+    "timing": "Year 6 onward",
+    "cost": 250000,
+    "image": "middle.national-discovery",
+    "icon": "living-earth",
+    "brief": "Model one cohort at a time. A national network of 3,000 local computing sites is an ambition. Each community decides whether to join.",
+    "team": "Two implementation staff and local leads. Review regional trials, governance and operating income first. Facilities cost extra.",
+    "checks": [
+      "Support ten independent launches",
+      "Measure annual cost per site",
+      "Rehearse one voluntary exit"
+    ],
+    "target": "participate",
+    "action": "Find a local role"
+  }
+]

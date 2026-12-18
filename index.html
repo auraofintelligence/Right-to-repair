@@ -8,12 +8,19 @@
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="catalogue.js"></script>
+<link rel="stylesheet" href="studio.css">
+<script defer src="island-data.js"></script>
+<script defer src='model.js'></script>
+<script defer src="studio.js"></script>
+<script defer src='ledger.js'></script>
+<script defer src="activities.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
 <header>
 <nav aria-label="Chapters">
 <a class="brand" href="#home"><img src="mark.svg" alt="" width="37" height="37">Right to Repair</a>
+<div class="quick"><a href="#expansion">Build</a><a href="#island">Island map</a><a href="#plans">Floor plans</a><a href="#training">Training</a><a href="#participate">Take part</a></div>
 <div class="row"><small id="progress"></small><select aria-label="Go to page" id="menu"></select></div>
 </nav>
 <div class="rail"><div id="line"></div></div>
@@ -22,13 +29,22 @@
 <main tabindex="-1">
 <section id="home" data-title="Home">
 
-<div class="hero"><div><small><i></i> Minjerribah · Queensland</small>
+<div class="panorama" id="panorama">
+<div class="hero-copy"><small>Minjerribah &nbsp; / &nbsp; Quandamooka Country</small>
 <h1>Right to<br><em>Repair</em></h1>
-<p class="lead">A screen goes pink on Straddie. Can a shared workshop save it another trip on the ferry?</p>
-<div class="row"><a class="cta" href="#why">Start exploring <span>→</span></a><a href="#plans">Compare floor plans</a></div></div>
-<figure><img src="workshop.webp" width="1150" height="863" alt="Concept illustration of a glass-fronted workshop among island trees"><figcaption>01 &nbsp; / &nbsp; Proposed island workshop</figcaption></figure></div>
-<div class="bar"><h2>On the workbench</h2><small>Field notes &amp; tools</small></div>
-<div class="topics"><a href="#library/0"><i style="--p:0% 0%"></i>First case</a><a href="#library/1"><i style="--p:50% 0%"></i>Repair bench</a><a href="#library/2"><i style="--p:100% 0%"></i>Spare parts</a><a href="#library/3"><i style="--p:0% 100%"></i>Batteries</a><a href="#library/4"><i style="--p:50% 100%"></i>Urban mining</a><a href="#library/5"><i style="--p:100% 100%"></i>Digital twin</a></div>
+<p id="intro">Follow a broken screen from the kitchen table to a shared island workshop, then see how a whole network could keep it working.</p>
+<div class="row"><a class="cta" id="explore" href="#expansion/0">Build the workshop <span>→</span></a><a id="secondary" href="#library/0">Follow case EL-001</a></div></div>
+<div id="hotspots"></div>
+<div class="scene-switch"><button aria-label="Previous scene" id="sceneBack">←</button><small id="sceneTitle"></small><button aria-label="Next scene" id="sceneNext">→</button></div>
+</div>
+<div class="roadhead"><h2>From one bench to 3,000 sites</h2><a href="#expansion">Explore all stages ↗</a></div>
+<div id="trail"></div>
+<div class="bar"><h2>Inside the repair network</h2><small>Proposed connections</small></div>
+<div class="gateways">
+<a href="#island"><img src="art/network.connections-hero@1.webp" alt="Illustrated relief map linking island sites" loading="lazy"><small>01 &nbsp; / &nbsp; Places</small><strong>Explore Minjerribah ↗</strong></a>
+<a href="#workshop"><img src="art/culture.dunwich@1.webp" alt="A proposed co-operative venue near the ferry" loading="lazy"><small>02 &nbsp; / &nbsp; Workshop</small><strong>Inside the workshop ↗</strong></a>
+<a href="#expansion/7"><img src="art/resilience.network-1536@1.webp" alt="Proposed solar-powered island kiosk" loading="lazy"><small>03 &nbsp; / &nbsp; Resilience</small><strong>Test a power cut ↗</strong></a>
+</div>
 </section>
 <section id="why" data-title="Why repair?" hidden>
 <small>Minjerribah &nbsp; / &nbsp; 02</small><h1>Why repair?</h1>
@@ -40,6 +56,10 @@
 </section>
 <section id="workshop" data-title="The workshop" hidden>
 <small>Minjerribah &nbsp; / &nbsp; 03</small><h1>The workshop</h1>
+<div class="gateways pair">
+<a href="#plans"><img src="workshop.webp" loading="lazy" alt="Original proposed island workshop"><strong>Review both layouts ↗</strong></a>
+<a href="#expansion/3"><img src="art/reuse.microfactory-tools@1.webp" loading="lazy" alt="Illustrated partner microfactory with sorting equipment"><strong>Test the workload ↗</strong></a></div>
+
 <p class="lead">One repairer, one learner and a host. Start with a single appointment and a visible route from arrival to collection.</p>
 <dl><dt>01 &nbsp; Welcome</dt><dd>The host records the symptom, scope and return arrangements. Keep the doorway clear and offer a seated conversation in the meeting room.</dd>
 <dt>02 &nbsp; Assess</dt><dd>Check permission and professional scope first. The pair shares a diagnostic bench. Bring in a remote specialist by video when the evidence is unclear.</dd>
@@ -50,31 +70,39 @@
 <section id="plans" data-title="Floor plans" hidden>
 <small>Minjerribah &nbsp; / &nbsp; 04</small><h1>Floor plans</h1>
 
-<div class="row choices"><button id="a" aria-pressed="true">A · Meeting first</button><button id="b" aria-pressed="false">B · Studio first</button></div>
-<div class="split"><a id="zoom" href="A.svg" target="_blank"><img id="plan" src="A.svg" alt="Top-down plan A with meeting room by entry"></a><div><p id="choice" aria-live="polite"></p><p>A pair shares the test bench. Fold the capture table away and clear the 3 × 2.5 m studio before headset use. Plan separate slots for teaching and scanning.</p><div class="row"><a id="full" href="A.svg" target="_blank">Enlarge plan ↗</a><a id="data" download href="A.json">3D data · JSON</a></div></div></div>
+<div class="row choices"><button id="dimension" aria-pressed="false">3D model</button><button id="a" aria-pressed="true">A · Meeting first</button><button id="b" aria-pressed="false">B · Studio first</button></div>
+<div id="modelView" hidden></div><div class="split"><a id="zoom" href="A.svg" target="_blank"><img id="plan" src="A.svg" alt="Top-down plan A with meeting room by entry"></a><div><p id="choice" aria-live="polite"></p><p>A pair shares the test bench. Fold the capture table away and clear the 3 × 2.5 m studio before headset use. Plan separate slots for teaching and scanning.</p><div class="row"><a id="full" href="A.svg" target="_blank">Enlarge plan ↗</a><a id="data" download href="A.json">3D data · JSON</a></div></div></div>
 <details><summary>Dimensions, sources and modelling assumptions</summary><p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/Sandy-Sports-Club/blob/main/docs/40ft-expandable-clubhouse-brief.md">Sandy Sports Club brief</a> references the <a target="_blank" rel="noopener noreferrer" href="https://wanzhistruc.com/product/40ft-expandable-container-house/">Wanzhi 40 ft house</a>. Both wings unfold on site, taking the indicative footprint from 11.8 × 2.2 m to 11.8 × 6.22 m, about 73.4 m² gross. <a target="_blank" rel="noopener noreferrer" href="https://wanzhistruc.com/wp-content/uploads/2025/05/40ft-expandable-container-house.jpg">Factory photo</a></p><p>Both drawings use the same scale. The JSON records centimetres from the top left. Heights and site coordinates await a survey. Confirm the quoted variant, fold lines, structure, partitions, door clearances, accessibility and services before construction.</p></details>
 <p>Both options reserve 73.4 m² gross, a 1.4 m circulation spine and a separate extracted rework bay. The 1.1 m internal openings assume sliding doors. Allow for wall thickness, cooling, fresh air, exhaust, turning space, accessible fittings and safe egress in a surveyed design. No compliance assessment has been made.</p>
 </section>
 <section id="tools" data-title="Tools &amp; equipment" hidden>
 <small>Minjerribah &nbsp; / &nbsp; 05</small><h1>Tools &amp; equipment</h1>
 <p>Choose the last stage to include. Adjust quantities to model borrowing, sharing or buying. All figures are AUD per unit, excluding delivery. Costs are estimates except for the marked supplier listing.</p>
+<p>Quantity changes are saved with the local pilot and update stage allowances. The export includes only the selected stages.</p>
 <div class="row"><label>Buy through stage <select id="stage"><option value="1">1 · Portable</option><option value="2">2 · Events</option><option selected value="3">3 · Workshop</option><option value="4">4 · Specialist</option><option value="5">5 · Capture</option></select></label><button id="restore">Reset quantities</button><button id="export">Download selection</button></div>
 <output id="summary"></output><div id="items"></div>
 <p>Open each line for requirements. Maintenance intervals are allowances pending manufacturer guidance. Confirm commissioning, training and safety provision even when borrowing. <a href="equipment.json" download>Full data (JSON)</a></p>
 </section>
 <section id="library" data-title="Repair library" hidden>
 <small>Minjerribah &nbsp; / &nbsp; 06</small><h1>Repair library</h1>
-<p>Choose a topic for the first case, private notes, parts register and backup power calculator.</p><div class="topics" id="tabs"></div>
+<p>Choose a topic for the first case, private notes, parts register and backup power calculator.</p><div class="topics" id="tabs"><a href="#library/0"><i style="--p:0% 0%"></i>First case</a><a href="#library/1"><i style="--p:50% 0%"></i>Repair bench</a><a href="#library/2"><i style="--p:100% 0%"></i>Spare parts</a><a href="#library/3"><i style="--p:0% 100%"></i>Batteries</a><a href="#library/4"><i style="--p:50% 100%"></i>Urban mining</a><a href="#library/5"><i style="--p:100% 100%"></i>Digital twin</a></div>
+
 <article hidden><h2>Samsung CF390</h2><b>EL-001 · Open investigation</b><p>Pink screen, bright vertical bands and no readable menu with the video cable disconnected. The failed part is unknown. The owner needs access to diagnostic tools.</p><p>Compare a solo repair with a shared bench session. Record what ruled a fault in or out, who can supply the part, and the cost of freight, tools and time.</p><a target="_blank" rel="noopener noreferrer" href="https://www.samsung.com/au/support/model/LC24F390FHEXXY/">Samsung support</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/Right-to-repair/blob/main/EL-001.md">Case record</a><label>Private bench notes · download before leaving or reloading<textarea id="notes" placeholder="Evidence, next test, parts and costs"></textarea></label><button id="save">Download notes</button></article>
 <article hidden><h2>Share a bench</h2><p>Bring a fault description and the model number. Match the missing tool or skill with a <a target="_blank" rel="noopener noreferrer" href="https://auraofintelligence.github.io/straddie-makerspace-lab/">Maker-Space</a> session. One repairer can demonstrate a test while a learner records the result.</p><p>Log barriers such as unavailable schematics, locked firmware and parts pairing. Compare repair with an upgrade or a hardware modification. Document the original configuration and the test that proves the change worked.</p></article>
 <article hidden><h2>Match spare parts</h2><p>Owners could offer equipment through <a target="_blank" rel="noopener noreferrer" href="https://auraofintelligence.github.io/straddie-tip-loop-lab/">Tip Loop</a> before disposal. Match the exact part number and revision. Link the donor and recipient records, confirm permission and log the working test.</p><p>Working screens and computers could become public <a target="_blank" rel="noopener noreferrer" href="https://auraofintelligence.github.io/straddie-disaster-kiosks/">disaster kiosks</a> at ferry terminals or community centres. Test offline access, visible update dates and backup runtime before deployment. Bring units back here for servicing.</p><a download href="register.csv">Download parts register (CSV)</a></article>
-<article hidden><h2>Backup power</h2><p>Estimate how long a kiosk could show cached island information. Enter measured usable energy at the output and the combined load of the display, computer and network equipment.</p><label><input type="number" min="0" id="wh">Usable Wh</label><label><input type="number" min="0" id="watts">Load in watts</label><output id="hours"></output><p>Record chemistry, condition and specialist assessment. Keep damaged packs out of the exchange. <a target="_blank" rel="noopener noreferrer" href="https://bcycle.com.au/">B-cycle guidance for eligible batteries</a></p></article>
+<article hidden><h2>Backup power</h2><a href="#expansion/7">Run an outage drill ↗</a><p>Estimate how long a kiosk could show cached island information. Enter measured usable energy at the output and the combined load of the display, computer and network equipment.</p><label><input type="number" min="0" id="wh">Usable Wh</label><label><input type="number" min="0" id="watts">Load in watts</label><output id="hours"></output><p>Record chemistry, condition and specialist assessment. Keep damaged packs out of the exchange. <a target="_blank" rel="noopener noreferrer" href="https://bcycle.com.au/">B-cycle guidance for eligible batteries</a></p></article>
 <article hidden><h2>Urban mining</h2><p>Keep a useful drive or assembly in service where possible. For end-of-life equipment, track hard drive magnets separately from battery metals. Log input mass, processor and verified recovered mass. Leave unknown yields blank.</p></article>
 <article hidden><h2>Island asset catalogue</h2><p>A participating club could record a projector, its custodian, location, lending conditions and last service. With permission, a local contributor could add a 3D scan and record who captured it and when. The next repair would update that same record.</p><p>The plan files start with proposed equipment. Ownership, capture and sharing permissions remain open until confirmed by the people involved.</p><a href="#plans">Explore the plan data</a></article>
 
 </section>
 <section id="world" data-title="Learning from the world" hidden>
 <small>Minjerribah &nbsp; / &nbsp; 07</small><h1>Learning from the world</h1>
+<div class="photos">
+<figure><img loading="lazy" src="photos/Repair_Cafe_by_Ilvy_Njiokiktjien.jpg" alt="A Repair Café photographed by Ilvy Njiokiktjien"><figcaption>Ilvy Njiokiktjien · CC BY-SA 3.0</figcaption></figure>
+<figure><img loading="lazy" src="photos/Electronics_workbench.jpg" alt="Electronics workbench photographed by James Bastow"><figcaption>James Bastow · CC BY-SA 2.0</figcaption></figure>
+<figure><img loading="lazy" src="photos/Fab_Lab_in_Exeter_Library_(19744255694).jpg" alt="Exeter Library Fab Lab photographed by Libraries Taskforce"><figcaption>Libraries Taskforce · CC BY 2.0</figcaption></figure>
+</div>
+
 <p class="lead">What can we learn from a free repair night, a member workshop and a fabrication school? Each solves a different part of the island’s problem.</p>
 <p>Start with a host and a portable kit. Count the faults that need a shared instrument before buying it. Reserve a separate room for work that needs extraction. These are proposals for Minjerribah drawn from the sources below, reviewed in December 2026.</p>
 <h2>Running the first event</h2>
@@ -99,7 +127,7 @@
 </section>
 <section id="training" data-title="Education &amp; training" hidden>
 <small>Minjerribah &nbsp; / &nbsp; 08</small><h1>Education &amp; training</h1>
-<p>Choose a module to see what to bring and how to demonstrate the skill. These are supervised learning proposals. They confer no licence or accreditation.</p>
+<p><a href="#expansion/4">Build a five-lesson trial and practise ↗</a></p><p>Choose a module to see what to bring and how to demonstrate the skill. These are supervised learning proposals. They confer no licence or accreditation.</p>
 <div class="row"><label>Learning pathway <select id="track"><option value="0">All modules</option><option value="1">Foundations</option><option value="2">Repair</option><option value="3">Stewardship</option><option value="4">Spatial capture</option><option value="5">Community practice</option></select></label>
 <a href="courses.json" download>Curriculum JSON</a></div><div id="modules"></div>
 <p>Each draft is a single lesson for staff review in the <a target="_blank" rel="noopener noreferrer" href="https://readysetco-op.com/portal.html?view=course-staff">Ready SET Co-op course builder</a>. Trainers check the scope, local procedures and permissions before attaching media. No course is submitted here.</p>
@@ -115,6 +143,8 @@
 </section>
 <section id="island" data-title="The network" hidden>
 <small>Minjerribah &nbsp; / &nbsp; 10</small><h1>The network</h1>
+<div id="atlas"></div><div id="connections"></div>
+
 <p>Imagine a ferry terminal display fails. A club has a spare screen, a local business can transport it and the workshop can test it. Each is one participant in the island network. A shared digital twin would show what’s available, where it belongs and who can approve its use.</p>
 <details open><summary>From Minjerribah to the region</summary><p><a target="_blank" rel="noopener noreferrer" href="https://readysetco-op.com/">Ready SET Co-op</a> would help businesses and clubs build their own catalogues. The <a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node">Cultural Intelligence Node</a> and proposed island computing infrastructure would support local records of origin, permissions and changes.</p><p>Local networks could cooperate across a council area or bioregion. The national ambition is 3,000 sites. Communities could reuse the same software and build local twins with their own assets. Explore <a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/installing-the-missing-middle">Installing the Missing Middle</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/missing-middle-financing">Financing the Missing Middle</a>.</p></details>
 <details><summary>Mallon Street North and Sandworm</summary><p>The proposal asks Redland City Council to help identify a suitable site. <a target="_blank" rel="noopener noreferrer" href="https://sandwormsystems.xyz/mallon-yard?site=north&view=entry">Mallon Street North</a> is an option. The wider yard concept includes machinery manufacturing and a <a target="_blank" rel="noopener noreferrer" href="https://sandwormsystems.xyz/tunnel-studio">tunnel simulation</a> beyond the workshop footprint. Explore the <a target="_blank" rel="noopener noreferrer" href="https://sandwormsystems.xyz/gumpi-terminal">Gumpi terminal concept</a>.</p></details><p>The links are proposals. A club keeps control of its equipment and could withdraw a listing. The <a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/minjerribah-living-twin">Minjerribah Living Twin</a> could model availability by area without revealing storage addresses.</p>
@@ -129,16 +159,21 @@
 <details><summary>What the figures include</summary><p>Allow 52 weeks of paid time. Overheads include venue, power and insurance. Funding could combine service contracts, dues and grants. None is committed. Compare annual cash needs with funding before adding a reserve for future tool replacement. Excludes borrowing costs, land purchase and any unpriced works. Confirm freight and tax treatment before relying on a figure.</p></details>
 </section>
 <section id="expansion" data-title="Expansion" hidden>
-<small>Minjerribah &nbsp; / &nbsp; 12</small><h1>Expansion</h1>
-<p>Each stage needs evidence before the next investment. The first test is whether access to one missing tool changes a repair decision.</p><ol start="0"><li>Check both plans with users and run the first case on paper.</li><li>Pack a portable kit and test a supervised session.</li><li>Host three events and log unmet demand.</li><li>Commission a shared room after site and access reviews.</li><li>Trial supervised courses and paid placements.</li><li>Catalogue willing partners’ assets and practise a restore.</li><li>Refer specialist jobs across two workshops.</li><li>Test local compute and cultural permissions during an outage.</li><li>Exchange approved availability across a region.</li><li>Offer a repeatable kit to other communities.</li></ol><a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/Right-to-repair/blob/main/EXPANSION_ROADMAP.md">Read the costed roadmap</a>
+<div class="bar stage-top"><a href="#home">← Overview</a><div class="row"><span id="storageHint"></span><button id="savePilot">Export pilot</button><button id="uploadPilot">Restore pilot</button><input id="pilotFile" type="file" accept="application/json" hidden></div></div>
+<div id="stageNav"></div><div id="stageBody"></div>
+<p class="fine">Planning exercise in AUD. Entries stay in this browser. Use fictional or anonymous records only. This browser storage is shared with other projects on the same site. A backup includes private exercise records. Evidence checks are self-reported. No approvals or bookings are made. <a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/Right-to-repair/blob/main/EXPANSION_ROADMAP.md">Read the full roadmap</a> · <button id="resetPilot">Clear local pilot</button></p>
 </section>
 <section id="participate" data-title="Participate" hidden>
 <small>Minjerribah &nbsp; / &nbsp; 13</small><h1>Participate</h1>
+<p>Use the public Ready SET Co-op forms to register interest. Review the terms and choose what to send on their site.</p><div id="roles"></div>
+
 <p class="lead">What stopped your last repair?</p><dl><dt>Residents</dt><dd>Describe the symptom, tool you needed and approximate cost of sending the item away. Leave names, serial numbers and private photos out of public reports.</dd><dt>Clubs and businesses</dt><dd>Offer a supervised session, a room or a spare instrument. Specify availability, who approves access and what training is required.</dd><dt>Repairers and educators</dt><dd>Review one case or lesson. Suggest a test for success, identify the limit of a learner’s role and flag any missing controls.</dd></dl>
 <p>This workshop has no live intake. Please keep devices with their owners. For public proposals, <a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/Right-to-repair/issues/new">open a GitHub issue</a> with the relevant case, plan or module ID.</p>
 </section>
 <section id="about" data-title="About" hidden>
 <small>Minjerribah &nbsp; / &nbsp; 14</small><h1>About</h1>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/Right-to-repair/blob/main/CREDITS.md">Image credits, sources and Creative Commons licences ↗</a></p>
+
 <p class="lead">Right to Repair is a proposal by Luke Nathan Hayes for Minjerribah / North Stradbroke Island, on Quandamooka Country.</p><p>It explores how Ready SET Co-op could connect paid work, training and shared equipment with the island’s existing clubs and businesses. The workshop image is a concept. Site, partners, funding and operating arrangements are still open.</p>
 <h2>Credit and permissions</h2><blockquote>Based on Right to Repair by Luke Nathan Hayes / Strange But True / Aura of Intelligence.<br>Original project: https://github.com/auraofintelligence/Right-to-repair<br>Used under the Strange But True Public Source Licence.</blockquote><a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/Right-to-repair/blob/main/LICENCE.md">Read the full licence</a> · <a target="_blank" rel="noopener noreferrer" href="https://strangebuttrue.xyz/contact.html?topic=Licence%20or%20reuse%20permission#contact-form-title">Request written permission or paid commercial or institutional rights</a>
 <p><a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/Right-to-repair">Project repository</a> · <a target="_blank" rel="noopener noreferrer" href="https://auraofintelligence.github.io/sprite-and-image-library/">Shared artwork library</a></p>
@@ -146,7 +181,7 @@
 </main>
 <footer>
 <div class="bar"><a id="prev"></a><a id="next"></a></div>
-<div class="bar fine">© 2026 Luke Nathan Hayes / Strange But True / Aura of Intelligence <a href="#about">Credit &amp; licence</a></div>
+<div class="bar fine">© 2026 Luke Nathan Hayes / Strange But True / Aura of Intelligence <a href="#about">Concept illustrations · Photo credits &amp; licence</a></div>
 </footer>
 <button id="top" hidden aria-label="Back to top">↑</button>
 </body>

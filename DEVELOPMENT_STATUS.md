@@ -2,6 +2,14 @@
 
 [Public site](https://auraofintelligence.github.io/Right-to-repair/) · [Repository history](https://github.com/auraofintelligence/Right-to-repair/commits/main/)
 
+## Visual expansion release
+
+The first release at 4b77a71 was followed by the ten interactive stages. See [the current README](README.md) for how to run a two-device pilot. The visual layer uses 41 hash-verified shared assets, three separately licensed photographs and the Living Twin coastline. The cutaway is an orthographic diagram using the two existing layouts. No new cinematic workshop rendering was made.
+
+The public links to Ready SET Co-op open the selected participation form. No staff action, course publication, device intake or transfer to a production register occurs. The exchange exercise uses anonymous categories, revisions and local file review. Model revisions are recorded by number. Real scan files, authenticated consent, backup infrastructure, tenancy and staffing remain outside the site.
+
+Run check.py, test.cjs and pilot.test.cjs. Test a new browser profile to avoid changing your pilot. Check all visible illustrations against CREDITS.md. Stage estimates 1 through 5 depend on quantities. Stage 9 has editable cohort assumptions. The ten site trial is the default.
+
 ## Baseline and milestones
 
 - Fresh clone from daf08ff. The previous deployment matched the source after normalising line endings. Both drawings, models, images and the CSV returned HTTP 200. No unrelated local changes.
@@ -14,7 +22,7 @@
 - Rebuild and test commands are in the README. Offline geometry tests check room area, overlaps, circulation, SVG bounds and asset containment in the shell. Door swings, wall thickness, service penetrations, headroom, wheelchair turning, structural loads and evacuation need professional review.
 - Headless Edge local tests at 1366, 390 and 320 px covered navigation, plan swaps, case notes, backup hours, equipment totals and JSON export, curriculum filters, the original budget, reset and scenario updates. No console errors in those runs.
 - Confirmed the public staff portal route and inspected the v1 reader at Ready SET Co-op main a4cb572. The learning checkout's readLessonPacket accepted all 25 drafts locally. No staff account used, no production imports, no course publication. Attach reviewed teaching material and check authority separately.
-- The website stores quantities and notes in memory. Download before reloading. No information is sent to a partner system. See CROSS_NETWORK_PLAN.md and EXPANSION_ROADMAP.md for the proposed work.
+- The first release stored quantities and notes in memory. Quantities now persist with the pilot when storage is available. Download before reloading. No information is sent to a partner system. See CROSS_NETWORK_PLAN.md and EXPANSION_ROADMAP.md for the proposed work.
 
 ## Shared artwork recovery
 
@@ -32,4 +40,4 @@ The existing workshop illustration and six-cell sheet have no exact library SHA-
 
 ## Link audit
 
-The pre-release HTTP check reached the existing site destinations except for browser challenges at Wanzhi (product and factory photo), Griffith and WorkSafe Queensland, and a B-cycle timeout. Indexed source content was available for the organisations and the manufacturer page. The standalone factory photo was not independently verified. The roadmap and network document links require the publication commit. After pushing, compare the Pages build with the branch head and rerun the browser suite against the public URL.
+The pre-release HTTP check reached the existing site destinations except for browser challenges at Wanzhi (product and factory photo), Griffith and WorkSafe Queensland, and a B-cycle timeout. Indexed source content was available for the organisations and the manufacturer page. The standalone factory photo was not independently verified. Both document links returned 200 after publication. The expansion release uses the verified Missing Middle Worker URL for the financing planner.

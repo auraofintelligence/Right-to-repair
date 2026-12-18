@@ -5,8 +5,7 @@ const menu = el('menu')
 const number = n => String(n).padStart(2, '0')
 pages.forEach((page,i) => menu.add(new Option(number(i+1)+'   '+page.dataset.title,page.id)))
 menu.onchange = () => location.hash = menu.value
-const topics = document.querySelector('.topics')
-el('tabs').innerHTML = topics.innerHTML
+
 
 function route() {
   const [key,tab] = location.hash.slice(1).split('/')
@@ -28,8 +27,10 @@ function route() {
     article.hidden = j !== chosen
     el('tabs').children[j].setAttribute('aria-current', j === chosen)
   })
+  studioRoute(page.id,tab)
   document.querySelector('main').focus({preventScroll:true})
-  scrollTo(0,0)
+  if(key==='island' && tab && matchMedia('(max-width:760px)').matches) document.querySelector('.place').scrollIntoView()
+  else scrollTo(0,0)
 }
 window.addEventListener('hashchange',route)
 window.addEventListener('scroll',()=>el('top').hidden = scrollY < 350)
@@ -38,6 +39,8 @@ document.querySelectorAll('form').forEach(form=>form.onsubmit = event=>event.pre
 
 function choose(k){
  const first=k==='A'
+ currentPlan=k
+ if(!el('modelView').hidden) drawModel()
  el('a').setAttribute('aria-pressed',first);el('b').setAttribute('aria-pressed',!first)
  el('plan').src=el('zoom').href=el('full').href=k+'.svg';el('data').href=k+'.json'
  el('choice').textContent=first?'Visitors can join a four-seat video meeting by the front door. The secure store is easy to reach for collections, leaving a full prep bench at the rear.':'The front opens onto the training and lunch space. The meeting room sits closer to workshop noise. Keeping parts inside the workshop protects access but leaves a smaller prep station.'
@@ -56,7 +59,7 @@ el('save').onclick=()=>{const link=document.createElement('a');link.href=URL.cre
 
 const {courses,equipment} = catalogue
 const money = n => '$'+Math.abs(n).toLocaleString('en-AU',{maximumFractionDigits:2})
-const quantities = equipment.map(item => item.quantity)
+const quantities = pilot.quantities
 const count = el('stage')
 const fields = Array.from(el('model').querySelectorAll('input'))
 const size = el('size')
@@ -93,6 +96,7 @@ function estimate() {
 size.onchange = () => {
   fields.forEach((field,i)=>field.value=presets[size.selectedIndex][i])
   estimate()
+  saveLocal()
 }
 el('model').oninput = estimate
 size.onchange()
@@ -101,6 +105,7 @@ function update() {
   const sum = totals(+count.value)
   el('summary').textContent = `${sum.units} units · ${money(sum.buy)} to buy · ${money(sum.run)}/year upkeep · ${money(sum.reserve)}/year replacement reserve`
   estimate()
+  saveLocal()
 }
 
 function showItems() {
@@ -127,6 +132,7 @@ function showItems() {
           el('summary').textContent = 'Use whole quantities from 0 to 999. Invalid entries retain the last valid value.'
           return
         }
+        pilot.packed=pilot.packed.filter(id=>id!==i)
         quantities[i] = +field.value
         update()
       }
@@ -138,6 +144,7 @@ function showItems() {
 }
 count.onchange = showItems
 el('restore').onclick = () => {
+  pilot.packed=[]
   equipment.forEach((item,i)=>quantities[i]=item.quantity)
   showItems()
 }
@@ -173,4 +180,5 @@ track.onchange = () => {
   })
 }
 track.onchange()
+startStudio()
 route()

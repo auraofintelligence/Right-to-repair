@@ -1,5 +1,7 @@
 # From the first monitor to a network
 
+[Run stages 0 to 9 in your browser](https://auraofintelligence.github.io/Right-to-repair/#expansion/0). The exercises save locally. The evidence checks track your own review. Physical facilities, staff and funding remain proposed.
+
 [Adjust the facility model](https://auraofintelligence.github.io/Right-to-repair/#cost) · [Inspect the kit](https://auraofintelligence.github.io/Right-to-repair/#tools)
 
 December 2026 planning exercise. All figures are illustrative Australian dollars. No grant, site, contract or staffing commitment is assumed. Timing starts with a funded pilot. Move only when the evidence supports it. The table gives incremental trial allowances for defined scopes. Staff time is additional unless stated. Do not sum these with the facility scenarios below.

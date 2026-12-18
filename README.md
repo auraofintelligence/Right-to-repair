@@ -4,9 +4,25 @@
 
 [Floor plans](https://auraofintelligence.github.io/Right-to-repair/#plans) · [Equipment](https://auraofintelligence.github.io/Right-to-repair/#tools) · [Training](https://auraofintelligence.github.io/Right-to-repair/#training) · [Economics](https://auraofintelligence.github.io/Right-to-repair/#cost)
 
+[Start the ten-stage pilot](https://auraofintelligence.github.io/Right-to-repair/#expansion/0) · [Explore the island map](https://auraofintelligence.github.io/Right-to-repair/#island) · [Rotate the workshop](https://auraofintelligence.github.io/Right-to-repair/#plans/3d) · [Artwork and photo credits](CREDITS.md)
+
 A monitor on Minjerribah turns pink. Its owner has some skills but lacks the test equipment. Could a shared bench and a second pair of hands save a trip on the ferry?
 
 This is a proposal for an electronics workshop on Minjerribah / North Stradbroke Island, Queensland. There is no live intake, approved site or confirmed funding. Fourteen short chapters take the reader from [case EL-001](EL-001.md) to a possible network of locally owned facilities.
+
+## Run a local pilot
+
+Use the illustrated stage bar on the home page. Stages can overlap. Each has a working exercise, an incremental allowance, a staffing note and three self-reported evidence checks.
+
+| Stages | What you can do |
+|---|---|
+| 0–2 | Compare the layouts, check the portable kit, log assessments and event outcomes, export a CSV. |
+| 3–4 | Simulate one shared bench, assemble a five-lesson trial, see prior learning and test practice questions. |
+| 5–6 | Register anonymous practice assets, record service and model revisions, grant or withdraw permission and track specialist handovers. |
+| 7–8 | Test power and freshness limits, rehearse recovery and exchange exercise files. Only available, permitted records become offers. |
+| 9 | Price a cohort and export a replication brief with selected training, inventory and decision gates. |
+
+The workshop is a local planning tool. For a two-device rehearsal, export a permitted offer from stage 8 and review the file on a second device. Withdraw permission at stage 5, export a fresh exchange and review it on the second device before trying the old file again. Peers reject superseded offers they have seen withdrawn. There is no online revocation or authenticated exchange. Restoring an old backup can roll back local knowledge.
 
 ## How to try it
 
@@ -26,12 +42,14 @@ The [expansion roadmap](EXPANSION_ROADMAP.md) sets gates for ten stages from a p
 
 ## Repository and local development
 
-GitHub Pages serves the root of main. Open index.html directly with JavaScript enabled, or run `python -m http.server 4186 --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:4186/). Changing chapter keeps entries in memory. Reloading clears them.
+GitHub Pages serves the root of main. Open index.html directly with JavaScript enabled, or run `python -m http.server 4186 --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:4186/). Pilot entries and quantity choices use local storage when available. Browser storage is origin-wide and can be cleared. Use only anonymous or fictional data. Use Export pilot for a complete private backup, Restore pilot for replacement and Clear local pilot to start over. The bench notes and separate facility budget stay in memory and reset on reload. For offline use extract the entire repository and open index.html. External services still require connectivity.
 
 | Files | Role |
 |---|---|
 | index.html, style.css, app.js, mark.svg | Chapter content, navigation, filtering, downloads and calculations |
-| workshop.webp, sprites.webp | Original concept and 3 × 2 topic artwork |
+| workshop.webp, sprites.webp, art/, photos/ | Original concept and sprites, versioned network art and Creative Commons photographs |
+| stages.json, activities.js, ledger.js | Ten pilot activities, local persistence and review-only exchanges |
+| studio.js, studio.css, model.js, island-data.js | Scene controls, map, network destinations and on-demand orthographic model |
 | plans.py, A.svg, B.svg, A.json, B.json | Centimetre floor plans generated from common geometry |
 | equipment.json, courses.json | Source catalogue and curriculum |
 | build.py, catalogue.js, lessons/ | Bundles both catalogues for offline use and creates v1 draft packets |
@@ -46,9 +64,10 @@ python -X utf8 build.py
 python -X utf8 check.py
 node --check app.js
 node test.cjs
+node pilot.test.cjs
 ```
 
-The last check needs Playwright for Node and Edge on Windows or Playwright Chromium elsewhere. Pass the deployed URL to test.cjs to repeat it against Pages. Review generated changes before committing.
+The two browser checks need Playwright for Node and Edge on Windows or Playwright Chromium elsewhere. Pass the deployed URL to either script to repeat it against Pages. Review generated changes before committing.
 
 ## Contributing and rights
 

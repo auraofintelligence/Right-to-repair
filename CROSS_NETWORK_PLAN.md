@@ -4,6 +4,12 @@
 
 18 December 2026. The first useful exchange is a club authorising a workshop to check a projector and returning the result to the club. No partner connection, booking system or cross-site data transfer is active here.
 
+## Browser pilot now available
+
+The [island map](https://auraofintelligence.github.io/Right-to-repair/#island) uses six rounded Sandworm trial points over Living Twin roads and coastline. The [participation page](https://auraofintelligence.github.io/Right-to-repair/#participate) links to the four corresponding Ready SET Co-op interest forms. No personal data is appended to the links.
+
+Stages 5–8 exercise a local register, custody history, time-limited offers and withdrawals. Each pilot issues IDs under a random namespace. A second browser can review an exercise JSON, remember withdrawal revisions and reject an older offer. This exercise schema is separate from the longer-term example below. It accepts no external authority or production dispatch requests. A previous recipient must receive a newer withdrawal file to learn about a withdrawal.
+
 ## Systems and boundaries
 
 The evidence column describes repository artefacts reviewed locally or on GitHub. None establishes a partnership, operating facility or service guarantee.

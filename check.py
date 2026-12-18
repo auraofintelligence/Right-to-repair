@@ -66,3 +66,24 @@ for stage, expected in enumerate([(1980,340),(3760,650),(13070,1835),(17820,2775
                    for k in ('unitAUD','annualAUD'))
     assert totals==expected, (stage,totals)
 print('Checked files, geometry, learning paths, lessons and stage budgets.')
+
+# A drawing and its browser cutaway must use the same data.
+import hashlib
+bundle = json.loads(Path('catalogue.js').read_text(encoding='utf8').split('const catalogue = ',1)[1])
+assert bundle['layouts'] == {key: read(key+'.json') for key in 'AB'}
+assert bundle['equipment'] == kit
+assert bundle['stages'] == read('stages.json')
+assert len(bundle['stages']) == 10
+for i,stage in enumerate(bundle['stages']):
+    assert len(stage['checks']) == 3
+    assert Path('art/straddie.'+stage['icon']+'@1.png').is_file()
+    if i in range(1,6):
+        purchase = sum(e['quantity']*e['unitAUD'] for e in kit if e['stage']==i)
+        assert purchase+[0,0,1500,64000,3000,2000][i]==stage['cost']
+receipts = list(Path('art').glob('*.asset.json'))
+assert len(receipts) == 41
+for path in receipts:
+    receipt=read(path)
+    assert receipt['source'] and receipt['credit'] and receipt['licence']
+    assert hashlib.sha256((path.parent/receipt['file']).read_bytes()).hexdigest()==receipt['sha256']
+print('Checked pilot stages, default prices and all shared art receipts.')
