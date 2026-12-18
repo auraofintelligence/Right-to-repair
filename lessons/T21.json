@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t21",
+  "title": "AR-assisted maintenance",
+  "body": "Check an overlay against real landmarks.\n\nAllow 90 minutes. Prerequisites: T20. Use Headset, spotter, mock enclosure.\n\nDemonstrate a stop when alignment drifts. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: mentor review.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What should happen after a mismatch?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Trust the overlay"
+        },
+        {
+          "id": "b",
+          "text": "Stop and verify against the object"
+        }
+      ],
+      "correct_choice_id": "b",
+      "explanation": "Graphics can drift relative to the part."
+    }
+  ],
+  "capture_notes": "S-T21 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

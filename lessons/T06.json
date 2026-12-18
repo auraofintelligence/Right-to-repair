@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t06",
+  "title": "Reading schematics",
+  "body": "Trace a signal path across named nets.\n\nAllow 90 minutes. Prerequisites: T05. Use Annotated training diagram.\n\nMark the input and output of a simulated stage. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T07.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What connects two matching net labels in the same scope?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "An electrical connection"
+        },
+        {
+          "id": "b",
+          "text": "Matching part numbers"
+        }
+      ],
+      "correct_choice_id": "a",
+      "explanation": "Net names identify connections even across a drawing."
+    }
+  ],
+  "capture_notes": "S-T06 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

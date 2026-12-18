@@ -523,5 +523,26 @@
     "supplier": null,
     "sourceURL": null,
     "twinRef": "minjerribah:rtr:spec:EQ-25"
+  },
+  {
+    "id": "EQ-26",
+    "category": "Hand tools",
+    "description": "Mako Driver Kit, 64 precision bits",
+    "purpose": "Optional driver-only alternative to EQ-01. Allow separately for opening tools.",
+    "quantity": 0,
+    "stage": 1,
+    "unitAUD": 67.99,
+    "annualAUD": 20,
+    "lifeYears": 5,
+    "replacementAUD": 68,
+    "priceBasis": "AU listing, checked 18 Dec 2026",
+    "training": "T01",
+    "maintenanceMonths": 6,
+    "storage": "Roll case",
+    "dependencies": "Parts tray",
+    "availability": "Portable pool by arrangement",
+    "supplier": "iFixit Australia",
+    "sourceURL": "https://www.ifixit.com/en-au/products/mako-driver-kit-64-precision-bits",
+    "twinRef": "minjerribah:rtr:spec:EQ-26"
   }
 ]

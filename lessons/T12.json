@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t12",
+  "title": "Battery safety",
+  "body": "Recognise the workshop exclusion policy.\n\nAllow 75 minutes. Prerequisites: T02. Use Photo scenarios, referral sheet.\n\nRole-play refusing a damaged pack and escalating to a specialist. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T11, T25.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "Where does a damaged pack belong?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Outside the parts exchange under specialist direction"
+        },
+        {
+          "id": "b",
+          "text": "In the donor bin"
+        }
+      ],
+      "correct_choice_id": "a",
+      "explanation": "Damaged cells present serious hazards. Use photo scenarios only."
+    }
+  ],
+  "capture_notes": "S-T12 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

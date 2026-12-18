@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t23",
+  "title": "Community teaching",
+  "body": "Adapt a task for two experience levels.\n\nAllow 90 minutes. Prerequisites: T14, T02. Use Demonstration kit, lesson template.\n\nFacilitate a five-minute teach-back and collect feedback. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T24.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What demonstrates understanding?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Attendance alone"
+        },
+        {
+          "id": "b",
+          "text": "A learner explaining the decision"
+        }
+      ],
+      "correct_choice_id": "b",
+      "explanation": "Teach-back reveals gaps."
+    }
+  ],
+  "capture_notes": "S-T23 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

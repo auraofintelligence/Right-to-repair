@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t16",
+  "title": "Inventory management",
+  "body": "Track custody and stock movement.\n\nAllow 60 minutes. Prerequisites: T14. Use Labels, sample bins.\n\nReconcile three labels with a loan and return log. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T15, T17, T20, T22, T24.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What remains stable after a move?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Asset ID"
+        },
+        {
+          "id": "b",
+          "text": "Shelf number"
+        }
+      ],
+      "correct_choice_id": "a",
+      "explanation": "Locations change during a loan."
+    }
+  ],
+  "capture_notes": "S-T16 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

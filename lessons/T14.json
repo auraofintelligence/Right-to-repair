@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t14",
+  "title": "Repair documentation",
+  "body": "Write a reproducible test record.\n\nAllow 60 minutes. Prerequisites: T13. Use Register, fictional case notes.\n\nExchange a case and have a peer reconstruct its status. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T09, T16, T23.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "How should an unknown cost appear?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Blank"
+        },
+        {
+          "id": "b",
+          "text": "Zero"
+        }
+      ],
+      "correct_choice_id": "a",
+      "explanation": "Zero claims the item was free."
+    }
+  ],
+  "capture_notes": "S-T14 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

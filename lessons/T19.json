@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t19",
+  "title": "Photogrammetry",
+  "body": "Collect overlapping views without identifying bystanders.\n\nAllow 120 minutes. Prerequisites: T13. Use Camera, scale bar, neutral backdrop.\n\nDeliver a contact sheet and mark missing surfaces. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T20.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What helps align adjacent views?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Unrelated backgrounds"
+        },
+        {
+          "id": "b",
+          "text": "Shared surface features"
+        }
+      ],
+      "correct_choice_id": "b",
+      "explanation": "Correspondences support reconstruction."
+    }
+  ],
+  "capture_notes": "S-T19 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

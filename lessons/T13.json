@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t13",
+  "title": "Data privacy",
+  "body": "Distinguish repair permission from publication rights.\n\nAllow 60 minutes. Prerequisites: T01. Use Mock consent forms.\n\nRedact identifiers and document a withdrawal request. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T10, T14, T18, T19.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "Does repair consent authorise publication?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes"
+        },
+        {
+          "id": "b",
+          "text": "No"
+        }
+      ],
+      "correct_choice_id": "b",
+      "explanation": "Agree the purpose and audience separately."
+    }
+  ],
+  "capture_notes": "S-T13 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

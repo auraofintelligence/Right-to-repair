@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t25",
+  "title": "Disaster recovery and equipment restoration",
+  "body": "Prioritise referrals and restore a verified training backup.\n\nAllow 180 minutes. Prerequisites: T10, T12, T22. Use Offline kiosk simulator, backup copy.\n\nRun an outage drill, exclude wet equipment and report recovery time and data age. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: mentor review.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What must accompany a cached notice?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A claim that it is live"
+        },
+        {
+          "id": "b",
+          "text": "Source and last update time"
+        }
+      ],
+      "correct_choice_id": "b",
+      "explanation": "A stale copy can mislead during an outage."
+    }
+  ],
+  "capture_notes": "S-T25 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

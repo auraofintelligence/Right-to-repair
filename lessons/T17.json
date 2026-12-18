@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t17",
+  "title": "Circular economy",
+  "body": "Compare whole reuse and material recovery.\n\nAllow 75 minutes. Prerequisites: T16. Use Sample weights, outcome register.\n\nReconcile a mass balance and flag unknown processor yields. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: mentor review.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "Which mass can be claimed as recovered?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "All incoming material"
+        },
+        {
+          "id": "b",
+          "text": "Verified processor output"
+        }
+      ],
+      "correct_choice_id": "b",
+      "explanation": "Inputs include losses and rejects."
+    }
+  ],
+  "capture_notes": "S-T17 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

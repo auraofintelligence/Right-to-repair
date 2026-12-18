@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t01",
+  "title": "Workshop induction",
+  "body": "Guide a visitor from intake to collection.\n\nAllow 45 minutes. Prerequisites: None. Use Plan, tags, empty case.\n\nWalk the entry route and identify who can stop a session. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T02, T13.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What must stay clear?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The circulation route"
+        },
+        {
+          "id": "b",
+          "text": "The locked cupboard"
+        }
+      ],
+      "correct_choice_id": "a",
+      "explanation": "Everyone needs a way out even during a demonstration."
+    }
+  ],
+  "capture_notes": "S-T01 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

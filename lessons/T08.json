@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t08",
+  "title": "Soldering and rework",
+  "body": "Recognise acceptable joints and extraction controls.\n\nAllow 180 minutes. Prerequisites: T07. Use Practice coupons, extracted station.\n\nUnder authorised supervision compare practice samples against a photo rubric. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: mentor review.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What if extraction is unavailable?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Postpone hot work"
+        },
+        {
+          "id": "b",
+          "text": "Continue at the lunch table"
+        }
+      ],
+      "correct_choice_id": "a",
+      "explanation": "The designated bay must have working exposure controls."
+    }
+  ],
+  "capture_notes": "S-T08 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

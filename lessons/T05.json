@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t05",
+  "title": "Component identification",
+  "body": "Identify passive parts and polarity marks.\n\nAllow 75 minutes. Prerequisites: T03, T04. Use Sample board, loupe, data sheets.\n\nAnnotate five parts and justify one uncertain identification. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T06.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "Which source confirms a package pinout?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The matching data sheet"
+        },
+        {
+          "id": "b",
+          "text": "The colour of the board"
+        }
+      ],
+      "correct_choice_id": "a",
+      "explanation": "Similar packages can have different connections."
+    }
+  ],
+  "capture_notes": "S-T05 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

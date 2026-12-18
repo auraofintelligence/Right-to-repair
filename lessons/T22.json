@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t22",
+  "title": "Equipment calibration",
+  "body": "Distinguish a function check from calibration.\n\nAllow 90 minutes. Prerequisites: T07, T16. Use Sample certificates, instrument log.\n\nAudit three records and flag overdue equipment. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T25.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What shows traceability?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A current certificate with reference chain"
+        },
+        {
+          "id": "b",
+          "text": "A power indicator"
+        }
+      ],
+      "correct_choice_id": "a",
+      "explanation": "Operation alone says little about accuracy."
+    }
+  ],
+  "capture_notes": "S-T22 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

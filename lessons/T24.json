@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t24",
+  "title": "Cooperative operations",
+  "body": "Allocate paid and voluntary work transparently.\n\nAllow 120 minutes. Prerequisites: T16, T23. Use Roster, budget, minutes template.\n\nMinute a tool purchase including an interest disclosure and maintenance owner. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: mentor review.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What belongs beside the purchase cost?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Recurring service costs"
+        },
+        {
+          "id": "b",
+          "text": "Only the brochure"
+        }
+      ],
+      "correct_choice_id": "a",
+      "explanation": "Members need the ongoing commitment."
+    }
+  ],
+  "capture_notes": "S-T24 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t10",
+  "title": "Computer refurbishment",
+  "body": "Assess upgrade options without accessing personal files.\n\nAllow 180 minutes. Prerequisites: T03, T13. Use Training PC, synthetic drive.\n\nSubmit a before and after memory test and consent checklist. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T25.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What belongs in a public record?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "An anonymous test result"
+        },
+        {
+          "id": "b",
+          "text": "An account folder"
+        }
+      ],
+      "correct_choice_id": "a",
+      "explanation": "Publishing user data exceeds the exercise scope."
+    }
+  ],
+  "capture_notes": "S-T10 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t07",
+  "title": "Measurement and instrumentation",
+  "body": "Choose an instrument and record units and tolerances.\n\nAllow 150 minutes. Prerequisites: T06. Use Meter, scope simulator, trainer.\n\nCompare a simulated trace and a reference reading with a mentor. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T08, T09, T22.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "Which instrument shows a changing waveform?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A parts counter"
+        },
+        {
+          "id": "b",
+          "text": "An oscilloscope"
+        }
+      ],
+      "correct_choice_id": "b",
+      "explanation": "A time plot reveals changes a single reading can hide."
+    }
+  ],
+  "capture_notes": "S-T07 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

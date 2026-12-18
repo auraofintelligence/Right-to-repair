@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t03",
+  "title": "ESD awareness",
+  "body": "Explain how static can damage components.\n\nAllow 45 minutes. Prerequisites: T02. Use ESD kit, dummy board.\n\nDemonstrate the site checklist on a training workstation. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T05, T10.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What should be checked before handling a board?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The ESD controls"
+        },
+        {
+          "id": "b",
+          "text": "The project budget"
+        }
+      ],
+      "correct_choice_id": "a",
+      "explanation": "A board can suffer hidden damage from discharge."
+    }
+  ],
+  "capture_notes": "S-T03 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

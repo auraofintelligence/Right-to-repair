@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t09",
+  "title": "Fault diagnosis",
+  "body": "Separate symptoms from competing explanations.\n\nAllow 150 minutes. Prerequisites: T07, T14. Use EL-001, simulated fault board.\n\nBuild a fault tree and propose evidence that could rule out each branch. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T11.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What does a pink display prove?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A failed panel"
+        },
+        {
+          "id": "b",
+          "text": "An observed display symptom"
+        }
+      ],
+      "correct_choice_id": "b",
+      "explanation": "Several faults can present alike."
+    }
+  ],
+  "capture_notes": "S-T09 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

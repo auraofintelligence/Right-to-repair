@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t11",
+  "title": "Consumer electronics repair",
+  "body": "Compare repair, referral and replacement.\n\nAllow 180 minutes. Prerequisites: T09, T12. Use Mock device, service guide.\n\nPresent a costed decision with exact revision and an acceptance test. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T15.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What should a donor match?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The case colour"
+        },
+        {
+          "id": "b",
+          "text": "The specified revision and part number"
+        }
+      ],
+      "correct_choice_id": "b",
+      "explanation": "Visual similarity cannot establish compatibility."
+    }
+  ],
+  "capture_notes": "S-T11 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

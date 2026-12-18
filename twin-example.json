@@ -1,0 +1,36 @@
+{
+  "schema": "proposed-workshop-share/1",
+  "example": true,
+  "issuer": "demo-club",
+  "assetId": "demo-club:asset:0001",
+  "revision": 3,
+  "previousRevision": 2,
+  "category": "projector",
+  "placeId": null,
+  "consent": {
+    "audience": "exercise-only",
+    "purpose": "outage rehearsal",
+    "expires": "2027-01-02T00:00:00Z"
+  },
+  "availability": {
+    "status": "confirm-with-custodian",
+    "asOf": "2026-12-18T01:00:00Z",
+    "validUntil": "2026-12-19T01:00:00Z"
+  },
+  "capture": {
+    "format": "glb",
+    "units": "m",
+    "revision": null,
+    "sha256": null,
+    "modelUrl": null
+  },
+  "maintenance": {
+    "status": "review due",
+    "nextCheck": "2027-01-12"
+  },
+  "provenance": {
+    "source": "fictional tabletop exercise",
+    "reviewed": "2026-12-18"
+  },
+  "withdrawn": false
+}

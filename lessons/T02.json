@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t02",
+  "title": "Electrical safety and professional boundaries",
+  "body": "Distinguish observations from regulated work.\n\nAllow 90 minutes. Prerequisites: T01. Use Scope cards, licence guide.\n\nSort three scenarios and refer a mains repair to an appropriately licensed professional. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T03, T04, T12, T23.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "Who confirms authority for regulated work?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A course attendee"
+        },
+        {
+          "id": "b",
+          "text": "The responsible licensed professional"
+        }
+      ],
+      "correct_choice_id": "b",
+      "explanation": "Completing this course does not confer a licence."
+    }
+  ],
+  "capture_notes": "S-T02 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}

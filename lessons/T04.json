@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "lesson_id": "rtr-t04",
+  "title": "Electronics fundamentals",
+  "body": "Relate voltage, resistance and current.\n\nAllow 120 minutes. Prerequisites: T02. Use Circuit simulator.\n\nPredict and simulate two resistor changes at constant voltage. Discuss what evidence would change your decision. Keep identifying information out of the record. Use simulations unless an authorised supervisor approves the activity. This exercise grants no permission to perform regulated work.\n\nProgression: T05.",
+  "questions": [
+    {
+      "id": "q-01",
+      "mode": "practice",
+      "type": "single_choice",
+      "prompt": "What happens to current if resistance doubles at fixed voltage?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It doubles"
+        },
+        {
+          "id": "b",
+          "text": "It halves"
+        }
+      ],
+      "correct_choice_id": "b",
+      "explanation": "For an ideal resistor current equals voltage divided by resistance."
+    }
+  ],
+  "capture_notes": "S-T04 | Capture the assessment with fictional records and cleared training props. Check permissions and review with the instructor before attaching media."
+}
