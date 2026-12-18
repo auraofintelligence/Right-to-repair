@@ -1,0 +1,2 @@
+case_id,model,status,part_number,revision,wanted_or_offered,test_result,repair_barrier,parts_aud,freight_aud,labour_minutes,outcome
+EL-001,LC24F390FHEXXY,undetermined,,,,,Tool access,,,,
