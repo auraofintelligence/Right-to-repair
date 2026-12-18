@@ -1,0 +1,787 @@
+[
+  {
+    "id": "T01",
+    "title": "Workshop induction",
+    "requires": [],
+    "minutes": 45,
+    "equipment": "Plan, tags, empty case",
+    "objective": "Guide a visitor from intake to collection",
+    "assessment": "Walk the entry route and identify who can stop a session",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What must stay clear?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The circulation route"
+          },
+          {
+            "id": "b",
+            "text": "The locked cupboard"
+          }
+        ],
+        "correct_choice_id": "a",
+        "explanation": "Everyone needs a way out even during a demonstration."
+      }
+    ]
+  },
+  {
+    "id": "T02",
+    "title": "Electrical safety and professional boundaries",
+    "requires": [
+      "T01"
+    ],
+    "minutes": 90,
+    "equipment": "Scope cards, licence guide",
+    "objective": "Distinguish observations from regulated work",
+    "assessment": "Sort three scenarios and refer a mains repair to an appropriately licensed professional",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "Who confirms authority for regulated work?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A course attendee"
+          },
+          {
+            "id": "b",
+            "text": "The responsible licensed professional"
+          }
+        ],
+        "correct_choice_id": "b",
+        "explanation": "Completing this course does not confer a licence."
+      }
+    ]
+  },
+  {
+    "id": "T03",
+    "title": "ESD awareness",
+    "requires": [
+      "T02"
+    ],
+    "minutes": 45,
+    "equipment": "ESD kit, dummy board",
+    "objective": "Explain how static can damage components",
+    "assessment": "Demonstrate the site checklist on a training workstation",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What should be checked before handling a board?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The ESD controls"
+          },
+          {
+            "id": "b",
+            "text": "The project budget"
+          }
+        ],
+        "correct_choice_id": "a",
+        "explanation": "A board can suffer hidden damage from discharge."
+      }
+    ]
+  },
+  {
+    "id": "T04",
+    "title": "Electronics fundamentals",
+    "requires": [
+      "T02"
+    ],
+    "minutes": 120,
+    "equipment": "Circuit simulator",
+    "objective": "Relate voltage, resistance and current",
+    "assessment": "Predict and simulate two resistor changes at constant voltage",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What happens to current if resistance doubles at fixed voltage?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It doubles"
+          },
+          {
+            "id": "b",
+            "text": "It halves"
+          }
+        ],
+        "correct_choice_id": "b",
+        "explanation": "For an ideal resistor current equals voltage divided by resistance."
+      }
+    ]
+  },
+  {
+    "id": "T05",
+    "title": "Component identification",
+    "requires": [
+      "T03",
+      "T04"
+    ],
+    "minutes": 75,
+    "equipment": "Sample board, loupe, data sheets",
+    "objective": "Identify passive parts and polarity marks",
+    "assessment": "Annotate five parts and justify one uncertain identification",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "Which source confirms a package pinout?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The matching data sheet"
+          },
+          {
+            "id": "b",
+            "text": "The colour of the board"
+          }
+        ],
+        "correct_choice_id": "a",
+        "explanation": "Similar packages can have different connections."
+      }
+    ]
+  },
+  {
+    "id": "T06",
+    "title": "Reading schematics",
+    "requires": [
+      "T05"
+    ],
+    "minutes": 90,
+    "equipment": "Annotated training diagram",
+    "objective": "Trace a signal path across named nets",
+    "assessment": "Mark the input and output of a simulated stage",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What connects two matching net labels in the same scope?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An electrical connection"
+          },
+          {
+            "id": "b",
+            "text": "Matching part numbers"
+          }
+        ],
+        "correct_choice_id": "a",
+        "explanation": "Net names identify connections even across a drawing."
+      }
+    ]
+  },
+  {
+    "id": "T07",
+    "title": "Measurement and instrumentation",
+    "requires": [
+      "T06"
+    ],
+    "minutes": 150,
+    "equipment": "Meter, scope simulator, trainer",
+    "objective": "Choose an instrument and record units and tolerances",
+    "assessment": "Compare a simulated trace and a reference reading with a mentor",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "Which instrument shows a changing waveform?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A parts counter"
+          },
+          {
+            "id": "b",
+            "text": "An oscilloscope"
+          }
+        ],
+        "correct_choice_id": "b",
+        "explanation": "A time plot reveals changes a single reading can hide."
+      }
+    ]
+  },
+  {
+    "id": "T08",
+    "title": "Soldering and rework",
+    "requires": [
+      "T07"
+    ],
+    "minutes": 180,
+    "equipment": "Practice coupons, extracted station",
+    "objective": "Recognise acceptable joints and extraction controls",
+    "assessment": "Under authorised supervision compare practice samples against a photo rubric",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What if extraction is unavailable?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Postpone hot work"
+          },
+          {
+            "id": "b",
+            "text": "Continue at the lunch table"
+          }
+        ],
+        "correct_choice_id": "a",
+        "explanation": "The designated bay must have working exposure controls."
+      }
+    ]
+  },
+  {
+    "id": "T09",
+    "title": "Fault diagnosis",
+    "requires": [
+      "T07",
+      "T14"
+    ],
+    "minutes": 150,
+    "equipment": "EL-001, simulated fault board",
+    "objective": "Separate symptoms from competing explanations",
+    "assessment": "Build a fault tree and propose evidence that could rule out each branch",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What does a pink display prove?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A failed panel"
+          },
+          {
+            "id": "b",
+            "text": "An observed display symptom"
+          }
+        ],
+        "correct_choice_id": "b",
+        "explanation": "Several faults can present alike."
+      }
+    ]
+  },
+  {
+    "id": "T10",
+    "title": "Computer refurbishment",
+    "requires": [
+      "T03",
+      "T13"
+    ],
+    "minutes": 180,
+    "equipment": "Training PC, synthetic drive",
+    "objective": "Assess upgrade options without accessing personal files",
+    "assessment": "Submit a before and after memory test and consent checklist",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What belongs in a public record?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An anonymous test result"
+          },
+          {
+            "id": "b",
+            "text": "An account folder"
+          }
+        ],
+        "correct_choice_id": "a",
+        "explanation": "Publishing user data exceeds the exercise scope."
+      }
+    ]
+  },
+  {
+    "id": "T11",
+    "title": "Consumer electronics repair",
+    "requires": [
+      "T09",
+      "T12"
+    ],
+    "minutes": 180,
+    "equipment": "Mock device, service guide",
+    "objective": "Compare repair, referral and replacement",
+    "assessment": "Present a costed decision with exact revision and an acceptance test",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What should a donor match?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The case colour"
+          },
+          {
+            "id": "b",
+            "text": "The specified revision and part number"
+          }
+        ],
+        "correct_choice_id": "b",
+        "explanation": "Visual similarity cannot establish compatibility."
+      }
+    ]
+  },
+  {
+    "id": "T12",
+    "title": "Battery safety",
+    "requires": [
+      "T02"
+    ],
+    "minutes": 75,
+    "equipment": "Photo scenarios, referral sheet",
+    "objective": "Recognise the workshop exclusion policy",
+    "assessment": "Role-play refusing a damaged pack and escalating to a specialist",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "Where does a damaged pack belong?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Outside the parts exchange under specialist direction"
+          },
+          {
+            "id": "b",
+            "text": "In the donor bin"
+          }
+        ],
+        "correct_choice_id": "a",
+        "explanation": "Damaged cells present serious hazards. Use photo scenarios only."
+      }
+    ]
+  },
+  {
+    "id": "T13",
+    "title": "Data privacy",
+    "requires": [
+      "T01"
+    ],
+    "minutes": 60,
+    "equipment": "Mock consent forms",
+    "objective": "Distinguish repair permission from publication rights",
+    "assessment": "Redact identifiers and document a withdrawal request",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "Does repair consent authorise publication?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Yes"
+          },
+          {
+            "id": "b",
+            "text": "No"
+          }
+        ],
+        "correct_choice_id": "b",
+        "explanation": "Agree the purpose and audience separately."
+      }
+    ]
+  },
+  {
+    "id": "T14",
+    "title": "Repair documentation",
+    "requires": [
+      "T13"
+    ],
+    "minutes": 60,
+    "equipment": "Register, fictional case notes",
+    "objective": "Write a reproducible test record",
+    "assessment": "Exchange a case and have a peer reconstruct its status",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "How should an unknown cost appear?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Blank"
+          },
+          {
+            "id": "b",
+            "text": "Zero"
+          }
+        ],
+        "correct_choice_id": "a",
+        "explanation": "Zero claims the item was free."
+      }
+    ]
+  },
+  {
+    "id": "T15",
+    "title": "Parts harvesting",
+    "requires": [
+      "T11",
+      "T16"
+    ],
+    "minutes": 120,
+    "equipment": "Approved inert samples, trays",
+    "objective": "Match permitted donors to recipients",
+    "assessment": "Document provenance and reject a revision mismatch",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "When can a part be marked reusable?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "On arrival"
+          },
+          {
+            "id": "b",
+            "text": "After compatibility and functional checks"
+          }
+        ],
+        "correct_choice_id": "b",
+        "explanation": "An offer alone gives no test result."
+      }
+    ]
+  },
+  {
+    "id": "T16",
+    "title": "Inventory management",
+    "requires": [
+      "T14"
+    ],
+    "minutes": 60,
+    "equipment": "Labels, sample bins",
+    "objective": "Track custody and stock movement",
+    "assessment": "Reconcile three labels with a loan and return log",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What remains stable after a move?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Asset ID"
+          },
+          {
+            "id": "b",
+            "text": "Shelf number"
+          }
+        ],
+        "correct_choice_id": "a",
+        "explanation": "Locations change during a loan."
+      }
+    ]
+  },
+  {
+    "id": "T17",
+    "title": "Circular economy",
+    "requires": [
+      "T16"
+    ],
+    "minutes": 75,
+    "equipment": "Sample weights, outcome register",
+    "objective": "Compare whole reuse and material recovery",
+    "assessment": "Reconcile a mass balance and flag unknown processor yields",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "Which mass can be claimed as recovered?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "All incoming material"
+          },
+          {
+            "id": "b",
+            "text": "Verified processor output"
+          }
+        ],
+        "correct_choice_id": "b",
+        "explanation": "Inputs include losses and rejects."
+      }
+    ]
+  },
+  {
+    "id": "T18",
+    "title": "3D scanning",
+    "requires": [
+      "T13"
+    ],
+    "minutes": 120,
+    "equipment": "Scanner, ruler, sample housing",
+    "objective": "Capture a permitted surface at a known scale",
+    "assessment": "Compare two model dimensions against physical measurements",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What checks scale?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A known length"
+          },
+          {
+            "id": "b",
+            "text": "The camera name"
+          }
+        ],
+        "correct_choice_id": "a",
+        "explanation": "Reference dimensions expose scale drift."
+      }
+    ]
+  },
+  {
+    "id": "T19",
+    "title": "Photogrammetry",
+    "requires": [
+      "T13"
+    ],
+    "minutes": 120,
+    "equipment": "Camera, scale bar, neutral backdrop",
+    "objective": "Collect overlapping views without identifying bystanders",
+    "assessment": "Deliver a contact sheet and mark missing surfaces",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What helps align adjacent views?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Unrelated backgrounds"
+          },
+          {
+            "id": "b",
+            "text": "Shared surface features"
+          }
+        ],
+        "correct_choice_id": "b",
+        "explanation": "Correspondences support reconstruction."
+      }
+    ]
+  },
+  {
+    "id": "T20",
+    "title": "Digital twin creation",
+    "requires": [
+      "T18",
+      "T19",
+      "T16"
+    ],
+    "minutes": 150,
+    "equipment": "Offline modeller, sample register",
+    "objective": "Link a model revision to its asset and rights",
+    "assessment": "Export a GLB and verify its ID, units and provenance with a peer",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What should a new model version retain?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The asset ID"
+          },
+          {
+            "id": "b",
+            "text": "A new identity for the same object"
+          }
+        ],
+        "correct_choice_id": "a",
+        "explanation": "Service history belongs to the physical object."
+      }
+    ]
+  },
+  {
+    "id": "T21",
+    "title": "AR-assisted maintenance",
+    "requires": [
+      "T20"
+    ],
+    "minutes": 90,
+    "equipment": "Headset, spotter, mock enclosure",
+    "objective": "Check an overlay against real landmarks",
+    "assessment": "Demonstrate a stop when alignment drifts",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What should happen after a mismatch?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Trust the overlay"
+          },
+          {
+            "id": "b",
+            "text": "Stop and verify against the object"
+          }
+        ],
+        "correct_choice_id": "b",
+        "explanation": "Graphics can drift relative to the part."
+      }
+    ]
+  },
+  {
+    "id": "T22",
+    "title": "Equipment calibration",
+    "requires": [
+      "T07",
+      "T16"
+    ],
+    "minutes": 90,
+    "equipment": "Sample certificates, instrument log",
+    "objective": "Distinguish a function check from calibration",
+    "assessment": "Audit three records and flag overdue equipment",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What shows traceability?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A current certificate with reference chain"
+          },
+          {
+            "id": "b",
+            "text": "A power indicator"
+          }
+        ],
+        "correct_choice_id": "a",
+        "explanation": "Operation alone says little about accuracy."
+      }
+    ]
+  },
+  {
+    "id": "T23",
+    "title": "Community teaching",
+    "requires": [
+      "T14",
+      "T02"
+    ],
+    "minutes": 90,
+    "equipment": "Demonstration kit, lesson template",
+    "objective": "Adapt a task for two experience levels",
+    "assessment": "Facilitate a five-minute teach-back and collect feedback",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What demonstrates understanding?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Attendance alone"
+          },
+          {
+            "id": "b",
+            "text": "A learner explaining the decision"
+          }
+        ],
+        "correct_choice_id": "b",
+        "explanation": "Teach-back reveals gaps."
+      }
+    ]
+  },
+  {
+    "id": "T24",
+    "title": "Cooperative operations",
+    "requires": [
+      "T16",
+      "T23"
+    ],
+    "minutes": 120,
+    "equipment": "Roster, budget, minutes template",
+    "objective": "Allocate paid and voluntary work transparently",
+    "assessment": "Minute a tool purchase including an interest disclosure and maintenance owner",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What belongs beside the purchase cost?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Recurring service costs"
+          },
+          {
+            "id": "b",
+            "text": "Only the brochure"
+          }
+        ],
+        "correct_choice_id": "a",
+        "explanation": "Members need the ongoing commitment."
+      }
+    ]
+  },
+  {
+    "id": "T25",
+    "title": "Disaster recovery and equipment restoration",
+    "requires": [
+      "T10",
+      "T12",
+      "T22"
+    ],
+    "minutes": 180,
+    "equipment": "Offline kiosk simulator, backup copy",
+    "objective": "Prioritise referrals and restore a verified training backup",
+    "assessment": "Run an outage drill, exclude wet equipment and report recovery time and data age",
+    "questions": [
+      {
+        "id": "q-01",
+        "mode": "practice",
+        "type": "single_choice",
+        "prompt": "What must accompany a cached notice?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A claim that it is live"
+          },
+          {
+            "id": "b",
+            "text": "Source and last update time"
+          }
+        ],
+        "correct_choice_id": "b",
+        "explanation": "A stale copy can mislead during an outage."
+      }
+    ]
+  }
+]
