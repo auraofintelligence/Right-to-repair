@@ -8,6 +8,8 @@ The homepage opens on a draggable workshop built from the A and B plans. The six
 
 The parts planner keeps three independent local lists. Costs use entered AUD prices, quantities and extras. Untested donors stay flagged. Export lists separately from pilot files. The homepage and island chapter use a credited DEA satellite composite. The map shows use cases for electronics. No island simulation or site selection was made.
 
+Live checks passed on desktop, 390 px and 320 px, including GLB downloads. A slower connection exposed an unnecessary wait for the ten stage illustrations and four participation icons. The stage art now loads near the viewport and the hidden chapter uses lazy loading.
+
 ## Offline workshop and private loan rehearsal
 
 GitHub Pages stays on the local edition. The footer offers an opt-in, checksum-verified download scoped to this project. No sign-in or upload is needed. The member package adds a separate shared register at #twins. See [migration and rollback](CLOUDFLARE_MIGRATION.md).

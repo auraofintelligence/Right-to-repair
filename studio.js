@@ -43,7 +43,18 @@ function startStudio(){
     if(id!=='about') head.insertAdjacentHTML('beforeend',`<a href="#expansion/${i}">Stage 0${i} · ${stages[i].title} →</a>`)
     section.prepend(head)
   }
-  el('trail').innerHTML=stages.map((s,i)=>`<a href="#expansion/${i}"><small>0${i}</small><img src="${icons[i]}" alt="">${s.label}</a>`).join('')
+  el('trail').innerHTML=stages.map((s,i)=>`<a href="#expansion/${i}"><small>0${i}</small><img data-src="${icons[i]}" alt="">${s.label}</a>`).join('')
+  // Keep the high-resolution stage art off the initial request path.
+  const showTrail=()=>el('trail').querySelectorAll('img[data-src]').forEach(img=>{
+    img.src=img.dataset.src
+    delete img.dataset.src
+  })
+  if('IntersectionObserver' in window){
+    const nearby=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){showTrail();nearby.disconnect()}
+    },{rootMargin:'220px'})
+    nearby.observe(el('trail'))
+  }else showTrail()
   el('stageNav').innerHTML=stages.map((s,i)=>`<a href="#expansion/${i}" title="${s.title}"><span>0${i}</span> ${s.label}</a>`).join('')
   el('roles').innerHTML=[
     ['trades-repairs','Offer a tool','resources&direction=offer'],
@@ -51,7 +62,7 @@ function startStudio(){
     ['education-learning','Learn a skill','training'],
     ['community-club','Volunteer','volunteering']
   ].map(([key,label,interest])=>external('https://readysetco-op.com/join.html?interest='+interest+'#interest-title',
-    `<img src="${sprite('map.'+key)}" alt="">${label}`)).join('')
+    `<img loading="lazy" src="${sprite('map.'+key)}" alt="">${label}`)).join('')
   el('dimension').onclick=()=>{
     const open=el('modelView').hidden
     el('modelView').hidden=!open

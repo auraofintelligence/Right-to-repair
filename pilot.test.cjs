@@ -8,7 +8,8 @@ async function exercise(){
   try {
     for(const width of [1366,390,320]){
       const page=await browser.newPage({viewport:{width,height:900}})
-      page.setDefaultTimeout(6000)
+      page.setDefaultTimeout(url.startsWith('https:')?30000:6000)
+      page.setDefaultNavigationTimeout(60000)
       const errors=[]
       page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
       page.on('pageerror',e=>errors.push(e.message))
