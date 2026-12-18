@@ -1,0 +1,12 @@
+{
+  "id": "map.ferry-terminal@1",
+  "sha256": "4d618ad2173f4933952d66d6d9b2d87e6bf7029a7342eac83ae137bc1756cc19",
+  "credit": "Based on ready-set-co-op-trust-hub by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/ready-set-co-op-trust-hub\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/ready-set-co-op-trust-hub/blob/2af7ba6148958be855345af7c16a31969972dce7/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/ready-set-co-op-trust-hub/blob/2af7ba6148958be855345af7c16a31969972dce7/assets/map-icons/facilities-public.png",
+  "alt": "Ferry terminal",
+  "width": 313,
+  "height": 314,
+  "file": "map.ferry-terminal@1.png",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=map.ferry-terminal@1"
+}

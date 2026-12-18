@@ -1,0 +1,12 @@
+{
+  "id": "middle.federation@1",
+  "sha256": "879a55b8ce251c72113467d040bf9752bc28b52d934d2d29e3b0537de12db7a7",
+  "credit": "Based on installing-the-missing-middle by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/installing-the-missing-middle\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/installing-the-missing-middle/blob/a4ae6e7d65a324943d2bf8af9a82697b8ab3d873/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/installing-the-missing-middle/blob/a4ae6e7d65a324943d2bf8af9a82697b8ab3d873/assets/heroes/federation.webp",
+  "alt": "Two marine technicians inspect an autonomous survey catamaran supported on maintenance cradles.",
+  "width": 1672,
+  "height": 941,
+  "file": "middle.federation@1.webp",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=middle.federation@1"
+}

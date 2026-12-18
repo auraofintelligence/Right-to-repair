@@ -1,0 +1,12 @@
+{
+  "id": "reuse.microfactory-tools@1",
+  "sha256": "08dd8f93d04ec633847a5e7db742e014c7e1b6aeda7ae6b23047f32791883446",
+  "credit": "Based on straddie-tip-loop-lab by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/straddie-tip-loop-lab\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/straddie-tip-loop-lab/blob/257e8a961a63ed397b782e1558f2c4a94b0b3948/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/straddie-tip-loop-lab/blob/257e8a961a63ed397b782e1558f2c4a94b0b3948/assets/img/heroes/microfactory-tools.webp",
+  "alt": "Microfactory tools",
+  "width": 1672,
+  "height": 941,
+  "file": "reuse.microfactory-tools@1.webp",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=reuse.microfactory-tools@1"
+}

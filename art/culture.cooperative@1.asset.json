@@ -1,0 +1,12 @@
+{
+  "id": "culture.cooperative@1",
+  "sha256": "4e925ce13c2add2c4a1adc2db49d58c6567907c06f52cc69e9df213449902047",
+  "credit": "Based on Ready S.E.T. Co-op Cultural Intelligence Node by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node/blob/8ea8dcdce82773ccc9bb236a9057cc7b13dbf5e6/LICENSE",
+  "source": "https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node/blob/8ea8dcdce82773ccc9bb236a9057cc7b13dbf5e6/assets/heroes/cooperative.webp",
+  "alt": "Concept image of an intergenerational group sharing media and technical equipment in a warm cooperative workspace",
+  "width": 1821,
+  "height": 864,
+  "file": "culture.cooperative@1.webp",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=culture.cooperative@1"
+}

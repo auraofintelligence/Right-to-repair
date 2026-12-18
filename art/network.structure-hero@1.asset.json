@@ -1,0 +1,12 @@
+{
+  "id": "network.structure-hero@1",
+  "sha256": "7b7711c5acbcc2d74cd7c64b0505151127c8d91f8dcb8e4274104ed28461e716",
+  "credit": "Based on Minjerribah Site and Service Ideas by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\n> Original project: https://github.com/auraofintelligence/multi-site-Minjerribah-network  \n> Used under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/multi-site-Minjerribah-network/blob/1cea256622f721a8f9c0c1f8719ce3054fdd2e2d/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/multi-site-Minjerribah-network/blob/1cea256622f721a8f9c0c1f8719ce3054fdd2e2d/assets/heroes/structure-hero.webp",
+  "alt": "Generated concept model showing distinct community places with practical links across a shared natural base",
+  "width": 1920,
+  "height": 1080,
+  "file": "network.structure-hero@1.webp",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=network.structure-hero@1"
+}

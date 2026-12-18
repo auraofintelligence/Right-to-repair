@@ -1,0 +1,12 @@
+{
+  "id": "straddie.shared-picnic-table@1",
+  "sha256": "a9d49957cc5c7f0f7f5b8203ec0def9241955ed86d856c3bcc14d610a34228ca",
+  "credit": "Based on meet-me-on-straddie by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/meet-me-on-straddie\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/experience-sprites.webp",
+  "alt": "Shared picnic table",
+  "width": 512,
+  "height": 512,
+  "file": "straddie.shared-picnic-table@1.png",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=straddie.shared-picnic-table@1"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "network.sources-hero@1",
+  "sha256": "91367e9aac01e33edb2eebadda483f0ab1939e9c32963611295958dde991ed05",
+  "credit": "Based on Minjerribah Site and Service Ideas by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\n> Original project: https://github.com/auraofintelligence/multi-site-Minjerribah-network  \n> Used under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/multi-site-Minjerribah-network/blob/1cea256622f721a8f9c0c1f8719ce3054fdd2e2d/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/multi-site-Minjerribah-network/blob/1cea256622f721a8f9c0c1f8719ce3054fdd2e2d/assets/heroes/sources-hero.webp",
+  "alt": "Generated documentary still life of maps, notebooks, measuring tools and organised source folders on a coastal table",
+  "width": 1920,
+  "height": 1080,
+  "file": "network.sources-hero@1.webp",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=network.sources-hero@1"
+}

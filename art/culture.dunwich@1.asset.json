@@ -1,0 +1,12 @@
+{
+  "id": "culture.dunwich@1",
+  "sha256": "e3af99747565772468312ca5132c51693a128878bf45ab2fbdc2274f0a1f45ad",
+  "credit": "Based on Ready S.E.T. Co-op Cultural Intelligence Node by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node/blob/8ea8dcdce82773ccc9bb236a9057cc7b13dbf5e6/LICENSE",
+  "source": "https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node/blob/8ea8dcdce82773ccc9bb236a9057cc7b13dbf5e6/assets/heroes/dunwich.webp",
+  "alt": "Concept image of a colourful contemporary community workshop near a coastal ferry landing after rain",
+  "width": 1774,
+  "height": 887,
+  "file": "culture.dunwich@1.webp",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=culture.dunwich@1"
+}

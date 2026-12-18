@@ -1,0 +1,12 @@
+{
+  "id": "resilience.continuity-test-1536@1",
+  "sha256": "0781b058c5bb82740aecc642ac15ea4c52e0ce78a81b1da501e66905528f064e",
+  "credit": "Based on aura-disaster-resilience by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/aura-disaster-resilience\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/aura-disaster-resilience/blob/a7ec31fa9e8b0a7d5c7daee85a451b308f8fd22a/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/aura-disaster-resilience/blob/a7ec31fa9e8b0a7d5c7daee85a451b308f8fd22a/site/assets/images/continuity-test-1536.webp",
+  "alt": "Continuity test",
+  "width": 1536,
+  "height": 1024,
+  "file": "resilience.continuity-test-1536@1.webp",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=resilience.continuity-test-1536@1"
+}

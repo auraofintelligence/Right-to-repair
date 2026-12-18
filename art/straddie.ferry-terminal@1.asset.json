@@ -1,0 +1,12 @@
+{
+  "id": "straddie.ferry-terminal@1",
+  "sha256": "ae95da8ed4321a9ab8baae92448d310fb328c5603e4eff917de338bc80a7b726",
+  "credit": "Based on meet-me-on-straddie by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/meet-me-on-straddie\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/visit-experience-sprites.webp",
+  "alt": "Ferry terminal",
+  "width": 512,
+  "height": 512,
+  "file": "straddie.ferry-terminal@1.png",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=straddie.ferry-terminal@1"
+}

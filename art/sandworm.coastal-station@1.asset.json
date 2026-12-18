@@ -1,0 +1,12 @@
+{
+  "id": "sandworm.coastal-station@1",
+  "sha256": "7a057eacd94dc54363a06e725eb772ec3ed2a3e393e164e18ad47c484c748c05",
+  "credit": "Based on sandworm-subterranean-systems by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/sandworm-subterranean-systems\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/sandworm-island-infrastructure/blob/a53070e269762ccd88159c9b5d3a05b7c1540809/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/sandworm-island-infrastructure/blob/a53070e269762ccd88159c9b5d3a05b7c1540809/public/images/station-coastal.webp",
+  "alt": "Coastal station",
+  "width": 1536,
+  "height": 1024,
+  "file": "sandworm.coastal-station@1.webp",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=sandworm.coastal-station@1"
+}

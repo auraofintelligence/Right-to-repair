@@ -1,0 +1,12 @@
+{
+  "id": "map.waste-recycling@1",
+  "sha256": "eee055d475584a969014623259583e0ecb8e7d0cd50d277f921c96ee9f1acef0",
+  "credit": "Based on ready-set-co-op-trust-hub by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/ready-set-co-op-trust-hub\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/ready-set-co-op-trust-hub/blob/2af7ba6148958be855345af7c16a31969972dce7/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/ready-set-co-op-trust-hub/blob/2af7ba6148958be855345af7c16a31969972dce7/assets/map-icons/facilities-public.png",
+  "alt": "Waste / recycling",
+  "width": 313,
+  "height": 314,
+  "file": "map.waste-recycling@1.png",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=map.waste-recycling@1"
+}

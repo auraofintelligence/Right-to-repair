@@ -1,0 +1,12 @@
+{
+  "id": "straddie.pocket-ai-projector@1",
+  "sha256": "8b64022c2925629b35d4238a63667d31b9aec072851574adf188dc5232b8d98b",
+  "credit": "Based on meet-me-on-straddie by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/meet-me-on-straddie\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/experience-detail-sprites-a.webp",
+  "alt": "Pocket AI projector",
+  "width": 512,
+  "height": 512,
+  "file": "straddie.pocket-ai-projector@1.png",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=straddie.pocket-ai-projector@1"
+}

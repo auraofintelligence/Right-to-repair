@@ -1,0 +1,12 @@
+{
+  "id": "straddie.living-earth@1",
+  "sha256": "06bcc656ba0ea873e068bca31b85c43936e2f1e95b2bc761033e3234268a83b2",
+  "credit": "Based on meet-me-on-straddie by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/meet-me-on-straddie\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/theme-sprites.webp",
+  "alt": "Living Earth",
+  "width": 512,
+  "height": 512,
+  "file": "straddie.living-earth@1.png",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=straddie.living-earth@1"
+}

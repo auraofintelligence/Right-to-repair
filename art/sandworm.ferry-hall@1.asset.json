@@ -1,0 +1,12 @@
+{
+  "id": "sandworm.ferry-hall@1",
+  "sha256": "40b94c4c6d250e25f894e1208ab775a931646fd05e9a7f4877f70ef94c5599c0",
+  "credit": "Based on sandworm-subterranean-systems by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/sandworm-subterranean-systems\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/sandworm-island-infrastructure/blob/a53070e269762ccd88159c9b5d3a05b7c1540809/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/sandworm-island-infrastructure/blob/a53070e269762ccd88159c9b5d3a05b7c1540809/public/images/gumpi-hall.webp",
+  "alt": "Ferry hall",
+  "width": 1672,
+  "height": 941,
+  "file": "sandworm.ferry-hall@1.webp",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=sandworm.ferry-hall@1"
+}

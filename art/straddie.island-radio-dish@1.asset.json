@@ -1,0 +1,12 @@
+{
+  "id": "straddie.island-radio-dish@1",
+  "sha256": "18aa51440c8cf75468c8adb1bb31383d80ae2366d49fd6f338da6fce0a4c86f4",
+  "credit": "Based on meet-me-on-straddie by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/meet-me-on-straddie\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/topic-guides-sprites.webp",
+  "alt": "Island radio dish",
+  "width": 512,
+  "height": 512,
+  "file": "straddie.island-radio-dish@1.png",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=straddie.island-radio-dish@1"
+}

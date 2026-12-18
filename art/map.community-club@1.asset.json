@@ -1,0 +1,12 @@
+{
+  "id": "map.community-club@1",
+  "sha256": "023c2eecb654985c4bb4e47fcc549f64874821da5520590aa18c616589bb7d9f",
+  "credit": "Based on ready-set-co-op-trust-hub by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/ready-set-co-op-trust-hub\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/ready-set-co-op-trust-hub/blob/2af7ba6148958be855345af7c16a31969972dce7/LICENCE.md",
+  "source": "https://github.com/auraofintelligence/ready-set-co-op-trust-hub/blob/2af7ba6148958be855345af7c16a31969972dce7/assets/map-icons/community-sports.png",
+  "alt": "Community club",
+  "width": 314,
+  "height": 314,
+  "file": "map.community-club@1.png",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=map.community-club@1"
+}

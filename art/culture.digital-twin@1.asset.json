@@ -1,0 +1,12 @@
+{
+  "id": "culture.digital-twin@1",
+  "sha256": "70318172a352cd22ab3ba4a4f9b6c098a19eff291fb44eb27ec28404383bc55f",
+  "credit": "Based on Ready S.E.T. Co-op Cultural Intelligence Node by Luke Nathan Hayes / Strange But True / Aura of Intelligence.\nOriginal project: https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node\nUsed under the Strange But True Public Source Licence.",
+  "licence": "https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node/blob/8ea8dcdce82773ccc9bb236a9057cc7b13dbf5e6/LICENSE",
+  "source": "https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node/blob/8ea8dcdce82773ccc9bb236a9057cc7b13dbf5e6/assets/heroes/digital-twin.webp",
+  "alt": "Concept image of a moonlit island model formed from colourful transparent data layers above a circular table",
+  "width": 1774,
+  "height": 887,
+  "file": "culture.digital-twin@1.webp",
+  "library": "https://auraofintelligence.github.io/sprite-and-image-library/?asset=culture.digital-twin@1"
+}

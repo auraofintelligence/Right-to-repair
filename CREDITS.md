@@ -1,0 +1,79 @@
+# Image and map credits
+
+[Return to Right to Repair](https://auraofintelligence.github.io/Right-to-repair/)
+
+The photographs below show other repair and learning spaces. They do not document a workshop operating on Minjerribah. The remaining scenes are concept illustrations, including AI-generated artwork from the shared library. Floating links on the island illustration are shortcuts. See the separate island map for geographic references.
+
+## Creative Commons photographs
+
+These works retain their own licences. The local files are Wikimedia Commons originals or Wikimedia-supplied thumbnails. There are no edits to the downloaded files. The website scales and crops their display to fit different screens. Any adapted view of a ShareAlike photograph is available under that photograph's original ShareAlike licence.
+
+| Photograph and source | Credit | Licence | Uses |
+|---|---|---|---|
+| [Repair Cafe by Ilvy Njiokiktjien](https://commons.wikimedia.org/wiki/File:Repair_Cafe_by_Ilvy_Njiokiktjien.jpg) | Ilvy Njiokiktjien | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Repair events and international examples |
+| [Electronics workbench](https://commons.wikimedia.org/wiki/File:Electronics_workbench.jpg) | James Bastow | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | Equipment and international examples |
+| [Fab Lab in Exeter Library](https://commons.wikimedia.org/wiki/File:Fab_Lab_in_Exeter_Library_(19744255694).jpg) | Libraries Taskforce | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Training and international examples |
+
+## Maps and models
+
+Roads and coastline © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The simplified coordinate extract in [island-data.js](island-data.js) is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). It uses the coastline and road paths in the [Living Twin geography data](https://github.com/auraofintelligence/minjerribah-living-twin/blob/75966f133b424907ec2e7a9a258a6c2b8e59b286/data/geography.json). The northern view is clipped and projected locally. The six trial points are rounded from [Sandworm's Straddie starting map](https://github.com/auraofintelligence/sandworm-island-infrastructure/blob/a53070e269762ccd88159c9b5d3a05b7c1540809/public/straddie-start.js). Roles are hypothetical. Do not use this view for navigation.
+
+Based on minjerribah-living-twin by Luke Nathan Hayes / Strange But True / Aura of Intelligence.
+Original project: https://github.com/auraofintelligence/minjerribah-living-twin
+Used under the Strange But True Public Source Licence.
+
+Based on sandworm-subterranean-systems by Luke Nathan Hayes / Strange But True / Aura of Intelligence.
+Original project: https://github.com/auraofintelligence/sandworm-subterranean-systems
+Used under the Strange But True Public Source Licence.
+
+## Shared artwork
+
+[Sprite and Image Library](https://auraofintelligence.github.io/sprite-and-image-library/) supplies the scene illustrations and individual sprites. Each original file in [art/](art/) has a matching asset receipt with its versioned library ID, credit, source commit, licence, dimensions and SHA-256. The existing workshop.webp and sprites.webp remain in the original project. None of these works implies endorsement by a person, organisation or place pictured.
+
+Based on Minjerribah Site and Service Ideas by Luke Nathan Hayes / Strange But True / Aura of Intelligence.
+> Original project: https://github.com/auraofintelligence/multi-site-Minjerribah-network  
+> Used under the Strange But True Public Source Licence.
+
+[Source licence](https://github.com/auraofintelligence/multi-site-Minjerribah-network/blob/1cea256622f721a8f9c0c1f8719ce3054fdd2e2d/LICENCE.md) · [network.connections-hero@1](https://github.com/auraofintelligence/multi-site-Minjerribah-network/blob/1cea256622f721a8f9c0c1f8719ce3054fdd2e2d/assets/heroes/connections-hero.webp) · [network.sources-hero@1](https://github.com/auraofintelligence/multi-site-Minjerribah-network/blob/1cea256622f721a8f9c0c1f8719ce3054fdd2e2d/assets/heroes/sources-hero.webp) · [network.structure-hero@1](https://github.com/auraofintelligence/multi-site-Minjerribah-network/blob/1cea256622f721a8f9c0c1f8719ce3054fdd2e2d/assets/heroes/structure-hero.webp)
+
+Based on Ready S.E.T. Co-op Cultural Intelligence Node by Luke Nathan Hayes / Strange But True / Aura of Intelligence.
+Original project: https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node
+Used under the Strange But True Public Source Licence.
+
+[Source licence](https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node/blob/8ea8dcdce82773ccc9bb236a9057cc7b13dbf5e6/LICENSE) · [culture.cooperative@1](https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node/blob/8ea8dcdce82773ccc9bb236a9057cc7b13dbf5e6/assets/heroes/cooperative.webp) · [culture.digital-twin@1](https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node/blob/8ea8dcdce82773ccc9bb236a9057cc7b13dbf5e6/assets/heroes/digital-twin.webp) · [culture.dunwich@1](https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node/blob/8ea8dcdce82773ccc9bb236a9057cc7b13dbf5e6/assets/heroes/dunwich.webp) · [culture.uses@1](https://github.com/auraofintelligence/ready-set-co-op-cultural-intelligence-node/blob/8ea8dcdce82773ccc9bb236a9057cc7b13dbf5e6/assets/heroes/uses.webp)
+
+Based on aura-disaster-resilience by Luke Nathan Hayes / Strange But True / Aura of Intelligence.
+Original project: https://github.com/auraofintelligence/aura-disaster-resilience
+Used under the Strange But True Public Source Licence.
+
+[Source licence](https://github.com/auraofintelligence/aura-disaster-resilience/blob/a7ec31fa9e8b0a7d5c7daee85a451b308f8fd22a/LICENCE.md) · [resilience.continuity-test-1536@1](https://github.com/auraofintelligence/aura-disaster-resilience/blob/a7ec31fa9e8b0a7d5c7daee85a451b308f8fd22a/site/assets/images/continuity-test-1536.webp) · [resilience.network-1536@1](https://github.com/auraofintelligence/aura-disaster-resilience/blob/a7ec31fa9e8b0a7d5c7daee85a451b308f8fd22a/site/assets/images/network-1536.webp) · [resilience.practice-1536@1](https://github.com/auraofintelligence/aura-disaster-resilience/blob/a7ec31fa9e8b0a7d5c7daee85a451b308f8fd22a/site/assets/images/practice-1536.webp)
+
+Based on installing-the-missing-middle by Luke Nathan Hayes / Strange But True / Aura of Intelligence.
+Original project: https://github.com/auraofintelligence/installing-the-missing-middle
+Used under the Strange But True Public Source Licence.
+
+[Source licence](https://github.com/auraofintelligence/installing-the-missing-middle/blob/a4ae6e7d65a324943d2bf8af9a82697b8ab3d873/LICENCE.md) · [middle.connections@1](https://github.com/auraofintelligence/installing-the-missing-middle/blob/a4ae6e7d65a324943d2bf8af9a82697b8ab3d873/assets/heroes/connections.webp) · [middle.economics@1](https://github.com/auraofintelligence/installing-the-missing-middle/blob/a4ae6e7d65a324943d2bf8af9a82697b8ab3d873/assets/heroes/economics.webp) · [middle.federation@1](https://github.com/auraofintelligence/installing-the-missing-middle/blob/a4ae6e7d65a324943d2bf8af9a82697b8ab3d873/assets/heroes/federation.webp) · [middle.installation@1](https://github.com/auraofintelligence/installing-the-missing-middle/blob/a4ae6e7d65a324943d2bf8af9a82697b8ab3d873/assets/heroes/installation.webp) · [middle.national-discovery@1](https://github.com/auraofintelligence/installing-the-missing-middle/blob/a4ae6e7d65a324943d2bf8af9a82697b8ab3d873/assets/heroes/national-discovery.webp)
+
+Based on meet-me-on-straddie by Luke Nathan Hayes / Strange But True / Aura of Intelligence.
+Original project: https://github.com/auraofintelligence/meet-me-on-straddie
+Used under the Strange But True Public Source Licence.
+
+[Source licence](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/LICENCE.md) · [straddie.ai-workshop-desk@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/experience-sprites.webp) · [straddie.coastal-field-station@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/gathering-sprites.webp) · [straddie.connected-campus@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/theme-sprites.webp) · [straddie.ferry-terminal@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/visit-experience-sprites.webp) · [straddie.field-trip-backpack@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/experience-detail-sprites-b.webp) · [straddie.island-ferry@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/project-sprites.webp) · [straddie.island-radio-dish@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/topic-guides-sprites.webp) · [straddie.lighthouse-and-ferry@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/experience-sprites.webp) · [straddie.living-earth@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/theme-sprites.webp) · [straddie.open-sketchbook@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/experience-detail-sprites-b.webp) · [straddie.outdoor-presentation@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/gathering-sprites.webp) · [straddie.pocket-ai-projector@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/experience-detail-sprites-a.webp) · [straddie.project-roundtable@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/gathering-sprites.webp) · [straddie.shared-picnic-table@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/experience-sprites.webp) · [straddie.workshop-cabin@1](https://github.com/auraofintelligence/meet-me-on-straddie/blob/8152259bd51e1ada37ad3c925667f6d94eab4242/public/assets/project-sprites.webp)
+
+Based on ready-set-co-op-trust-hub by Luke Nathan Hayes / Strange But True / Aura of Intelligence.
+Original project: https://github.com/auraofintelligence/ready-set-co-op-trust-hub
+Used under the Strange But True Public Source Licence.
+
+[Source licence](https://github.com/auraofintelligence/ready-set-co-op-trust-hub/blob/2af7ba6148958be855345af7c16a31969972dce7/LICENCE.md) · [map.community-club@1](https://github.com/auraofintelligence/ready-set-co-op-trust-hub/blob/2af7ba6148958be855345af7c16a31969972dce7/assets/map-icons/community-sports.png) · [map.education-learning@1](https://github.com/auraofintelligence/ready-set-co-op-trust-hub/blob/2af7ba6148958be855345af7c16a31969972dce7/assets/map-icons/community-sports.png) · [map.ferry-terminal@1](https://github.com/auraofintelligence/ready-set-co-op-trust-hub/blob/2af7ba6148958be855345af7c16a31969972dce7/assets/map-icons/facilities-public.png) · [map.trades-repairs@1](https://github.com/auraofintelligence/ready-set-co-op-trust-hub/blob/2af7ba6148958be855345af7c16a31969972dce7/assets/map-icons/business-services.png) · [map.waste-recycling@1](https://github.com/auraofintelligence/ready-set-co-op-trust-hub/blob/2af7ba6148958be855345af7c16a31969972dce7/assets/map-icons/facilities-public.png) · [map.workshop-maker-space@1](https://github.com/auraofintelligence/ready-set-co-op-trust-hub/blob/2af7ba6148958be855345af7c16a31969972dce7/assets/map-icons/business-services.png)
+
+Based on sandworm-subterranean-systems by Luke Nathan Hayes / Strange But True / Aura of Intelligence.
+Original project: https://github.com/auraofintelligence/sandworm-subterranean-systems
+Used under the Strange But True Public Source Licence.
+
+[Source licence](https://github.com/auraofintelligence/sandworm-island-infrastructure/blob/a53070e269762ccd88159c9b5d3a05b7c1540809/LICENCE.md) · [sandworm.coastal-station@1](https://github.com/auraofintelligence/sandworm-island-infrastructure/blob/a53070e269762ccd88159c9b5d3a05b7c1540809/public/images/station-coastal.webp) · [sandworm.ferry-hall@1](https://github.com/auraofintelligence/sandworm-island-infrastructure/blob/a53070e269762ccd88159c9b5d3a05b7c1540809/public/images/gumpi-hall.webp)
+
+Based on straddie-tip-loop-lab by Luke Nathan Hayes / Strange But True / Aura of Intelligence.
+Original project: https://github.com/auraofintelligence/straddie-tip-loop-lab
+Used under the Strange But True Public Source Licence.
+
+[Source licence](https://github.com/auraofintelligence/straddie-tip-loop-lab/blob/257e8a961a63ed397b782e1558f2c4a94b0b3948/LICENCE.md) · [reuse.home-reuse-depot@1](https://github.com/auraofintelligence/straddie-tip-loop-lab/blob/257e8a961a63ed397b782e1558f2c4a94b0b3948/assets/img/heroes/home-reuse-depot.webp) · [reuse.material-streams@1](https://github.com/auraofintelligence/straddie-tip-loop-lab/blob/257e8a961a63ed397b782e1558f2c4a94b0b3948/assets/img/heroes/material-streams.webp) · [reuse.microfactory-tools@1](https://github.com/auraofintelligence/straddie-tip-loop-lab/blob/257e8a961a63ed397b782e1558f2c4a94b0b3948/assets/img/heroes/microfactory-tools.webp)
