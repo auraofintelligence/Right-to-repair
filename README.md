@@ -1,23 +1,61 @@
 # Right to Repair
 
-A proposed electronics and battery workshop on Minjerribah. What would it take to fix a monitor on the island when the owner has the skills but lacks the tools?
+**[Open the workshop on GitHub Pages](https://auraofintelligence.github.io/Right-to-repair/)**
 
-[Tip Loop](https://github.com/auraofintelligence/straddie-tip-loop-lab) records equipment offered by its owner before disposal. [Maker-Space](https://github.com/auraofintelligence/straddie-makerspace-lab) identifies tools, people and bench time. This lab connects a fault to a repair, upgrade, hardware hack or second use. The links describe a proposed workflow. No live intake is connected.
+[Floor plans](https://auraofintelligence.github.io/Right-to-repair/#plans) · [Equipment](https://auraofintelligence.github.io/Right-to-repair/#tools) · [Training](https://auraofintelligence.github.io/Right-to-repair/#training) · [Economics](https://auraofintelligence.github.io/Right-to-repair/#cost)
 
-## First experiment
+A monitor on Minjerribah turns pink. Its owner has some skills but lacks the test equipment. Could a shared bench and a second pair of hands save a trip on the ferry?
 
-Follow [case EL-001](EL-001.md). Compare a solo repair with a shared bench session. Record actual freight, parts, labour and tool use separately. Publish the obstacle that stopped a repair, even if the device never works again.
+This is a proposal for an electronics workshop on Minjerribah / North Stradbroke Island, Queensland. There is no live intake, approved site or confirmed funding. Fourteen short chapters take the reader from [case EL-001](EL-001.md) to a possible network of locally owned facilities.
 
-## Parts and materials
+## How to try it
 
-Use the same case ID in the register across all three projects. Match wanted and offered parts by component number and revision. Verify compatibility and testing before marking a part reusable. Omit contact details, serial numbers and personal data.
+- Compare sending the monitor away with a supervised session. Record labour, freight, parts and the barrier separately. Keep personal details off the [public example sheet](register.csv). Download private notes before leaving. The site has no notes backend.
+- Compare two 11.8 × 6.22 m concepts. A puts the meeting room first. B welcomes visitors into the studio. Both share diagnostics and separate rework from lunch. Confirm dimensions, access, extraction and utilities with qualified advisers.
+- Adjust staged equipment quantities, download the selection and test small, medium and expanded budgets. Supplier listings are marked. Most prices and all service allowances are assumptions. The original blank-cost shell calculator remains independent.
+- Explore 25 proposed modules, from induction to a simulated outage. Download one JSON packet per lesson for authorised staff review. Keep personal data and media out of the drafts. Publication is a separate decision.
+- Review the [international examples](https://auraofintelligence.github.io/Right-to-repair/#world). During events, record stalled repairs as carefully as successful ones. Refer regulated work to appropriately licensed professionals and exclude damaged packs.
 
-For batteries, record chemistry if known, condition, manufacturer support and specialist assessment for repair, second life or recycling. Exclude damaged packs from the parts exchange. Refer enquiries to [B-cycle](https://bcycle.com.au/).
+## The wider proposal
 
-For urban mining, investigate rare earth magnets in retired hard drives separately from battery metals. Record weights, processor and verified yields. Leave unknowns blank. Keep working assemblies intact where useful. Compare whole component reuse with specialist recovery using documented outputs.
+[Tip Loop](https://github.com/auraofintelligence/straddie-tip-loop-lab) could identify permitted donor equipment before disposal. [Maker-Space](https://github.com/auraofintelligence/straddie-makerspace-lab) could help share tools, people and bench time. Match part numbers and revisions, record functional tests and preserve useful assemblies. Track hard-drive magnets separately from battery materials and leave unknown recovery yields blank.
 
-## Website and licence
+Ready SET Co-op could connect paid employment and mentoring with local clubs. The [cross-network plan](CROSS_NETWORK_PLAN.md) links existing place records, permitted scans and service events to the proposed island twin. A custodian could authorise a spare screen for a kiosk outage. The exercise checks offline access, notice age and backup runtime. Local compute and cultural decisions remain with participating communities.
 
-Open [index.html](index.html) in a browser. The tools work locally. The parts register is a downloadable CSV and the case notes stay on the visitor’s device.
+The [expansion roadmap](EXPANSION_ROADMAP.md) sets gates for ten stages from a portable kit to regional trials. Roughly 3,000 Australian computing sites is a long-term ambition. No national rollout is committed.
 
-© 2026 Luke Nathan Hayes / Strange But True / Aura of Intelligence. See the [Strange But True Public Source Licence](LICENCE.md) for reuse and attribution. [Request permission](https://strangebuttrue.xyz/contact.html?topic=Licence%20or%20reuse%20permission#contact-form-title).
+## Repository and local development
+
+GitHub Pages serves the root of main. Open index.html directly with JavaScript enabled, or run `python -m http.server 4186 --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:4186/). Changing chapter keeps entries in memory. Reloading clears them.
+
+| Files | Role |
+|---|---|
+| index.html, style.css, app.js, mark.svg | Chapter content, navigation, filtering, downloads and calculations |
+| workshop.webp, sprites.webp | Original concept and 3 × 2 topic artwork |
+| plans.py, A.svg, B.svg, A.json, B.json | Centimetre floor plans generated from common geometry |
+| equipment.json, courses.json | Source catalogue and curriculum |
+| build.py, catalogue.js, lessons/ | Bundles both catalogues for offline use and creates v1 draft packets |
+| register.csv, EL-001.md, twin-example.json | Case, parts register and synthetic exchange example |
+| DEVELOPMENT_STATUS.md | Verification, integration limits and review queue |
+
+Use Python 3 in UTF-8 mode and Node. Run from the repository root.
+
+```sh
+python -X utf8 plans.py
+python -X utf8 build.py
+python -X utf8 check.py
+node --check app.js
+node test.cjs
+```
+
+The last check needs Playwright for Node and Edge on Windows or Playwright Chromium elsewhere. Pass the deployed URL to test.cjs to repeat it against Pages. Review generated changes before committing.
+
+## Contributing and rights
+
+File an issue with the case, module, equipment or plan ID, the evidence and the decision it changes. Propose a focused patch with sources and a test. Remove contacts, serials and restricted locations. Do not publish partner data, new workshop renders or portal courses without the relevant approval.
+
+Based on Right to Repair by Luke Nathan Hayes / Strange But True / Aura of Intelligence.<br>
+Original project: https://github.com/auraofintelligence/Right-to-repair<br>
+Used under the Strange But True Public Source Licence.
+
+Read the [full licence](LICENCE.md) for permitted credited uses. Commercial, corporate, institutional and other reserved uses require written permission from Luke Nathan Hayes. [Request permission](https://strangebuttrue.xyz/contact.html?topic=Licence%20or%20reuse%20permission#contact-form-title).
