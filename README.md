@@ -6,7 +6,7 @@
 
 [Start the ten-stage pilot](https://auraofintelligence.github.io/Right-to-repair/#expansion/0) · [Explore the island map](https://auraofintelligence.github.io/Right-to-repair/#island) · [Rotate the workshop](https://auraofintelligence.github.io/Right-to-repair/#plans/3d) · [Artwork and photo credits](CREDITS.md)
 
-A monitor on Minjerribah turns pink. Its owner has some skills but lacks the test equipment. Could a shared bench and a second pair of hands save a trip on the ferry?
+What could a spare monitor do for your neighbourhood? [Plan a community noticeboard](https://auraofintelligence.github.io/Right-to-repair/#workshop/noticeboard) with a retired computer and the parts you can find. The [opening illustration](CREDITS.md#noticeboard-artwork) imagines one possible result.
 
 This is a proposal for an electronics workshop on Minjerribah / North Stradbroke Island, Queensland. There is no live intake, approved site or confirmed funding. Fourteen short chapters take the reader from [case EL-001](EL-001.md) to a possible network of locally owned facilities.
 
@@ -62,7 +62,7 @@ GitHub Pages serves the root of main. Open index.html directly with JavaScript e
 | workshop.webp, sprites.webp, art/, photos/ | Original concept and sprites, versioned network art and Creative Commons photographs |
 | stages.json, activities.js, ledger.js | Ten pilot activities, local persistence and review-only exchanges |
 | workshop-geometry.js, model.js | Shared centimetre geometry, selectable cutaways and GLB export |
-| studio.js, studio.css, parts.js | Workshop preview, station links and local parts budgets |
+| studio.js, studio.css, parts.js | Noticeboard homepage, station links and local parts budgets |
 | tools/map.mjs, minjerribah.webp | Satellite reference for proposed uses of repaired electronics |
 | plans.py, A.svg, B.svg, A.json, B.json | Centimetre floor plans generated from common geometry |
 | equipment.json, courses.json | Source catalogue and curriculum |

@@ -18,22 +18,6 @@ const banners = {
 }
 
 function startStudio(){
-  const hint=el('modelHint')
-  const initial='Drag to rotate · Select a fitting to measure it'
-  const demo=benchView(el('preview3d'),name=>{
-    const item=catalogue.layouts[demo.view.layout].assets[name]
-    hint.textContent=item?name+' · '+item.bounds[2]+' × '+item.bounds[3]+' cm':initial
-  })
-  for(const btn of document.querySelectorAll('[data-show]'))btn.onclick=()=>{
-    const selected=btn.dataset.show,bench=selected==='bench'
-    demo.update({layout:bench?demo.view.layout:selected,focus:bench?'test bench':'',select:'',angle:bench?12:-22,tilt:bench?28:36})
-    for(const option of document.querySelectorAll('[data-show]'))option.setAttribute('aria-pressed',option===btn)
-    hint.textContent=bench?'Shared diagnostic bench · 280 × 80 cm':initial
-  }
-  el('enterModel').onclick=()=>{
-    choose(demo.view.layout)
-    el('enterModel').href=demo.view.focus?'#plans/bench':'#plans/3d'
-  }
   for(const [id,[key,i]] of Object.entries(banners)){
     const section=el(id)
     const head=document.createElement('div')

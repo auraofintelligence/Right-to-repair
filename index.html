@@ -32,30 +32,32 @@
 <main tabindex="-1">
 <section id="home" data-title="Home">
 
-<div class="panorama" id="panorama">
-<div class="hero-copy"><small>Minjerribah &nbsp; / &nbsp; Electronics workshop</small>
-<h1>Right to<br><em>Repair</em></h1>
-<p id="intro">A broken monitor. A spare board. A bench to test them on. Work out what you can reuse, what you can borrow and what you still need to buy.</p>
-<div class="row"><a class="cta" id="explore" href="#workshop">Plan a build <span>→</span></a><a href="#library/0">Follow repair EL-001</a></div></div>
-<div class="showroom">
-<div class="bar"><small>Proposed workshop · 3D</small><a id="enterModel" href="#plans/3d">Explore model ↗</a></div>
-<canvas id="preview3d" aria-label="Electronics workshop. Drag or use arrow keys to rotate. Select a fitting for dimensions." tabindex="0"></canvas>
-<div id="modelHint" aria-live="polite">Drag to rotate · Select a fitting to measure it</div>
-<div class="switches"><button data-show="A" aria-pressed="true">Layout A</button><button data-show="B" aria-pressed="false">Layout B</button><button data-show="bench" aria-pressed="false">Test bench</button></div>
+<div class="welcome">
+<div class="welcome-photo">
+<img src="noticeboard.webp" width="1860" height="846" alt="Two neighbours smile at a gig poster on a reused monitor in a handmade timber frame." fetchpriority="high">
+<a class="concept" href="#about">AI illustration · Sample event</a>
+</div>
+<div class="welcome-copy">
+<small>Minjerribah &nbsp; / &nbsp; Community electronics</small>
+<h1>An old screen.<br><em>A new gig.</em></h1>
+<p>Turn a spare monitor and a retired computer into a community noticeboard for the gigs, markets and meetups that bring us together.</p>
+<div class="row"><a class="cta" id="explore" href="#workshop/noticeboard">Plan your noticeboard <span aria-hidden="true">→</span></a><a class="visit" href="#plans/3d">Explore the workshop</a></div>
 </div>
 </div>
-<div class="roadhead"><h2>What’s on the bench?</h2><a href="#workshop">Make a parts list ↗</a></div>
+<div class="home-body">
+<div class="roadhead"><h2>What’s on your bench?</h2><a href="#workshop/custom">Start your own parts list ↗</a></div>
 <div class="gateways">
-<a href="#library/0"><img src="photos/Electronics_workbench.jpg" alt="Electronics test equipment on a workbench" loading="lazy"><small>01 &nbsp; / &nbsp; Diagnose</small><strong>A monitor with pink bands ↗</strong></a>
-<a href="#workshop/noticeboard"><img src="photos/Fab_Lab_in_Exeter_Library_(19744255694).jpg" alt="Fabrication equipment at Exeter Library" loading="lazy"><small>02 &nbsp; / &nbsp; Reuse</small><strong>Build a noticeboard display ↗</strong></a>
-<a href="#workshop/backup"><img src="photos/Repair_Cafe_by_Ilvy_Njiokiktjien.jpg" alt="A community repair café" loading="lazy"><small>03 &nbsp; / &nbsp; Share</small><strong>Assemble a spare display kit ↗</strong></a>
+<a href="#library/0"><img src="photos/Electronics_workbench.jpg" alt="Electronics test equipment on a workbench" loading="lazy"><small>01 &nbsp; / &nbsp; Repair</small><strong>Why did the screen turn pink? ↗</strong></a>
+<a href="#tools"><img src="photos/Fab_Lab_in_Exeter_Library_(19744255694).jpg" alt="Fabrication equipment at Exeter Library" loading="lazy"><small>02 &nbsp; / &nbsp; Equip</small><strong>Decide which tools to borrow ↗</strong></a>
+<a href="#training"><img src="photos/Repair_Cafe_by_Ilvy_Njiokiktjien.jpg" alt="People working together at a repair café" loading="lazy"><small>03 &nbsp; / &nbsp; Learn</small><strong>Find a skill to practise together ↗</strong></a>
 </div>
 <div class="homeContext"><a href="#island" aria-label="Explore the island map"><img src="minjerribah.webp" loading="lazy" alt="Satellite composite of northern Minjerribah"></a>
 <div><small>Minjerribah · Quandamooka Country</small><h2>Where the electronics could go</h2>
-<p>A working screen could serve a community noticeboard. A spare could keep a local information point running during repairs.</p>
+<p>While one screen is on the bench, a spare could keep local information on display. <a href="#workshop/backup">Plan a spare display kit</a> from parts you already have.</p>
 <a href="#island">Island map and proposed uses ↗</a><p class="mapCredit">Satellite composite · Geoscience Australia, DEA 2024 · <a href="#about">Credits</a></p></div></div>
 <div class="roadhead"><h2>Plan a shared workshop</h2><a href="#expansion">Explore all stages ↗</a></div>
 <div id="trail"></div>
+</div>
 </section>
 <section id="why" data-title="Why repair?" hidden>
 <small>Minjerribah &nbsp; / &nbsp; 02</small><h1>Why repair?</h1>
@@ -194,6 +196,7 @@
 </section>
 <section id="about" data-title="About" hidden>
 <small>Minjerribah &nbsp; / &nbsp; 14</small><h1>About</h1>
+<p>The home page imagines a community noticeboard made from a second-hand screen. The people and concert in this AI illustration are fictional.</p>
 <p>Satellite map © Commonwealth of Australia (Geoscience Australia). <a href="https://doi.org/10.26186/150381" target="_blank" rel="noopener noreferrer">DEA Tidal Composites</a>, 2024 high-tide composite. Contains modified Copernicus Sentinel data (2023–2025). Tiles joined, compressed and labelled under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Northern study points are illustrative.</p>
 <p><a target="_blank" rel="noopener noreferrer" href="https://github.com/auraofintelligence/Right-to-repair/blob/main/CREDITS.md">Image credits, sources and Creative Commons licences ↗</a></p>
 

@@ -15,12 +15,6 @@ button[aria-pressed=true],.cta{background:var(--gold);color:#071a22;border-color
 button:disabled{opacity:.55;cursor:default}
 #home{padding-top:0}
 .banner:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#03131bfd,transparent)}
-.hero-copy h1{font-size:clamp(85px,8.8vw,160px);line-height:.87;font-weight:750;letter-spacing:-.069em;margin:25px 0 24px}
-.hero-copy em{color:var(--gold)}
-.hero-copy p{max-width:440px;font-size:clamp(17px,1.42vw,22px);line-height:1.48;margin-bottom:26px;color:#e4f0ee}
-.hero-copy small:before{content:'';display:inline-block;vertical-align:middle;margin-right:10px;border-radius:50%;width:8px;height:8px;background:var(--mint)}
-.hero-copy a{font-size:16px}
-.hero-copy .cta{padding:13px 20px}
 .roadhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 20px}
 .roadhead h2{margin:0;font-size:clamp(24px,2.3vw,40px)}
 .roadhead a{font-size:15px}
@@ -109,14 +103,6 @@ output{background:#11303a}
  .pilotGrid{grid-template-columns:1.3fr 1fr;gap:22px}
 }
 @media(max-width:760px){
- .hero-copy h1{font-size:clamp(51px,13.7vw,88px);margin:12px 0;line-height:1.03}
- .hero-copy br{display:none}
- .hero-copy em:before{content:' '}
- .hero-copy small{font-size:11px}
- .hero-copy p,.hero-copy .row{max-width:100%}
- .hero-copy p{margin:12px 0 16px}
- .hero-copy a{font-size:14px}
- .hero-copy .cta{padding:10px 12px}
  .roadhead{align-items:flex-start;flex-direction:column;gap:6px;margin:0}
  .roadhead a{font-size:14px}
  #trail{margin:8px 0 30px}
@@ -148,20 +134,14 @@ output{background:#11303a}
 }
 .resultBar{display:grid;grid-template-columns:100px 1fr 44px;align-items:center;gap:14px}
 #exchangeInput{width:100%}
-@media(max-width:360px){.hero-copy h1{font-size:43px}.hero-copy small{font-size:9px}}
 /* Electronics workshop */
-.panorama{display:grid;grid-template-columns:38fr 62fr;align-items:center;gap:2%;padding:clamp(36px,4vw,60px) 0;margin-bottom:34px;border-bottom:1px solid var(--rule)}
-.showroom,.turntable{position:relative;min-width:0;isolation:isolate}
-.showroom:before,.turntable:before{position:absolute;content:'';inset:0;z-index:-1;background:linear-gradient(90deg,#70dedb13 1px,transparent 1px) center/32px 32px,linear-gradient(#70dedb13 1px,transparent 1px) center/32px 32px,radial-gradient(ellipse,#19464d,#0b252c 63%,transparent 77%);mask-image:radial-gradient(ellipse,#000 58%,transparent 75%)}
-.showroom .bar{font-size:15px;margin:0 3%;border:0;padding:0}
-.showroom .bar small{color:var(--mint);display:block}
-.showroom canvas,.turntable canvas{display:block;width:100%;cursor:grab;touch-action:pan-y;filter:drop-shadow(0 17px 14px #00111799)}
-.showroom canvas{height:clamp(320px,31vw,475px)}
+.turntable{position:relative;min-width:0;isolation:isolate}
+.turntable:before{position:absolute;content:'';inset:0;z-index:-1;background:linear-gradient(90deg,#70dedb13 1px,transparent 1px) center/32px 32px,linear-gradient(#70dedb13 1px,transparent 1px) center/32px 32px,radial-gradient(ellipse,#19464d,#0b252c 63%,transparent 77%);mask-image:radial-gradient(ellipse,#000 58%,transparent 75%)}
+.turntable canvas{display:block;width:100%;cursor:grab;touch-action:pan-y;filter:drop-shadow(0 17px 14px #00111799)}
 .turntable canvas{height:clamp(350px,41vw,540px)}
 canvas:active{cursor:grabbing}
-#modelHint{text-align:center;margin:10px auto;color:#b6c9ce;font-size:14px}
-.switches,.tour{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
-.switches button,.tour button,.adjust button,.buildTabs button{font-size:14px;padding:9px 13px}
+.tour{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.tour button,.adjust button,.buildTabs button{font-size:14px;padding:9px 13px}
 #modelView{gap:24px;padding:22px}
 #identify{grid-column:1/-1;padding-top:16px;border-top:1px solid #355760;min-height:78px}
 #identify strong{color:var(--gold);margin-right:16px}
@@ -185,22 +165,12 @@ canvas:active{cursor:grabbing}
 #partLines{margin-bottom:18px}
 #partReview{white-space:pre-line;color:var(--mint)}
 @media(max-width:1050px){
- .hero-copy h1{font-size:8.6vw}
- .hero-copy small{font-size:11px}
- .panorama{grid-template-columns:40fr 60fr}
  .partRow{grid-template-columns:2fr 65px 1.6fr 105px 44px}
 }
 @media(max-width:760px){
- .panorama,.homeContext,#modelView{display:block}
- .panorama{padding:25px 0}
- .hero-copy h1{font-size:13vw}
- .hero-copy p{max-width:100%}
- .showroom{margin-top:30px}
- .showroom .bar{margin:0;gap:5px;font-size:13px}
- .showroom .bar small{font-size:11px}
- .showroom canvas,.turntable canvas{height:65vw}
- #modelHint{font-size:12px}
- .switches button,.tour button{font-size:13px;padding:8px}
+ .homeContext,#modelView{display:block}
+ .turntable canvas{height:65vw}
+ .tour button{font-size:13px;padding:8px}
  .homeContext img{margin-bottom:20px}
  #modelView{padding:12px}
  #identify{margin-top:16px}
@@ -217,3 +187,56 @@ canvas:active{cursor:grabbing}
  #partsDesk :is(input,select){padding:8px 4px}
  .buildTabs{gap:6px}
 }
+
+/* Lead with the people and the working noticeboard. */
+body:has(#home:not([hidden])) :is(#progress,.rail){display:none}
+main:has(#home:not([hidden])){width:100%}
+.home-body,.welcome-copy{width:min(1360px,91%);margin-inline:auto}
+.welcome{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(455px,45.5vw,860px);background:#07191e;margin-bottom:clamp(36px,4vw,66px)}
+.welcome-photo{position:absolute;inset:0}
+.welcome-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:80% 30%}
+.welcome-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#03161cf7 0%,#021519d6 18%,#04181cb3 32%,#05141900 60%)}
+.concept{position:absolute;z-index:1;bottom:12px;right:15px;color:#fff;font-size:12px;text-decoration:none;background:#07191ebf;padding:4px 9px;border-radius:4px}
+.concept:hover{text-decoration:underline}
+.welcome-copy{pointer-events:none;position:relative;padding:42px 0 50px}
+.welcome-copy a{pointer-events:auto}
+.welcome-copy small{display:flex;align-items:center;gap:12px;font-size:clamp(11px,1vw,14px);color:#92efda}
+.welcome-copy small:before{content:"";width:30px;height:2px;background:currentColor}
+.welcome h1{font-size:clamp(48px,6vw,96px);letter-spacing:-.063em;line-height:1.01;font-weight:720;margin:24px 0;color:#fffaf0}
+.welcome h1 em{font:italic bold 1.14em/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.048em;color:#ffd16a}
+.welcome-copy p{max-width:min(39vw,485px);color:#f3f6f2;font-size:clamp(17px,1.46vw,22px);line-height:1.5;text-wrap:pretty;margin:0 0 30px}
+.welcome .row{gap:24px}
+.welcome .cta{padding:14px 21px;align-items:center;line-height:1.3;font-size:16px;gap:14px}
+.welcome .cta span{font-size:20px;line-height:1}
+.visit{font-size:16px;color:#fff;text-underline-offset:6px;text-decoration-color:var(--mint)}
+.visit:hover{color:var(--gold)}
+.home-body .gateways img{aspect-ratio:1.85}
+.home-body .gateways a:last-child img{object-position:center 26%}
+.home-body .gateways strong{margin-top:3px}
+@media(min-width:761px) and (max-width:1040px){
+ .welcome-photo img{object-position:73% 30%}
+ .welcome-photo:after{background:linear-gradient(90deg,#03161cf9 0%,#021519dc 27%,#04181c8c 46%,transparent 65%)}
+ .welcome-copy p{max-width:44vw}
+ .welcome .row{gap:15px}
+ .welcome .cta{padding:13px;font-size:14px;gap:10px}
+ .welcome .visit{font-size:14px}
+ .welcome h1{font-size:6.3vw}
+}
+@media(max-width:760px){
+ .welcome{display:block;min-height:0;background:var(--bg);margin-bottom:26px;border-bottom:1px solid var(--rule)}
+ .welcome-photo{position:relative;height:clamp(245px,72vw,435px)}
+ .welcome-photo img{object-position:94% center}
+ .welcome-photo:after{background:linear-gradient(0deg,var(--bg),transparent 17%)}
+ .concept{bottom:12px;right:4.5%;font-size:10px}
+ .welcome-copy{padding:14px 0 30px}
+ .welcome-copy small{font-size:clamp(10px,2.6vw,12px);gap:8px;letter-spacing:.06em}
+ .welcome-copy small:before{width:18px}
+ .welcome h1{font-size:clamp(43px,12.8vw,68px);margin:14px 0 16px}
+ .welcome-copy p{max-width:34em;margin-bottom:22px;font-size:17px}
+ .welcome .row{gap:16px}
+ .welcome .cta,.welcome .visit{font-size:14px}
+ .welcome .cta{padding:13px 12px;gap:8px}
+ .home-body .roadhead{margin-bottom:16px}
+ .home-body .gateways a{margin-bottom:30px}
+}
+@media(max-width:375px){.welcome .row{align-items:flex-start;flex-direction:column}}
