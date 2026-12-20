@@ -1,14 +1,16 @@
 'use strict'
 // Centimetre-space orthographic camera. Rasterise on change only, including in
 // browsers without GPU access. The depth and picking buffers share each pixel.
-function benchView(canvas,identify){
+function benchView(canvas,identify,scene){
   const ctx=canvas.getContext('2d')
   const view={layout:'A',angle:-22,tilt:36,zoom:1,partitions:true,clear:false,focus:'',select:''}
   let faces,key,idBuffer,frame
   function paint(){
     const plan=catalogue.layouts[view.layout]
-    const stamp=[view.layout,view.partitions,view.clear].join('/')
-    if(stamp!==key){faces=workshopGeometry(plan,view.partitions,view.clear);key=stamp}
+    const stamp=[view.layout,view.partitions,view.clear,view.printing].join('/')
+    const custom=scene?.()
+    if(custom)faces=custom.faces
+    else if(stamp!==key){faces=workshopGeometry(plan,view.partitions,view.clear,view.printing);key=stamp}
     if(!canvas.clientWidth||!canvas.clientHeight)return
     const ratio=Math.min(1800/canvas.clientWidth,Math.max(1.5,window.devicePixelRatio))
     const w=canvas.width=Math.round(canvas.clientWidth*ratio),h=canvas.height=Math.round(canvas.clientHeight*ratio)
@@ -19,12 +21,13 @@ function benchView(canvas,identify){
     const c=Math.cos(a),s=Math.sin(a),t=Math.sin(b),u=Math.cos(b)
     const [W,H]=plan.footprint
     const region=view.focus&&plan.assets[view.focus]?.bounds
+    const studio=view.focus==='folding capture table'
     const bench=view.focus==='test bench'
-    const [x,y,l,d]=bench?[820,12,280,132]:region||[0,0,W,H]
-    const sx=bench?305:region?Math.max(360,l+130):W,sy=bench?150:region?Math.max(260,d+120):H
-    const scale=view.zoom*.94*Math.min(w/(sx*Math.abs(c)+sy*Math.abs(s)),h/((sx*Math.abs(s)+sy*Math.abs(c))*t+185*u))
+    const [x,y,l,d]=custom?custom.bounds:bench?[820,12,280,132]:region||[0,0,W,H]
+    const sx=custom?l:studio?202:bench?305:region?Math.max(360,l+130):W,sy=custom?d:studio?76:bench?150:region?Math.max(260,d+120):H
+    const scale=view.zoom*.94*Math.min(w/(sx*Math.abs(c)+sy*Math.abs(s)),h/((sx*Math.abs(s)+sy*Math.abs(c))*t+(custom?custom.height:185)*u))
     const project=([X,Y,Z])=>{
-      X-=x+l/2;Y-=y+d/2;Z-=region?85:45
+      X-=x+l/2;Y-=y+d/2;Z-=custom?custom.middle:studio?77:region?85:45
       const v=X*s+Y*c
       return [w/2+scale*(X*c-Y*s),h/2+scale*(v*t-Z*u),v*u+Z*t]
     }
@@ -46,6 +49,7 @@ function benchView(canvas,identify){
       }
     }
     faces.forEach(({points,colour,part},i)=>{
+      if(studio&&part!==view.focus)return
       if(bench&&part!=='test bench'&&!part.startsWith('stool'))return
       const verts=points.map(project)
       const [A,B,C]=verts
@@ -115,6 +119,7 @@ function benchView(canvas,identify){
 }
 
 const workStops=[
+  ['folding capture table','Scan & print','The studio can host a scanner or a printer demonstration. Confirm load, ventilation and clearances with the host.','print','Make a tray clip'],
   ['intake counter','Intake','Record the fault, the owner’s permission and the spend limit before ordering parts.','library/0','Open case EL-001'],
   ['test bench','Test bench','Compare a known working display and lead. Record the result before deciding what to replace.','workshop','Price the missing parts'],
   ['parts drawers','Parts','Sort tested donor parts by connector and revision. List what you still need from a neighbour.','library/2','Find a spare'],
@@ -126,18 +131,18 @@ let planViewer
 function drawModel(){
   if(!planViewer){
     el('modelView').innerHTML=`<div class="turntable"><canvas tabindex="0" id="plan3d" aria-label="Workshop cutaway. Drag or use arrow keys to rotate. Select a fitting for its size."></canvas>
-      <div class="row tour"><button data-stop="">Whole workshop</button>${workStops.map(([key,name])=>`<button data-stop="${key}">${name}</button>`).join('')}</div></div>
-      <div class="adjust"><label>Rotate <input type="range" min="-180" max="180" id="rotate" value="-22"></label>
+      <label class="station">Inspect <select id="station"><option value="">Whole workshop</option>${workStops.map(([key,name])=>`<option value="${key}">${name}</option>`).join('')}</select></label></div>
+      <div class="adjust"><button id="printerMode" aria-pressed="false">Show printer</button><details><summary>View controls</summary><label>Rotate <input type="range" min="-180" max="180" id="rotate" value="-22"></label>
       <label>Tilt <input type="range" min="15" max="85" id="tilt" value="36"></label>
       <label>Zoom <input type="range" min="0.6" max="2.2" step=".05" id="modelZoom" value="1"></label>
       <div class="row"><button id="walls" aria-pressed="true">Partitions</button>
       <button id="clearXR" aria-pressed="false">Clear studio</button>
-      <button id="resetView">Reset view</button><button id="export3d">Download 3D · GLB</button></div></div>
+      </div></details><div class="row"><button id="resetView">Reset view</button><button id="export3d">Download 3D · GLB</button></div></div>
       <div id="identify" aria-live="polite"></div>`
     planViewer=benchView(el('plan3d'),describe)
     el('export3d').onclick=()=>{
-      const {partitions,clear}=planViewer.view
-      const model=workshopGLB(catalogue.layouts[currentPlan],partitions,clear)
+      const {partitions,clear,printing}=planViewer.view
+      const model=workshopGLB(catalogue.layouts[currentPlan],partitions,clear,printing)
       const link=document.createElement('a')
       link.href=URL.createObjectURL(model);link.download='workshop-'+currentPlan+'.glb'
       link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
@@ -149,13 +154,28 @@ function drawModel(){
         const enabled=!planViewer.view[key]
         planViewer.update({[key]:enabled})
         el(id).setAttribute('aria-pressed',enabled)
-        if(key==='clear'&&enabled&&planViewer.view.select==='folding capture table'){
-          planViewer.update({select:''});describe('')
+        if(key==='clear'&&enabled){
+          planViewer.update({printing:false})
+          el('printerMode').textContent='Show printer'
+          el('printerMode').setAttribute('aria-pressed',false)
+        }
+        if(key==='clear'&&enabled&&[planViewer.view.focus,planViewer.view.select].includes('folding capture table')){
+          focusStop('')
         }
       }
-    for(const button of document.querySelectorAll('[data-stop]'))button.onclick=()=>focusStop(button.dataset.stop)
+    el('station').onchange=e=>focusStop(e.target.value)
+    el('printerMode').onclick=()=>{
+      const printing=!planViewer.view.printing
+      planViewer.update({printing,clear:false})
+      el('clearXR').setAttribute('aria-pressed','false')
+      el('printerMode').textContent=printing?'Show scanner':'Show printer'
+      el('printerMode').setAttribute('aria-pressed',printing)
+      focusStop('folding capture table')
+    }
     el('resetView').onclick=()=>{
-      planViewer.update({clear:false,partitions:true})
+      planViewer.update({clear:false,partitions:true,printing:false})
+      el('printerMode').textContent='Show printer'
+      el('printerMode').setAttribute('aria-pressed',false)
       el('walls').setAttribute('aria-pressed','true');el('clearXR').setAttribute('aria-pressed','false')
       focusStop('')
     }
@@ -168,11 +188,15 @@ function drawModel(){
       'Drag to rotate. Choose a station to move in or select a fitting to check its footprint. Heights and fittings are illustrative.'
   }
   function focusStop(name){
+    if(name==='folding capture table'){
+      planViewer.update({clear:false})
+      el('clearXR').setAttribute('aria-pressed','false')
+    }
     const angle=['locked shelves','rework station'].includes(name)?160:name==='parts drawers'?-55:name==='video screen'?60:name==='test bench'?16:-22
     const tilt=name?30:36
     planViewer.update({focus:name,select:name,angle,tilt,zoom:1})
     el('rotate').value=angle;el('tilt').value=tilt;el('modelZoom').value=1
-    for(const b of document.querySelectorAll('[data-stop]'))b.setAttribute('aria-pressed',b.dataset.stop===name)
+    el('station').value=name
     describe(name)
   }
   planViewer.update({layout:currentPlan})

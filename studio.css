@@ -14,17 +14,9 @@ button:hover,select:hover{background:#1a3b47}
 button[aria-pressed=true],.cta{background:var(--gold);color:#071a22;border-color:var(--gold)}
 button:disabled{opacity:.55;cursor:default}
 #home{padding-top:0}
-.banner:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#03131bfd,transparent)}
 .roadhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 20px}
 .roadhead h2{margin:0;font-size:clamp(24px,2.3vw,40px)}
 .roadhead a{font-size:15px}
-#trail,#stageNav{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
-#trail{margin:18px 0 60px;padding:16px 0;background:linear-gradient(90deg,transparent,#16363d7a,transparent);position:relative}
-#trail:before{content:'';height:1px;position:absolute;left:4%;right:4%;top:23px;background:#37757c}
-#trail a{text-align:center;text-decoration:none;font-size:clamp(12px,1.09vw,16px);font-weight:600;color:#e1f2ee;position:relative;min-width:0}
-#trail a small{background:#0c222a;padding:0 9px;display:block;width:fit-content;margin:auto;color:var(--gold)}
-#trail img{display:block;width:95%;aspect-ratio:1;object-fit:contain;margin:6px auto;transition:transform .2s}
-#trail a:hover img{transform:translateY(-5px)}
 .gateways,.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .gateways a{text-decoration:none}
 .gateways img,.photos img{width:100%;object-fit:cover;aspect-ratio:1.65;border-radius:10px;display:block;margin-bottom:16px}
@@ -47,17 +39,10 @@ button:disabled{opacity:.55;cursor:default}
 .lab-example strong,.lab-example li::marker{color:var(--gold)}
 .lab-example .row{margin-top:20px}
 @media(max-width:760px){.queensland{grid-template-columns:1fr}}
-.banner{position:relative;isolation:isolate;background:center/cover;min-height:280px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:28px;border-radius:16px;margin-bottom:30px;overflow:hidden}
-.banner:before{background:linear-gradient(90deg,#041a22fc,#041a22ad 43%,#041a2208 87%)}
-.banner h1{font-size:clamp(42px,5vw,70px);max-width:70%}
 #island,#expansion{max-width:1240px}
 #expansion{padding:0 0 25px}
 .stage-top{padding:14px 0;border:none;font-size:14px}
 .stage-top button{padding:7px 10px}
-#stageNav{margin-bottom:22px}
-#stageNav a{display:block;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;border-top:3px solid var(--rule);padding:9px 3px}
-#stageNav span{display:block;font:13px monospace;color:var(--mint)}
-#stageNav a:hover,#stageNav [aria-current=step]{background:#12333e;border-color:var(--gold);color:var(--gold)}
 .chapter{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:4%;border-bottom:1px solid var(--rule);padding-bottom:32px}
 .chapter h1{font-size:clamp(40px,4vw,68px);margin:12px 0}
 .chapter img{height:clamp(300px,25vw,395px);object-fit:cover}
@@ -108,9 +93,6 @@ output{background:#11303a}
 #roles img{width:90px;display:block;margin:auto}
 @media(max-width:1050px){
  .quick{display:none}
- #trail,#stageNav{grid-template-columns:repeat(5,1fr);row-gap:12px}
- #trail:before{display:none}
- #trail img{max-width:110px}
  .land{display:flex;align-items:center}
  .chapter{grid-template-columns:1fr 1fr}
  .pilotGrid{grid-template-columns:1.3fr 1fr;gap:22px}
@@ -118,8 +100,6 @@ output{background:#11303a}
 @media(max-width:760px){
  .roadhead{align-items:flex-start;flex-direction:column;gap:6px;margin:0}
  .roadhead a{font-size:14px}
- #trail{margin:8px 0 30px}
- #trail a,#stageNav a{font-size:12px;line-height:1.2}
  .gateways,.chapter,.pilotGrid,#atlas,#modelView,.photos{display:block}
  .photos figure,.gateways a{display:block;margin-bottom:20px}
  .photos img{height:auto;aspect-ratio:auto;max-height:390px}
@@ -133,14 +113,11 @@ output{background:#11303a}
  .pilotGrid aside,.place{margin-top:22px}
  .activity .inputs,.activity form{grid-template-columns:repeat(2,minmax(0,1fr))}
  .activity .item{display:block;margin-bottom:16px}
- .banner h1{font-size:37px;max-width:95%}
- .banner{padding:18px;min-height:220px}
  #roles{grid-template-columns:1fr 1fr}
  #atlas .fine{margin-top:18px}
  #menu{width:39vw}
 }
 @media(max-width:410px){
- #trail a,#stageNav a{font-size:10px}
  .activity .inputs,.activity form{display:block}
  .stage-top .row{max-width:68%}
  .stage-top button{padding:6px}

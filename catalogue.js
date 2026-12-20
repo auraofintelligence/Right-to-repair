@@ -1438,7 +1438,7 @@ const catalogue = {
       "title": "Pack the first kit",
       "timing": "Months 1–3",
       "cost": 1980,
-      "image": "resilience.continuity-test-1536",
+      "image": "bench",
       "icon": "field-trip-backpack",
       "brief": "Start at a host venue with one repairer and one learner. Check the kit before anyone brings in a device.",
       "team": "Four hours each per week. Agree insurance, session scope and a referral contact first. Add freight to the kit price.",
@@ -1499,7 +1499,7 @@ const catalogue = {
         "Agree two paid placements"
       ],
       "target": "training",
-      "action": "Explore all modules"
+      "action": "Choose a practice lesson"
     },
     {
       "label": "Asset twins",
@@ -1516,7 +1516,7 @@ const catalogue = {
         "Withdraw a listing and restore a backup"
       ],
       "target": "twins",
-      "action": "Read the data agreement"
+      "action": "Compare a scan with the original"
     },
     {
       "label": "Specialists",
@@ -1536,14 +1536,14 @@ const catalogue = {
       "action": "Explore the island map"
     },
     {
-      "label": "Local compute",
-      "title": "Run an outage drill",
+      "label": "Kiosk outage",
+      "title": "Keep a kiosk working offline",
       "timing": "Years 2–5",
       "cost": 25000,
-      "image": "middle.installation",
+      "image": "kiosk",
       "icon": "island-radio-dish",
-      "brief": "Take the exercise offline. Test how long the kiosk can run, inspect the age of its notices and check what can leave the local node.",
-      "team": "A 0.4 full-time operator role plus paid governance sessions. Size power, storage and cooling. Agree data exclusions with knowledge holders.",
+      "brief": "The ferry kiosk loses its connection. Check the age of the last notice, estimate battery time and decide what can safely stay on screen.",
+      "team": "The allowance covers a proposed local service with operator time, storage and power. The drill uses a practice display. Keep restricted data off the public screen.",
       "checks": [
         "Lose the network in a drill",
         "Restore within four hours",
@@ -1567,7 +1567,7 @@ const catalogue = {
         "Resolve a competing loan"
       ],
       "target": "twins",
-      "action": "Inspect the sample record"
+      "action": "Check a local asset record"
     },
     {
       "label": "Replication",

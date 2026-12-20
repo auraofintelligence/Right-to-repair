@@ -1,6 +1,16 @@
 # Development status · 19 December 2026
 
-## Queensland examples in Learning from the world
+## Repair, training and fabrication
+
+The main menu opens 15 task pages. Old section links still work. Training leads with the Ready SET Co-op course builder and shows one of 25 lessons with a printable worksheet and practice check. Staff drafts remain downloads. The outage drill uses a new AI concept drawing of a ferry kiosk.
+
+Both proposed workshops include a capture table with a scanner or an illustrative printer. The test bench has instrument details and leads. The table configuration is included in the exported layout. The separate printer GLB is a cutaway. No equipment was added to the budget.
+
+The fabrication tools build a label clip and a square-socket dial, each with a small fit sample. The clip defaults to the 3 mm wall in the local Sandworm tray proposal. The public link opens the Sandworm skills page. Scan to twin previews a compatible GLB and compares Aura v2 asset metadata against manual dimensions. Only the measured wall is used to size the clip. No upstream service or course was changed. Physical printing, site inspection and fitting remain outstanding.
+
+## Earlier changes
+
+### Queensland examples in Learning from the world
 
 Chapter 07 compares the State Library electronics bench with TAFE Queensland’s training routes. The Dunwich shed appears as an optional community example with no commitment or assumed resources. The display controller exercise is a proposed supervised training scenario. No changes to the course catalogue, budgets or workshop plan.
 

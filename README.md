@@ -8,7 +8,7 @@
 
 What could a spare monitor do for your neighbourhood? [Plan a community noticeboard](https://auraofintelligence.github.io/Right-to-repair/#workshop/noticeboard) with a retired computer and the parts you can find. The [opening illustration](CREDITS.md#noticeboard-artwork) imagines one possible result.
 
-This is a proposal for an electronics workshop on Minjerribah / North Stradbroke Island, Queensland. There is no live intake, approved site or confirmed funding. Fourteen short chapters take the reader from [case EL-001](EL-001.md) to a possible network of locally owned facilities.
+This is a proposal for an electronics workshop on Minjerribah / North Stradbroke Island, Queensland. There is no live intake, approved site or confirmed funding. Choose a task in the header or use **All pages** for the full set of tools. Start with [case EL-001](EL-001.md) to compare repair options.
 
 ## Start with the electronics
 
@@ -16,15 +16,21 @@ This is a proposal for an electronics workshop on Minjerribah / North Stradbroke
 
 [Visit the test bench](https://auraofintelligence.github.io/Right-to-repair/#plans/bench) or [compare workshop layouts](https://auraofintelligence.github.io/Right-to-repair/#plans/3d). Drag or use the arrow keys to rotate. Selecting a fitting shows its footprint. Choose a station to see the related task. Download 3D exports the whole current layout in metres as a GLB with named fittings. It respects the partition and clear-studio settings. Heights, finishes and the equipment on the bench are illustrative. No site has been chosen.
 
+## Make a replacement
+
+[Print a part](https://auraofintelligence.github.io/Right-to-repair/#print) produces STL geometry in millimetres for a label clip or a square-socket practice knob. Measure the original. Print the sample first and check fit in person. The default 3 mm wall matches a proposed Sandworm sorting tray. The equipment budget already includes the stage 4 printer.
+
+[Scan to twin](https://auraofintelligence.github.io/Right-to-repair/#twins) accepts manual measurements, an Aura Scan v2 asset metadata file up to 1 MB, a single static uncompressed LOD1 GLB up to 32 MB or the pair. Preview points stay local. GLB height is measured on the Y axis. Metadata comes from the Z-up frame and its length and width describe the oriented footprint. Check the original with callipers. The exported GLB is a measured box for clearance checks. Keep the actual mesh and permissions separately. The private record includes the source identifier and dimensions. Nothing is uploaded or certified.
+
 ## Save the workshop for an outage
 
-Open the [workshop](https://auraofintelligence.github.io/Right-to-repair/) online and choose **Save for offline use** at the bottom of any chapter. Leave the tab open until the save completes. Then bookmark that address and try it in aeroplane mode. The public copy includes diagrams, photographs, calculators and the 25 lesson drafts. External links still need internet access. Use **Export pilot** separately for your own entries. Removing the offline copy leaves those entries alone.
+Open the [workshop](https://auraofintelligence.github.io/Right-to-repair/) online and choose **Save offline** at the bottom of any page. Leave the tab open until the save completes. Then bookmark that address and try it in aeroplane mode. The public copy includes diagrams, photographs, calculators and the 25 lesson drafts. External links still need internet access. Use **Export pilot** separately for your own entries. Removing the offline copy leaves those entries alone.
 
 Shared loans are a separate [Cloudflare trial](CLOUDFLARE_MIGRATION.md) tested locally. GitHub Pages has no account connection and sends no pilot records to the trial. A pending request never reserves equipment.
 
 ## Run a local pilot
 
-Use the illustrated stage bar on the home page. Stages can overlap. Each has a working exercise, an incremental allowance, a staffing note and three self-reported evidence checks.
+Open [Pilot exercises](https://auraofintelligence.github.io/Right-to-repair/#expansion) and select a task. Find the exercise backup controls under **Back up or restore practice data**. Stages can overlap. Each has a working exercise, an incremental allowance, a staffing note and three self-reported evidence checks.
 
 | Stages | What you can do |
 |---|---|
@@ -41,7 +47,7 @@ The workshop is a local planning tool. For a two-device rehearsal, export a perm
 - Compare sending the monitor away with a supervised session. Record labour, freight, parts and the barrier separately. Keep personal details off the [public example sheet](register.csv). Download private notes before leaving. The site has no notes backend.
 - Compare two 11.8 × 6.22 m concepts. A puts the meeting room first. B welcomes visitors into the studio. Both share diagnostics and separate rework from lunch. Confirm dimensions, access, extraction and utilities with qualified advisers.
 - Adjust staged equipment quantities, download the selection and test small, medium and expanded budgets. Supplier listings are marked. Most prices and all service allowances are assumptions. The original blank-cost shell calculator remains independent.
-- Explore 25 proposed modules, from induction to a simulated outage. Download one JSON packet per lesson for authorised staff review. Keep personal data and media out of the drafts. Publication is a separate decision.
+- Pick one of 25 practice lessons. Each includes a task, an evidence check and a printable worksheet. The Ready SET Co-op course builder opens separately. Trainer resources contain the draft files. No course is submitted by this site.
 - Review the [international examples](https://auraofintelligence.github.io/Right-to-repair/#world). During events, record stalled repairs as carefully as successful ones. Refer regulated work to appropriately licensed professionals and exclude damaged packs.
 
 ## The wider proposal
@@ -58,13 +64,14 @@ GitHub Pages serves the root of main. Open index.html directly with JavaScript e
 
 | Files | Role |
 |---|---|
-| index.html, style.css, app.js, mark.svg | Chapter content, navigation, filtering, downloads and calculations |
+| index.html, style.css, app.js, mark.svg | Page content, navigation, filtering, downloads and calculations |
 | workshop.webp, sprites.webp, art/, photos/ | Original concept and sprites, versioned network art and Creative Commons photographs |
 | stages.json, activities.js, ledger.js | Ten pilot activities, local persistence and review-only exchanges |
 | workshop-geometry.js, model.js | Shared centimetre geometry, selectable cutaways and GLB export |
 | studio.js, studio.css, parts.js | Noticeboard homepage, station links and local parts budgets |
 | tools/map.mjs, minjerribah.webp | Satellite reference for proposed uses of repaired electronics |
 | plans.py, A.svg, B.svg, A.json, B.json | Centimetre floor plans generated from common geometry |
+| lessons.js, fabrication.js, workbench.css | Practice worksheets, scan checks, printable designs and layout |
 | equipment.json, courses.json | Source catalogue and curriculum |
 | build.py, catalogue.js, lessons/ | Bundles both catalogues for offline use and creates v1 draft packets |
 | register.csv, EL-001.md, twin-example.json | Case, parts register and synthetic exchange example |

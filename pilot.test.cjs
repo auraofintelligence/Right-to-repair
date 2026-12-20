@@ -29,8 +29,8 @@ async function exercise(){
         return fs.readFileSync(await (await wait).path())
       }
       const stage=async i=>{
-        await click('#stageNav a:nth-child('+(i+1)+')')
-        await page.waitForSelector('#stageNav a[aria-current=step]:nth-child('+(i+1)+')')
+        await page.selectOption('#stageNav',String(i))
+        await page.waitForFunction(i=>location.hash==='#expansion/'+i,i)
         await page.locator('.chapter img').evaluate(i=>i.decode())
         await check('stage '+i)
       }
@@ -105,6 +105,7 @@ async function exercise(){
       await stage(9)
       await fill('#sites',12)
       assert.equal(JSON.parse(await download('#kit')).sites,12)
+      await click('#expansion>details>summary')
       const backup=await download('#savePilot')
       assert.equal(JSON.parse(backup).jobs.length,1)
       await fill('#sites',25)
@@ -122,7 +123,7 @@ async function exercise(){
         await check('place '+i)
       }
       await page.selectOption('#menu','plans')
-      await click('#dimension')
+      await page.waitForSelector('#plan3d[data-layout]')
       await page.locator('#modelView').scrollIntoViewIfNeeded()
       await shot('cut')
       for(const id of ['a','b']){
@@ -134,10 +135,11 @@ async function exercise(){
         assert.equal(doc.scenes[0].name,'RTR-'+id.toUpperCase())
       }
       await click('#b')
+      await click('.adjust summary')
       await click('#clearXR')
       await page.press('#rotate','ArrowRight')
       await click('#walls')
-      await click('[data-stop="test bench"]')
+      await page.selectOption('#station','test bench')
       await page.waitForSelector('#plan3d[data-layout=B]')
       await shot('detail')
       assert.match(await page.innerText('#identify'),/280 × 80/)

@@ -81,21 +81,20 @@ function amount(i){
 function renderStage(i){
   stageIndex=i
   const s=stages[i]
-  Array.from(el('stageNav').children).forEach((a,n)=>a.setAttribute('aria-current',n===i?'step':'false'))
+  el('stageNav').value=String(i)
   const note=({bench:'Photo · James Bastow · CC BY-SA 2.0',cafe:'Photo · Ilvy Njiokiktjien · CC BY-SA 3.0',lab:'Photo · Libraries Taskforce · CC BY 2.0'})[s.image]||'Concept illustration'
   el('stageBody').innerHTML=`<div class="chapter">
-    <figure><img src="${media(s.image)}" alt="${s.label} · ${note}"><figcaption>${note}</figcaption></figure>
-    <div><small>Stage 0${i} &nbsp; / &nbsp; ${s.timing}</small>
+    <figure><img src="${media(s.image)}" alt="${i===7?'An attendant checks an offline touchscreen at a ferry shelter':s.label} · ${note}"><figcaption>${note}</figcaption></figure>
+    <div><small>Practice · ${s.label}</small>
       <h1>${s.title}</h1><p>${s.brief}</p><a href="#${s.target}">${s.action} ↗</a></div>
     </div>
     <div class="pilotGrid"><div class="activity" id="activity"></div>
-      <aside><div class="costline"><img src="${icons[i]}" alt=""><div><small>Incremental AUD</small><strong id="stageCost">${money(amount(i))}</strong></div></div>
+      <aside><div class="costline"><img src="${icons[i]}" alt=""><div><small>Stage allowance · AUD</small><strong id="stageCost">${money(amount(i))}</strong></div></div>
       <p>${s.team}</p>
       <h3>Evidence to collect</h3>${s.checks.map((check,n)=>`<label><input type="checkbox" data-check="${i*3+n}" ${pilot.checks[i*3+n]?'checked':''}>${check}</label>`).join('')}
       <progress id="evidence" max="30"></progress><small id="done"></small></aside>
     </div>
-    <div class="bar"><a href="${i?'#expansion/'+(i-1):'#home'}">← ${i?stages[i-1].label:'Home'}</a>
-    <a class="cta" href="${i===9?'#participate':'#expansion/'+(i+1)}">${i===9?'Take part':stages[i+1].label} →</a></div>`
+    `
   function progress(){
     const done=pilot.checks.filter(Boolean).length
     el('evidence').value=done

@@ -91,3 +91,11 @@ Original project: https://github.com/auraofintelligence/straddie-tip-loop-lab
 Used under the Strange But True Public Source Licence.
 
 [Source licence](https://github.com/auraofintelligence/straddie-tip-loop-lab/blob/257e8a961a63ed397b782e1558f2c4a94b0b3948/LICENCE.md) · [reuse.home-reuse-depot@1](https://github.com/auraofintelligence/straddie-tip-loop-lab/blob/257e8a961a63ed397b782e1558f2c4a94b0b3948/assets/img/heroes/home-reuse-depot.webp) · [reuse.material-streams@1](https://github.com/auraofintelligence/straddie-tip-loop-lab/blob/257e8a961a63ed397b782e1558f2c4a94b0b3948/assets/img/heroes/material-streams.webp) · [reuse.microfactory-tools@1](https://github.com/auraofintelligence/straddie-tip-loop-lab/blob/257e8a961a63ed397b782e1558f2c4a94b0b3948/assets/img/heroes/microfactory-tools.webp)
+
+## Kiosk outage
+
+`kiosk.webp` is an AI-generated concept illustration of a ferry-stop information screen for Right to Repair, made with OpenAI image generation. The shelter, person and equipment are illustrative.
+
+Generation prompt
+
+> Create one excellent editorial concept illustration for an Australian electronics repair project, horizontal landscape 3:2. Warm realistic cinematic photography meets a subtle tactile painted editorial finish. A single unmistakable human-scale PUBLIC INFORMATION KIOSK at a Queensland island ferry stop, centred in frame. A waist-level rounded golden yellow freestanding metal pedestal with a wide charcoal touchscreen sloping up toward the user, a simple sun hood, and small physical accessibility buttons. Screen is dark navy with a large pale offline crossed-out wifi icon and just the word 'Offline' in clear white, no other text. A young adult Australian woman technician in a short-sleeve faded teal workshirt stands to the left, in natural profile, looking at the screen, holding a clipboard. A spare closed display in padded transit case at her feet. Bright blue bay water and passenger ferry softly visible through the open timber shelter in the background. Mid-close composition emphasise kiosk and human activity, soft warm light and turquoise shadows, clearly visible rectangular screen. No computers or system racks, no server, no graphic overlay, no logos or invented signage. Illustrative concept.

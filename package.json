@@ -7,7 +7,7 @@
   "scripts": {
     "pages": "node tools/build-site.mjs --pages",
     "build": "node tools/build-site.mjs",
-    "test": "node --test tests/models.test.cjs tests/register.test.cjs",
+    "test": "node --test tests/fabrication.test.cjs tests/models.test.cjs tests/register.test.cjs",
     "test:browser": "node tests/offline.test.cjs && node tests/pages.test.cjs",
     "dry-run": "npm run build && cf deploy --dry-run && node tools/check-package.mjs"
   },

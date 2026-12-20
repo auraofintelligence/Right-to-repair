@@ -1,7 +1,81 @@
 'use strict'
 // All footprint coordinates come from the two plans, in cm. Heights and equipment
 // details are proposed. X runs along the shell, Y across it and Z points up.
-function workshopGeometry(plan,partitions,clearStudio) {
+// Enclosed filament printer, shown cut away at the front. Dimensions in cm.
+// The standalone view and removable table configuration use the same parts.
+function printerGeometry(x=0,y=0,z=0){
+  const faces=[]
+  const black=0x122633,slate=0x3c5b6b,mint=0x41dcca,white=0xdcebe8,
+    amber=0xffb33a,silver=0x9ebabf
+  let part='Enclosure'
+  function solid(bottom,top,colour){
+    const add=points=>faces.push({part,colour,points:points.map(([a,b,c])=>[a+x,b+y,c+z])})
+    add(top);add([...bottom].reverse())
+    bottom.forEach((p,i)=>{
+      const j=(i+1)%bottom.length
+      add([p,bottom[j],top[j],top[i]])
+    })
+  }
+  function box(a,b,c,w,d,h,colour){
+    const ring=k=>[[a,b,k],[a+w,b,k],[a+w,b+d,k],[a,b+d,k]]
+    solid(ring(c),ring(c+h),colour)
+  }
+  function axle(a,b,c,r,length,colour,axis=0){
+    const ring=k=>Array.from({length:32},(_,n)=>{
+      const angle=n*Math.PI/16,u=r*Math.cos(angle),v=r*Math.sin(angle)
+      return axis===0?[a+k,b+u,c+v]:axis===1?[a+v,b+k,c+u]:[a+u,b+v,c+k]
+    })
+    solid(ring(0),ring(length),colour)
+  }
+  for(const a of [3,36])for(const b of [3,36]){
+    axle(a,b,0,2,1.6,black,2)
+    box(a-2,b-2,5,3,3,40,slate)
+    box(a-1.6,b+.95,5,.55,.3,39,silver)
+  }
+  box(0,0,1.5,40,40,5.5,black)
+  box(0,0,7,40,2,37,slate)
+  box(0,0,43,40,40,2,black)
+  box(1,1,45,38,38,.6,slate)
+  box(4,4,45.6,32,32,.25,0x437785)
+  box(1,39,42,38,1,1,mint)
+  for(let i=0;i<12;i++)box(3+i*1.3,40,3,.7,.25,2.8,slate)
+  for(let j=0;j<3;j++)box(39,1,8+j*12,1,36,1,slate)
+  part='Print bed'
+  for(const a of [6,33]){
+    axle(a,6,7,.7,36,silver,2)
+    axle(a,32,7,.6,36,silver,2)
+  }
+  box(5,6,12,30,29,2,slate)
+  box(6,7,14,28,27,.6,0xc08c55)
+  for(let i=0;i<10;i++){
+    box(6+i*3,7,14.6,.075,27,.04,white)
+    box(6,7+i*3,14.6,28,.075,.04,white)
+  }
+  part='Gantry and hot end'
+  for(const a of [4,36])axle(a,2,31,.8,34,silver,1)
+  for(const t of [29,33])axle(3,20,t,.68,34,silver)
+  box(16,16,26,9,9,10,white)
+  box(16,25,26,9,.5,1.6,amber)
+  axle(20.5,25,31.5,3.4,.65,black,1)
+  axle(20.5,25.7,31.5,1,.35,mint,1)
+  for(let i=0;i<6;i++)box(17+i*1.3,26.1,29,.35,.2,5,slate)
+  axle(20.5,21,24,1.6,2,slate,2)
+  axle(20.5,21,22,.55,2,amber,2)
+  part='Filament spool'
+  axle(-9,19,24,1.6,12,slate)
+  axle(-8,19,24,9,7,amber)
+  for(const n of [-8.7,-1.7])axle(n,19,24,10,.9,black)
+  axle(-9,19,24,3,.4,silver)
+  for(let i=0;i<10;i++)axle(-9,19+6*Math.sin(i*.628),24+6*Math.cos(i*.628),1.45,.4,amber)
+  part='Control panel'
+  box(22,40,2,16,2,8,slate)
+  box(23,42,3,10,.4,6,black)
+  for(let i=0;i<3;i++)box(24,42.4,4+i*1.6,4+i*1.5,.2,.6,i===1?white:mint)
+  axle(35.5,42,6,1.5,1.4,amber,1)
+  return faces
+}
+
+function workshopGeometry(plan,partitions,clearStudio,printing=false) {
   const faces=[]
   let part=''
   const ink=0x213e4b,steel=0x527181,white=0xf0f4ef,wood=0xefba7b,teal=0x13978b,
@@ -84,6 +158,22 @@ function workshopGeometry(plan,partitions,clearStudio) {
       for(let i=0;i<3;i++)b(126,53,89+8*i,9,3,5,i===1?gold:steel)
       b(155,39,85,44,27,1.5,0x085344)
       for(let i=0;i<6;i++)b(157+6*i,42,87,4,9,2,navy)
+      // Oscilloscope grid, plated board contacts and two flexible meter leads.
+      for(let i=0;i<8;i++)b(94+i*3.6,54,90,.22,.15,20,steel)
+      for(let i=0;i<5;i++)b(93,54,91+i*4,27,.15,.22,steel)
+      for(let i=0;i<19;i++)b(158+i*2,63,86.5,1,3,.35,gold)
+      for(let i=0;i<6;i++){
+        for(const j of [41,51])for(let n=0;n<3;n++)b(157+i*6+n*1.4,j,86.5,.8,1.4,.55,white)
+        cyl(187+i*1.7,58,86.5,.75,3,steel)
+      }
+      for(const [tint,offset] of [[rust,0],[navy,4]]){
+        for(let i=0;i<=44;i++){
+          const t=i/44
+          cyl(211+offset-26*t,62+offset+8*Math.sin(Math.PI*t),89-1.5*t,.65,.95,tint)
+        }
+        b(181+offset,54+offset,89,1.8,9,1.6,tint)
+        b(181.5+offset,50+offset,89,.6,4,1,white)
+      }
       b(163,56,86,20,5,3,gold)
       b(207,38,85,14,26,4,gold)
       b(209,40,89,10,7,1,navy)
@@ -133,8 +223,16 @@ function workshopGeometry(plan,partitions,clearStudio) {
         b(78,20,85,22,30,21,ink);cyl(89,34,106,7,6,gold)
         b(110,13,85,19,48,5,steel)
       }else if(name==='folding capture table'){
+        if(printing){
+          for(const f of printerGeometry(x+76,y+3,84))faces.push({...f,part})
+          continue
+        }
         b(36,6,84,96,38,2,white);cyl(85,26,86,16,4,teal);b(82,1,84,6,5,61,ink)
         b(82,1,144,6,27,6,steel);b(78,19,136,14,15,10,navy)
+        cyl(85,26,132,5,4,steel);cyl(85,26,131,4,1,navy)
+        for(const i of [39,126]){cyl(i,22,86,2,37,steel);b(i-2,10,117,4,25,6,0xffedbf)}
+        for(let i=0;i<16;i++)cyl(85+14*Math.cos(i*.393),26+14*Math.sin(i*.393),90,.65,.2,white)
+        b(79,20,90,12,12,7,gold);b(81,22,97,8,8,.4,navy)
       }else if(name==='cleaning bench'){
         b(6,7,84,w-12,d-14,5,steel);b(9,10,89,w-18,d-20,1,0x9dc6ce)
       }
@@ -145,9 +243,12 @@ function workshopGeometry(plan,partitions,clearStudio) {
 
 // GLB export uses the same faces as the viewer. The local plan is in centimetres
 // with Z up. Swapping Y/Z for glTF reverses winding, so reverse each triangle.
-function workshopGLB(plan,partitions=true,clearStudio=false){
+function workshopGLB(plan,partitions=true,clearStudio=false,printing=false){
+  return geometryGLB(workshopGeometry(plan,partitions,clearStudio,printing),plan.id,{partitions,clearStudio,printing:printing&&!clearStudio})
+}
+function geometryGLB(faces,name=faces[0].part,options={}){
   const groups=new Map()
-  for(const {part,colour,points} of workshopGeometry(plan,partitions,clearStudio)){
+  for(const {part,colour,points} of faces){
     const name=part||'Shell and floors'
     if(!groups.has(name))groups.set(name,[])
     const linear=[colour>>16,colour>>8&255,colour&255].map(n=>{
@@ -161,7 +262,7 @@ function workshopGLB(plan,partitions=true,clearStudio=false){
   }
   const doc={
     asset:{version:'2.0',generator:'Right to Repair',copyright:'Luke Nathan Hayes / Strange But True / Aura of Intelligence'},
-    scene:0,scenes:[{name:plan.id,nodes:[],extras:{status:'Proposal with illustrative heights',partitions,clearStudio}}],
+    scene:0,scenes:[{name,nodes:[],extras:{status:'Illustrative model',...options}}],
     nodes:[],meshes:[],bufferViews:[],accessors:[],buffers:[],
     materials:[{pbrMetallicRoughness:{metallicFactor:0,roughnessFactor:.85}}]
   }
