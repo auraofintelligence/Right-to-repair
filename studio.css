@@ -34,6 +34,19 @@ button:disabled{opacity:.55;cursor:default}
 .pairPlans img{width:100%;border-radius:6px}
 .photos img{height:275px;margin-bottom:0}
 .photos figcaption{left:4px;bottom:4px;font-size:10px}
+#world .world-note{font-size:14px;max-width:80ch;color:#aac2c9}
+.queensland{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.queensland>div,.lab-example{background:#0c2731;padding:clamp(16px,2.2vw,26px);border-radius:12px}
+.queensland h3,.lab-example h3{font-size:clamp(22px,2vw,27px);line-height:1.2;margin:10px 0;letter-spacing:-.03em}
+.queensland small,.lab-example small{font-size:12px}
+.queensland p:last-child{border-top:1px solid #33515a;padding-top:16px;margin-bottom:0}
+.shed-example{margin-bottom:18px}
+.lab-example{background:#0d2928;border-left:3px solid var(--mint)}
+.lab-example ol{padding-left:22px}
+.lab-example li{padding-left:5px;margin-bottom:10px}
+.lab-example strong,.lab-example li::marker{color:var(--gold)}
+.lab-example .row{margin-top:20px}
+@media(max-width:760px){.queensland{grid-template-columns:1fr}}
 .banner{position:relative;isolation:isolate;background:center/cover;min-height:280px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:28px;border-radius:16px;margin-bottom:30px;overflow:hidden}
 .banner:before{background:linear-gradient(90deg,#041a22fc,#041a22ad 43%,#041a2208 87%)}
 .banner h1{font-size:clamp(42px,5vw,70px);max-width:70%}

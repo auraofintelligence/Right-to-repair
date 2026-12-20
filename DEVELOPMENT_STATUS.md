@@ -1,5 +1,9 @@
 # Development status · 19 December 2026
 
+## Queensland examples in Learning from the world
+
+Chapter 07 compares the State Library electronics bench with TAFE Queensland’s training routes. The Dunwich shed appears as an optional community example with no commitment or assumed resources. The display controller exercise is a proposed supervised training scenario. No changes to the course catalogue, budgets or workshop plan.
+
 [Public site](https://auraofintelligence.github.io/Right-to-repair/) · [Repository history](https://github.com/auraofintelligence/Right-to-repair/commits/main/)
 
 ## Noticeboard homepage
